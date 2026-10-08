@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get_it/get_it.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:statisfuel/global/bloc_observer.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 // theme.dart not required here; ThemeBuilder provides light/dark themes
@@ -14,8 +16,13 @@ import 'package:statisfuel/repositories/consumption/implementation.dart';
 import 'package:statisfuel/theme/app_theme_config.dart';
 import 'package:statisfuel/theme/theme_builder.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Dates (month names, ...) follow the app language, also for the
+  // DateFormat created without an explicit locale.
+  final languageCode = AppLocaleUtils.instance.baseLocale.languageCode;
+  await initializeDateFormatting(languageCode);
+  Intl.defaultLocale = languageCode;
   setupRegisteries();
   runApp(TranslationProvider(child: const MyApp()));
 }

@@ -8,7 +8,7 @@
 part of 'strings.g.dart';
 
 // Path: <root>
-typedef TranslationsEn = Translations; // ignore: unused_element
+typedef TranslationsFr = Translations; // ignore: unused_element
 class Translations with BaseTranslations<AppLocale, Translations> {
 	/// Returns the current translations of the given [context].
 	///
@@ -21,7 +21,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
 		  $meta = meta ?? TranslationMetadata(
-		    locale: AppLocale.en,
+		    locale: AppLocale.fr,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
@@ -29,7 +29,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 		$meta.setFlatMapFunction(_flatMapFunction);
 	}
 
-	/// Metadata for the translations of <en>.
+	/// Metadata for the translations of <fr>.
 	@override final TranslationMetadata<AppLocale, Translations> $meta;
 
 	/// Access flat map
@@ -41,284 +41,357 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 
-	/// en: 'StatisFuel'
+	/// fr: 'StatisFuel'
 	String get app_title => 'StatisFuel';
 
-	late final TranslationsGlobalEn global = TranslationsGlobalEn._(_root);
-	late final TranslationsUnitEn unit = TranslationsUnitEn._(_root);
-	late final TranslationsConsumptionEn consumption = TranslationsConsumptionEn._(_root);
-	late final TranslationsDashboardEn dashboard = TranslationsDashboardEn._(_root);
-	late final TranslationsHistoryEn history = TranslationsHistoryEn._(_root);
-	late final TranslationsStatisticsEn statistics = TranslationsStatisticsEn._(_root);
+	late final TranslationsGlobalFr global = TranslationsGlobalFr._(_root);
+	late final TranslationsUnitFr unit = TranslationsUnitFr._(_root);
+	late final TranslationsConsumptionFr consumption = TranslationsConsumptionFr._(_root);
+	late final TranslationsDashboardFr dashboard = TranslationsDashboardFr._(_root);
+	late final TranslationsHistoryFr history = TranslationsHistoryFr._(_root);
+	late final TranslationsStatisticsFr statistics = TranslationsStatisticsFr._(_root);
 }
 
 // Path: global
-class TranslationsGlobalEn {
-	TranslationsGlobalEn._(this._root);
+class TranslationsGlobalFr {
+	TranslationsGlobalFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Chargement...'
+	/// fr: 'Chargement...'
 	String get loading => 'Chargement...';
 
-	late final TranslationsGlobalFormsEn forms = TranslationsGlobalFormsEn._(_root);
-	late final TranslationsGlobalDateEn date = TranslationsGlobalDateEn._(_root);
+	late final TranslationsGlobalFormsFr forms = TranslationsGlobalFormsFr._(_root);
+	late final TranslationsGlobalDateFr date = TranslationsGlobalDateFr._(_root);
 
-	/// en: 'Confirmer'
+	/// fr: 'Confirmer'
 	String get confirm => 'Confirmer';
 
-	/// en: 'Supprimer'
+	/// fr: 'Supprimer'
 	String get delete => 'Supprimer';
 
-	/// en: 'Tout supprimer'
+	/// fr: 'Tout supprimer'
 	String get deleteAll => 'Tout supprimer';
 
-	/// en: 'Tout mettre à jour'
+	/// fr: 'Tout mettre à jour'
 	String get updateAll => 'Tout mettre à jour';
 
-	/// en: 'Oui'
+	/// fr: 'Oui'
 	String get yes => 'Oui';
 
-	/// en: 'Non'
+	/// fr: 'Non'
 	String get no => 'Non';
 
-	/// en: 'Exporter en CSV'
+	/// fr: 'Exporter en CSV'
 	String get exportToCSV => 'Exporter en CSV';
 
-	/// en: 'Importer depuis CSV'
+	/// fr: 'Importer depuis CSV'
 	String get importFromCSV => 'Importer depuis CSV';
 }
 
 // Path: unit
-class TranslationsUnitEn {
-	TranslationsUnitEn._(this._root);
+class TranslationsUnitFr {
+	TranslationsUnitFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'km'
+	/// fr: 'km'
 	String get distance => 'km';
 
-	/// en: 'L'
+	/// fr: 'L'
 	String get volume => 'L';
 
-	/// en: '€'
+	/// fr: '€'
 	String get price => '€';
 
-	/// en: '€/L'
+	/// fr: '€/L'
 	String get pricePerLiter => '€/L';
 
-	/// en: 'L/100km'
+	/// fr: 'L/100km'
 	String get litersPer100km => 'L/100km';
 
-	/// en: '€/km'
+	/// fr: '€/km'
 	String get costPerKm => '€/km';
 }
 
 // Path: consumption
-class TranslationsConsumptionEn {
-	TranslationsConsumptionEn._(this._root);
+class TranslationsConsumptionFr {
+	TranslationsConsumptionFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?'
+	/// fr: 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?'
 	String get warningDeleteAll => 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?';
 
-	/// en: 'Aucune consommation trouvée'
+	/// fr: 'Aucune consommation trouvée'
 	String get noData => 'Aucune consommation trouvée';
 
-	/// en: 'Prix total'
+	/// fr: 'Prix total'
 	String get totalPrice => 'Prix total';
 
-	/// en: 'Volume'
+	/// fr: 'Volume'
 	String get volume => 'Volume';
 
-	/// en: 'Litres'
+	/// fr: 'Litres'
 	String get liters => 'Litres';
 
-	/// en: 'Distance'
+	/// fr: 'Distance'
 	String get distance => 'Distance';
 
-	/// en: 'Kilométrage'
+	/// fr: 'Kilométrage'
 	String get mileage => 'Kilométrage';
 
-	/// en: 'Prix/Litre'
+	/// fr: 'Prix/Litre'
 	String get pricePerLiter => 'Prix/Litre';
 
-	/// en: 'Modifier'
+	/// fr: 'Modifier'
 	String get modify => 'Modifier';
 
-	late final TranslationsConsumptionPlaceEn place = TranslationsConsumptionPlaceEn._(_root);
+	late final TranslationsConsumptionPlaceFr place = TranslationsConsumptionPlaceFr._(_root);
 
-	/// en: 'Date'
+	/// fr: 'Date'
 	String get date => 'Date';
 
-	/// en: 'Nouvelle consommation'
+	/// fr: 'Nouvelle consommation'
 	String get newConsumption => 'Nouvelle consommation';
 
-	/// en: 'Consommation incomplète'
+	/// fr: 'Consommation incomplète'
 	String get incomplete => 'Consommation incomplète';
 }
 
 // Path: dashboard
-class TranslationsDashboardEn {
-	TranslationsDashboardEn._(this._root);
+class TranslationsDashboardFr {
+	TranslationsDashboardFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Dashboard'
+	/// fr: 'Dashboard'
 	String get title => 'Dashboard';
 
-	/// en: 'Consommation moyenne'
+	/// fr: 'Consommation moyenne'
 	String get averageConsumption => 'Consommation moyenne';
 
-	/// en: 'Coût moyen par km'
+	/// fr: 'Coût moyen par km'
 	String get averageCostPerKm => 'Coût moyen par km';
 
-	/// en: 'Depuis 1 an'
+	/// fr: 'Depuis 1 an'
 	String get forThePastYear => 'Depuis 1 an';
 
-	/// en: 'Ajouter un plein'
+	/// fr: 'Ajouter un plein'
 	String get addConsumption => 'Ajouter un plein';
 
-	/// en: 'Infos sur le dernier plein'
+	/// fr: 'Infos sur le dernier plein'
 	String get lastConsumptionInfo => 'Infos sur le dernier plein';
 
-	/// en: 'Distance moyenne entre les pleins'
+	/// fr: 'Distance moyenne entre les pleins'
 	String get averageDistanceBetweenFillUps => 'Distance moyenne entre les pleins';
 
-	/// en: 'Distance estimée avant le prochain plein'
+	/// fr: 'Distance estimée avant le prochain plein'
 	String get estimatedDistanceBeforeNextFillUp => 'Distance estimée avant le prochain plein';
 
-	/// en: 'Distance parcourue'
+	/// fr: 'Distance parcourue'
 	String get distanceDriven => 'Distance parcourue';
 
-	/// en: 'Dépense'
+	/// fr: 'Dépense'
 	String get expense => 'Dépense';
 
-	/// en: 'Nombre de pleins'
+	/// fr: 'Nombre de pleins'
 	String get fillUps => 'Nombre de pleins';
 
-	/// en: 'Date'
+	/// fr: 'Date'
 	String get date => 'Date';
 
-	/// en: 'Prix du litre'
+	/// fr: 'Prix du litre'
 	String get literPrice => 'Prix du litre';
 
-	/// en: 'Volume'
+	/// fr: 'Volume'
 	String get volume => 'Volume';
 
-	/// en: 'Coût'
+	/// fr: 'Coût'
 	String get cost => 'Coût';
 
-	/// en: 'Distance'
+	/// fr: 'Distance'
 	String get distance => 'Distance';
 
-	/// en: 'Consommation'
+	/// fr: 'Consommation'
 	String get consumption => 'Consommation';
 
-	/// en: 'Action rapide'
+	/// fr: 'Action rapide'
 	String get quickAction => 'Action rapide';
 
-	/// en: 'Information'
+	/// fr: 'Information'
 	String get info => 'Information';
 
-	/// en: 'par rapport à la moyenne depuis 1 an'
+	/// fr: 'par rapport à la moyenne depuis 1 an'
 	String get comparedToAverage => 'par rapport à la moyenne depuis 1 an';
 }
 
 // Path: history
-class TranslationsHistoryEn {
-	TranslationsHistoryEn._(this._root);
+class TranslationsHistoryFr {
+	TranslationsHistoryFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Historique'
+	/// fr: 'Historique'
 	String get title => 'Historique';
 }
 
 // Path: statistics
-class TranslationsStatisticsEn {
-	TranslationsStatisticsEn._(this._root);
+class TranslationsStatisticsFr {
+	TranslationsStatisticsFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Statistiques'
+	/// fr: 'Statistiques'
 	String get title => 'Statistiques';
+
+	/// fr: 'Moyenne'
+	String get average => 'Moyenne';
+
+	/// fr: 'Aucune donnée sur cette période'
+	String get noDataForPeriod => 'Aucune donnée sur cette période';
+
+	late final TranslationsStatisticsPeriodFr period = TranslationsStatisticsPeriodFr._(_root);
+	late final TranslationsStatisticsConsumptionChartFr consumptionChart = TranslationsStatisticsConsumptionChartFr._(_root);
+	late final TranslationsStatisticsExpensesChartFr expensesChart = TranslationsStatisticsExpensesChartFr._(_root);
 }
 
 // Path: global.forms
-class TranslationsGlobalFormsEn {
-	TranslationsGlobalFormsEn._(this._root);
+class TranslationsGlobalFormsFr {
+	TranslationsGlobalFormsFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Ce champ est obligatoire'
+	/// fr: 'Ce champ est obligatoire'
 	String get required => 'Ce champ est obligatoire';
 
-	/// en: 'Ce champ est invalide'
+	/// fr: 'Ce champ est invalide'
 	String get invalid => 'Ce champ est invalide';
 
-	/// en: 'Sauvegarder'
+	/// fr: 'Sauvegarder'
 	String get save => 'Sauvegarder';
 
-	/// en: 'Annuler'
+	/// fr: 'Annuler'
 	String get cancel => 'Annuler';
 
-	/// en: 'Enregistrement réussi'
+	/// fr: 'Enregistrement réussi'
 	String get success => 'Enregistrement réussi';
 
-	/// en: 'Une erreur est survenue'
+	/// fr: 'Une erreur est survenue'
 	String get error => 'Une erreur est survenue';
 
-	/// en: 'Non spécifié'
+	/// fr: 'Non spécifié'
 	String get notSpecified => 'Non spécifié';
 }
 
 // Path: global.date
-class TranslationsGlobalDateEn {
-	TranslationsGlobalDateEn._(this._root);
+class TranslationsGlobalDateFr {
+	TranslationsGlobalDateFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Date inconnue'
+	/// fr: 'Date inconnue'
 	String get noDate => 'Date inconnue';
 
-	/// en: 'dd/MM/yyyy'
+	/// fr: 'dd/MM/yyyy'
 	String get format => 'dd/MM/yyyy';
+
+	/// fr: 'dd MMMM yyyy'
+	String get formatReadable => 'dd MMMM yyyy';
+
+	/// fr: 'MMMM'
+	String get monthFormat => 'MMMM';
+
+	/// fr: 'MMM'
+	String get monthShortFormat => 'MMM';
+
+	/// fr: 'MMMM yyyy'
+	String get monthYearFormat => 'MMMM yyyy';
 }
 
 // Path: consumption.place
-class TranslationsConsumptionPlaceEn {
-	TranslationsConsumptionPlaceEn._(this._root);
+class TranslationsConsumptionPlaceFr {
+	TranslationsConsumptionPlaceFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Lieu'
+	/// fr: 'Lieu'
 	String get label => 'Lieu';
 
-	/// en: 'Utiliser ma position actuelle'
+	/// fr: 'Utiliser ma position actuelle'
 	String get utiliserMaPositionActuelle => 'Utiliser ma position actuelle';
 }
 
-/// The flat map containing all translations for locale <en>.
+// Path: statistics.period
+class TranslationsStatisticsPeriodFr {
+	TranslationsStatisticsPeriodFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: '3 mois'
+	String get threeMonths => '3 mois';
+
+	/// fr: '6 mois'
+	String get sixMonths => '6 mois';
+
+	/// fr: '1 an'
+	String get oneYear => '1 an';
+
+	/// fr: 'Tout'
+	String get all => 'Tout';
+}
+
+// Path: statistics.consumptionChart
+class TranslationsStatisticsConsumptionChartFr {
+	TranslationsStatisticsConsumptionChartFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Consommation (L/100km)'
+	String get title => 'Consommation (L/100km)';
+
+	/// fr: 'Plein'
+	String get fillUp => 'Plein';
+
+	/// fr: 'Moyenne sur $count pleins'
+	String movingAverage({required Object count}) => 'Moyenne sur ${count} pleins';
+}
+
+// Path: statistics.expensesChart
+class TranslationsStatisticsExpensesChartFr {
+	TranslationsStatisticsExpensesChartFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Dépenses mensuelles'
+	String get title => 'Dépenses mensuelles';
+}
+
+/// The flat map containing all translations for locale <fr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
 /// The Dart AOT compiler has issues with very large switch statements,
@@ -337,6 +410,10 @@ extension on Translations {
 			'global.forms.notSpecified' => 'Non spécifié',
 			'global.date.noDate' => 'Date inconnue',
 			'global.date.format' => 'dd/MM/yyyy',
+			'global.date.formatReadable' => 'dd MMMM yyyy',
+			'global.date.monthFormat' => 'MMMM',
+			'global.date.monthShortFormat' => 'MMM',
+			'global.date.monthYearFormat' => 'MMMM yyyy',
 			'global.confirm' => 'Confirmer',
 			'global.delete' => 'Supprimer',
 			'global.deleteAll' => 'Tout supprimer',
@@ -387,6 +464,16 @@ extension on Translations {
 			'dashboard.comparedToAverage' => 'par rapport à la moyenne depuis 1 an',
 			'history.title' => 'Historique',
 			'statistics.title' => 'Statistiques',
+			'statistics.average' => 'Moyenne',
+			'statistics.noDataForPeriod' => 'Aucune donnée sur cette période',
+			'statistics.period.threeMonths' => '3 mois',
+			'statistics.period.sixMonths' => '6 mois',
+			'statistics.period.oneYear' => '1 an',
+			'statistics.period.all' => 'Tout',
+			'statistics.consumptionChart.title' => 'Consommation (L/100km)',
+			'statistics.consumptionChart.fillUp' => 'Plein',
+			'statistics.consumptionChart.movingAverage' => ({required Object count}) => 'Moyenne sur ${count} pleins',
+			'statistics.expensesChart.title' => 'Dépenses mensuelles',
 			_ => null,
 		};
 	}

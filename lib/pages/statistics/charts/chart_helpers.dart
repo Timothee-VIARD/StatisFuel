@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
+import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_colors.dart';
 
 /// Helpers shared by the statistics charts: month based X axis, nice Y
@@ -195,11 +196,9 @@ class ChartStyle {
   factory ChartStyle.of(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
-    // The dark theme primary is almost white: the charts keep the brand blue,
-    // lightened for dark backgrounds, and the brand green as accent.
+    // Brand blue (lightened in dark mode) and brand green as accent.
     return ChartStyle._(
-      primary: isDark ? const Color(0xFF5AA9F0) : AppColorsLight.primary,
+      primary: accentColorOf(context),
       accent: AppColorsLight.secondary,
       grid: scheme.onSurface.withValues(alpha: 0.10),
       border: scheme.onSurface.withValues(alpha: 0.20),

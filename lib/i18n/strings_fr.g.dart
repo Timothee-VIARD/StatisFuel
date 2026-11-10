@@ -49,6 +49,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsConsumptionFr consumption = TranslationsConsumptionFr._(_root);
 	late final TranslationsDashboardFr dashboard = TranslationsDashboardFr._(_root);
 	late final TranslationsHistoryFr history = TranslationsHistoryFr._(_root);
+	late final TranslationsPeriodFr period = TranslationsPeriodFr._(_root);
 	late final TranslationsStatisticsFr statistics = TranslationsStatisticsFr._(_root);
 }
 
@@ -182,9 +183,6 @@ class TranslationsDashboardFr {
 	/// fr: 'Coût moyen par km'
 	String get averageCostPerKm => 'Coût moyen par km';
 
-	/// fr: 'Depuis 1 an'
-	String get forThePastYear => 'Depuis 1 an';
-
 	/// fr: 'Ajouter un plein'
 	String get addConsumption => 'Ajouter un plein';
 
@@ -230,8 +228,10 @@ class TranslationsDashboardFr {
 	/// fr: 'Information'
 	String get info => 'Information';
 
-	/// fr: 'par rapport à la moyenne depuis 1 an'
-	String get comparedToAverage => 'par rapport à la moyenne depuis 1 an';
+	/// fr: 'par rapport à la moyenne $period'
+	String comparedToAverage({required Object period}) => 'par rapport à la moyenne ${period}';
+
+	late final TranslationsDashboardEditFr edit = TranslationsDashboardEditFr._(_root);
 }
 
 // Path: history
@@ -244,6 +244,29 @@ class TranslationsHistoryFr {
 
 	/// fr: 'Historique'
 	String get title => 'Historique';
+}
+
+// Path: period
+class TranslationsPeriodFr {
+	TranslationsPeriodFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: '3 mois'
+	String get threeMonths => '3 mois';
+
+	/// fr: '6 mois'
+	String get sixMonths => '6 mois';
+
+	/// fr: '1 an'
+	String get oneYear => '1 an';
+
+	/// fr: 'Tout'
+	String get all => 'Tout';
+
+	late final TranslationsPeriodRangeFr range = TranslationsPeriodRangeFr._(_root);
 }
 
 // Path: statistics
@@ -263,7 +286,6 @@ class TranslationsStatisticsFr {
 	/// fr: 'Aucune donnée sur cette période'
 	String get noDataForPeriod => 'Aucune donnée sur cette période';
 
-	late final TranslationsStatisticsPeriodFr period = TranslationsStatisticsPeriodFr._(_root);
 	late final TranslationsStatisticsConsumptionChartFr consumptionChart = TranslationsStatisticsConsumptionChartFr._(_root);
 	late final TranslationsStatisticsExpensesChartFr expensesChart = TranslationsStatisticsExpensesChartFr._(_root);
 }
@@ -340,25 +362,43 @@ class TranslationsConsumptionPlaceFr {
 	String get utiliserMaPositionActuelle => 'Utiliser ma position actuelle';
 }
 
-// Path: statistics.period
-class TranslationsStatisticsPeriodFr {
-	TranslationsStatisticsPeriodFr._(this._root);
+// Path: dashboard.edit
+class TranslationsDashboardEditFr {
+	TranslationsDashboardEditFr._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// fr: '3 mois'
-	String get threeMonths => '3 mois';
+	/// fr: 'Modifier le tableau de bord'
+	String get title => 'Modifier le tableau de bord';
 
-	/// fr: '6 mois'
-	String get sixMonths => '6 mois';
+	/// fr: 'Période des métriques'
+	String get period => 'Période des métriques';
 
-	/// fr: '1 an'
-	String get oneYear => '1 an';
+	/// fr: 'Terminer'
+	String get done => 'Terminer';
+}
 
-	/// fr: 'Tout'
-	String get all => 'Tout';
+// Path: period.range
+class TranslationsPeriodRangeFr {
+	TranslationsPeriodRangeFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'sur 3 mois'
+	String get threeMonths => 'sur 3 mois';
+
+	/// fr: 'sur 6 mois'
+	String get sixMonths => 'sur 6 mois';
+
+	/// fr: 'sur 1 an'
+	String get oneYear => 'sur 1 an';
+
+	/// fr: 'depuis le début'
+	String get all => 'depuis le début';
 }
 
 // Path: statistics.consumptionChart
@@ -445,7 +485,6 @@ extension on Translations {
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Consommation moyenne',
 			'dashboard.averageCostPerKm' => 'Coût moyen par km',
-			'dashboard.forThePastYear' => 'Depuis 1 an',
 			'dashboard.addConsumption' => 'Ajouter un plein',
 			'dashboard.lastConsumptionInfo' => 'Infos sur le dernier plein',
 			'dashboard.averageDistanceBetweenFillUps' => 'Distance moyenne entre les pleins',
@@ -461,15 +500,22 @@ extension on Translations {
 			'dashboard.consumption' => 'Consommation',
 			'dashboard.quickAction' => 'Action rapide',
 			'dashboard.info' => 'Information',
-			'dashboard.comparedToAverage' => 'par rapport à la moyenne depuis 1 an',
+			'dashboard.comparedToAverage' => ({required Object period}) => 'par rapport à la moyenne ${period}',
+			'dashboard.edit.title' => 'Modifier le tableau de bord',
+			'dashboard.edit.period' => 'Période des métriques',
+			'dashboard.edit.done' => 'Terminer',
 			'history.title' => 'Historique',
+			'period.threeMonths' => '3 mois',
+			'period.sixMonths' => '6 mois',
+			'period.oneYear' => '1 an',
+			'period.all' => 'Tout',
+			'period.range.threeMonths' => 'sur 3 mois',
+			'period.range.sixMonths' => 'sur 6 mois',
+			'period.range.oneYear' => 'sur 1 an',
+			'period.range.all' => 'depuis le début',
 			'statistics.title' => 'Statistiques',
 			'statistics.average' => 'Moyenne',
 			'statistics.noDataForPeriod' => 'Aucune donnée sur cette période',
-			'statistics.period.threeMonths' => '3 mois',
-			'statistics.period.sixMonths' => '6 mois',
-			'statistics.period.oneYear' => '1 an',
-			'statistics.period.all' => 'Tout',
 			'statistics.consumptionChart.title' => 'Consommation (L/100km)',
 			'statistics.consumptionChart.fillUp' => 'Plein',
 			'statistics.consumptionChart.movingAverage' => ({required Object count}) => 'Moyenne sur ${count} pleins',

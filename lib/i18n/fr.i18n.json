@@ -58,7 +58,6 @@
     "title": "Dashboard",
     "averageConsumption": "Consommation moyenne",
     "averageCostPerKm": "Coût moyen par km",
-    "forThePastYear": "Depuis 1 an",
     "addConsumption": "Ajouter un plein",
     "lastConsumptionInfo": "Infos sur le dernier plein",
     "averageDistanceBetweenFillUps": "Distance moyenne entre les pleins",
@@ -74,21 +73,32 @@
     "consumption": "Consommation",
     "quickAction": "Action rapide",
     "info": "Information",
-    "comparedToAverage": "par rapport à la moyenne depuis 1 an"
+    "comparedToAverage": "par rapport à la moyenne $period",
+    "edit": {
+      "title": "Modifier le tableau de bord",
+      "period": "Période des métriques",
+      "done": "Terminer"
+    }
   },
   "history": {
     "title": "Historique"
+  },
+  "period": {
+    "threeMonths": "3 mois",
+    "sixMonths": "6 mois",
+    "oneYear": "1 an",
+    "all": "Tout",
+    "range": {
+      "threeMonths": "sur 3 mois",
+      "sixMonths": "sur 6 mois",
+      "oneYear": "sur 1 an",
+      "all": "depuis le début"
+    }
   },
   "statistics": {
     "title": "Statistiques",
     "average": "Moyenne",
     "noDataForPeriod": "Aucune donnée sur cette période",
-    "period": {
-      "threeMonths": "3 mois",
-      "sixMonths": "6 mois",
-      "oneYear": "1 an",
-      "all": "Tout"
-    },
     "consumptionChart": {
       "title": "Consommation (L/100km)",
       "fillUp": "Plein",

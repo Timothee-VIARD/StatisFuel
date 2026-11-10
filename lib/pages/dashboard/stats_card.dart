@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:statisfuel/global/card.dart';
 import 'package:statisfuel/pages/dashboard/state/cubit.dart';
@@ -6,6 +7,9 @@ import 'package:statisfuel/pages/dashboard/state/state.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
 typedef Selector<M> = BlocSelector<DashboardCubit, DashboardState, M>;
+
+/// Displayed instead of a metric when the period has no fill-up.
+const String noValue = '—';
 
 /// Carte affichant une valeur sélectionnée depuis l'état du tableau de bord.
 ///
@@ -43,6 +47,10 @@ class StatsCard<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return DashboardEditTrigger(child: _buildCard(context));
+  }
+
+  Widget _buildCard(BuildContext context) {
     return TVCard(
       title: (context) => title,
       content: ConstrainedBox(
@@ -62,7 +70,7 @@ class StatsCard<T> extends StatelessWidget {
                   children: [
                     if (formatter != null)
                       Text(
-                        formatter!(data.value),
+                        data.value == null ? noValue : formatter!(data.value),
                         style: Theme.of(context).textTheme.displayLarge,
                       ),
                     if (details != null) Text(details!),
@@ -74,6 +82,24 @@ class StatsCard<T> extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/// Opens the dashboard edit mode on a long press on [child] (a metric).
+class DashboardEditTrigger extends StatelessWidget {
+  final Widget child;
+
+  const DashboardEditTrigger({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onLongPress: () {
+        HapticFeedback.mediumImpact();
+        context.read<DashboardCubit>().startEditing();
+      },
+      child: child,
     );
   }
 }

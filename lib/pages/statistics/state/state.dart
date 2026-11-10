@@ -1,19 +1,19 @@
 import 'package:equatable/equatable.dart';
 import 'package:statisfuel/collections/collections.dart';
 
-import 'period.dart';
+import 'package:statisfuel/global/period/period.dart';
 
 class StatisticsState extends Equatable {
   final bool isLoading;
   final List<Consumption> consumptions;
-  final StatisticsPeriod period;
+  final Period period;
   final String? errorMessage;
   final String? successMessage;
 
   const StatisticsState({
     this.isLoading = false,
     this.consumptions = const [],
-    this.period = StatisticsPeriod.oneYear,
+    this.period = Period.oneYear,
     this.errorMessage,
     this.successMessage,
   });
@@ -21,7 +21,7 @@ class StatisticsState extends Equatable {
   StatisticsState copyWith({
     bool? isLoading,
     List<Consumption>? consumptions,
-    StatisticsPeriod? period,
+    Period? period,
     String? errorMessage,
     String? successMessage,
   }) {

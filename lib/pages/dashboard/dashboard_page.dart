@@ -3,9 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:intl/intl.dart';
 import 'package:statisfuel/global/dashed_arrow.dart';
+import 'package:statisfuel/global/period/period.dart';
 import 'package:statisfuel/global/widget.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/dashboard/dialogs/new_consumption_dialog.dart';
+import 'package:statisfuel/pages/dashboard/edit_panel.dart';
 import 'package:statisfuel/pages/dashboard/state/cubit.dart';
 import 'package:statisfuel/pages/dashboard/state/state.dart';
 import 'package:statisfuel/pages/dashboard/stats_card.dart';
@@ -40,18 +42,43 @@ class DashboardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isEditing = context.select<DashboardCubit, bool>(
+      (cubit) => cubit.state.isEditing,
+    );
+    // The back gesture leaves the edit mode instead of closing the app.
+    return PopScope(
+      canPop: !isEditing,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          context.read<DashboardCubit>().stopEditing();
+        }
+      },
+      child: _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppConfig.padding * 3),
       child: SingleChildScrollView(
         child: Column(
           spacing: AppConfig.spacing * 2,
           children: [
-            Center(
-              child: Text(
-                t.dashboard.title,
-                style:
-                    const TextStyle(fontSize: 24, fontFamily: 'MPLUSRounded1c'),
-              ),
+            // The edit panel is grouped with the title: hidden, it takes no
+            // space (not even the spacing of the page column).
+            Column(
+              children: [
+                Center(
+                  child: Text(
+                    t.dashboard.title,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontFamily: 'MPLUSRounded1c',
+                    ),
+                  ),
+                ),
+                const DashboardEditPanel(),
+              ],
             ),
             buildInfoCard(),
             IntrinsicHeight(
@@ -66,7 +93,6 @@ class DashboardView extends StatelessWidget {
                       formatter: (value) =>
                           value.toFormattedString(unit: t.unit.litersPer100km),
                       icon: Icons.speed,
-                      details: t.dashboard.forThePastYear,
                     ),
                   ),
                   Expanded(
@@ -78,7 +104,6 @@ class DashboardView extends StatelessWidget {
                         format: NumberFormat('#,##0.000', 'fr_FR'),
                       ),
                       icon: Icons.trending_flat,
-                      details: t.dashboard.forThePastYear,
                     ),
                   ),
                 ],
@@ -101,7 +126,6 @@ class DashboardView extends StatelessWidget {
                         format: NumberFormat('#,##0', 'fr_FR'),
                       ),
                       icon: Icons.directions_car,
-                      details: t.dashboard.forThePastYear,
                     ),
                   ),
                   Expanded(
@@ -112,7 +136,6 @@ class DashboardView extends StatelessWidget {
                         unit: t.unit.price,
                       ),
                       icon: Icons.euro,
-                      details: t.dashboard.forThePastYear,
                     ),
                   ),
                 ],
@@ -123,7 +146,6 @@ class DashboardView extends StatelessWidget {
               selector: (state) => state.totalFillUps,
               formatter: (value) => value.toString(),
               icon: Icons.local_gas_station,
-              details: t.dashboard.forThePastYear,
             ),
           ],
         ),
@@ -133,87 +155,91 @@ class DashboardView extends StatelessWidget {
 }
 
 Widget buildAverageDistance() {
-  return TVCard(
-    title: (context) => t.dashboard.averageDistanceBetweenFillUps,
-    content: ConstrainedBox(
-      constraints: const BoxConstraints(minWidth: double.infinity),
-      child: Selector(
-        selector: (state) => (
-          value: state.averageDistance,
-          isLoading: state.isLoading,
-          lastConsumption: state.lastConsumption
-        ),
-        builder: (context, data) {
-          if (data.isLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          return Column(
-            spacing: AppConfig.spacing,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Column(
-                children: [
-                  Text(
-                    data.value.toFormattedString(unit: t.unit.distance),
-                    style: Theme.of(context).textTheme.displayLarge,
-                  ),
-                  Text(t.dashboard.forThePastYear),
-                ],
-              ),
-              Row(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
-                      color: Theme.of(context)
-                          .colorScheme
-                          .primary
-                          .withValues(alpha: 0.20),
+  return DashboardEditTrigger(
+    child: TVCard(
+      title: (context) => t.dashboard.averageDistanceBetweenFillUps,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: double.infinity),
+        child: Selector(
+          selector: (state) => (
+            value: state.averageDistance,
+            isLoading: state.isLoading,
+            lastConsumption: state.lastConsumption
+          ),
+          builder: (context, data) {
+            if (data.isLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            return Column(
+              spacing: AppConfig.spacing,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Column(
+                  children: [
+                    Text(
+                      data.value == null
+                          ? noValue
+                          : data.value.toFormattedString(unit: t.unit.distance),
+                      style: Theme.of(context).textTheme.displayLarge,
                     ),
-                    padding: const EdgeInsets.all(5),
-                    child: Icon(
-                      Icons.directions_car,
-                      size: 48,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                  const Expanded(child: DashedArrow()),
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
-                      color: Theme.of(context)
-                          .colorScheme
-                          .primary
-                          .withValues(alpha: 0.20),
-                    ),
-                    padding: const EdgeInsets.all(5),
-                    child: Icon(
-                      Icons.local_gas_station,
-                      size: 48,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                ],
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: RichText(
-                  text: TextSpan(
-                    text: '${t.dashboard.estimatedDistanceBeforeNextFillUp} : ',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    children: [
-                      TextSpan(
-                        text: data.lastConsumption?.distance
-                            .toFormattedString(unit: t.unit.distance),
-                        style: Theme.of(context).textTheme.displaySmall,
+                  ],
+                ),
+                Row(
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(100),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .primary
+                            .withValues(alpha: 0.20),
                       ),
-                    ],
+                      padding: const EdgeInsets.all(5),
+                      child: Icon(
+                        Icons.directions_car,
+                        size: 48,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    const Expanded(child: DashedArrow()),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(100),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .primary
+                            .withValues(alpha: 0.20),
+                      ),
+                      padding: const EdgeInsets.all(5),
+                      child: Icon(
+                        Icons.local_gas_station,
+                        size: 48,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: RichText(
+                    text: TextSpan(
+                      text:
+                          '${t.dashboard.estimatedDistanceBeforeNextFillUp} : ',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      children: [
+                        TextSpan(
+                          text: data.lastConsumption?.distance
+                              .toFormattedString(unit: t.unit.distance),
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     ),
   );
@@ -410,13 +436,21 @@ Widget buildInfoCard() {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '$prefix${value.toFormattedString(unit: t.unit.litersPer100km)}',
+                    value == null
+                        ? noValue
+                        : '$prefix${value.toFormattedString(unit: t.unit.litersPer100km)}',
                     style: Theme.of(context).textTheme.displayLarge?.copyWith(
                           color: textColor,
                         ),
                   ),
                   Text(
-                    t.dashboard.comparedToAverage,
+                    t.dashboard.comparedToAverage(
+                      period: context
+                          .select<DashboardCubit, Period>(
+                            (cubit) => cubit.state.period,
+                          )
+                          .rangeLabel,
+                    ),
                   ),
                 ],
               ),

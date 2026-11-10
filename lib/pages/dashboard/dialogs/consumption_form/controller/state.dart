@@ -29,5 +29,6 @@ class NewConsumptionState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [consumption, isSubmitting, isSuccess, errorMessage];
+  List<Object?> get props =>
+      [consumption, isSubmitting, isSuccess, errorMessage];
 }

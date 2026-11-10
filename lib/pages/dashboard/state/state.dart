@@ -1,7 +1,13 @@
 import 'package:equatable/equatable.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/period/period.dart';
 
 class DashboardState extends Equatable {
+  final Period period;
+
+  /// Edit mode of the dashboard (opened by a long press on a metric). For
+  /// now it only allows choosing [period].
+  final bool isEditing;
   final Consumption? lastConsumption;
   final double? averageConsumption;
   final double? averageCostPerKm;
@@ -16,6 +22,8 @@ class DashboardState extends Equatable {
   final String? errorMessage;
 
   const DashboardState({
+    this.period = Period.oneYear,
+    this.isEditing = false,
     this.lastConsumption,
     this.averageConsumption,
     this.averageCostPerKm,
@@ -31,6 +39,8 @@ class DashboardState extends Equatable {
   });
 
   DashboardState copyWith({
+    Period? period,
+    bool? isEditing,
     Consumption? lastConsumption,
     double? averageConsumption,
     double? averageCostPerKm,
@@ -45,6 +55,8 @@ class DashboardState extends Equatable {
     String? errorMessage,
   }) {
     return DashboardState(
+      period: period ?? this.period,
+      isEditing: isEditing ?? this.isEditing,
       lastConsumption: lastConsumption ?? this.lastConsumption,
       averageConsumption: averageConsumption ?? this.averageConsumption,
       averageCostPerKm: averageCostPerKm ?? this.averageCostPerKm,
@@ -63,6 +75,8 @@ class DashboardState extends Equatable {
 
   @override
   List<Object?> get props => [
+        period,
+        isEditing,
         lastConsumption,
         averageConsumption,
         averageCostPerKm,

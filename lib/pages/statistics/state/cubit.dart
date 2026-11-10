@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:statisfuel/global/period/period.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 
-import 'period.dart';
 import 'state.dart';
 
 class StatisticsCubit extends Cubit<StatisticsState> {
@@ -26,7 +26,7 @@ class StatisticsCubit extends Cubit<StatisticsState> {
     }
   }
 
-  void setPeriod(StatisticsPeriod period) {
+  void setPeriod(Period period) {
     emit(state.copyWith(period: period));
   }
 }

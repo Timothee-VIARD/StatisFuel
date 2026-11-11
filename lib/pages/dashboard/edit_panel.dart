@@ -18,29 +18,11 @@ class DashboardEditPanel extends StatefulWidget {
 }
 
 class _DashboardEditPanelState extends State<DashboardEditPanel> {
-  final _panelKey = GlobalKey();
-
-  /// The long press may happen on a card far below: the panel is scrolled
-  /// into view once it is displayed.
-  void _revealPanel() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final panelContext = _panelKey.currentContext;
-      if (panelContext != null && panelContext.mounted) {
-        Scrollable.ensureVisible(
-          panelContext,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-
+  // The page scrolls to the top when the edit mode starts or ends (see
+  // `DashboardView`), so that the panel and the title are visible.
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<DashboardCubit, DashboardState>(
-      listenWhen: (previous, current) =>
-          !previous.isEditing && current.isEditing,
-      listener: (context, state) => _revealPanel(),
+    return BlocBuilder<DashboardCubit, DashboardState>(
       buildWhen: (previous, current) =>
           previous.isEditing != current.isEditing ||
           previous.period != current.period,
@@ -82,7 +64,6 @@ class _DashboardEditPanelState extends State<DashboardEditPanel> {
     final cubit = context.read<DashboardCubit>();
 
     return Container(
-      key: _panelKey,
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(
         AppConfig.padding * 1.5,

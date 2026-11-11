@@ -37,8 +37,36 @@ class DashboardPage extends StatelessWidget {
   }
 }
 
-class DashboardView extends StatelessWidget {
+class DashboardView extends StatefulWidget {
   const DashboardView({super.key});
+
+  @override
+  State<DashboardView> createState() => _DashboardViewState();
+}
+
+class _DashboardViewState extends State<DashboardView> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  /// Back to the top of the page: the edit panel (entering the edit mode)
+  /// or the title (leaving it) is visible. Only this vertical scroll view
+  /// moves, not the horizontal page view that contains the page.
+  void _scrollToTop() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +81,12 @@ class DashboardView extends StatelessWidget {
           context.read<DashboardCubit>().stopEditing();
         }
       },
-      child: _buildContent(context),
+      child: BlocListener<DashboardCubit, DashboardState>(
+        listenWhen: (previous, current) =>
+            previous.isEditing != current.isEditing,
+        listener: (context, state) => _scrollToTop(),
+        child: _buildContent(context),
+      ),
     );
   }
 
@@ -61,6 +94,7 @@ class DashboardView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppConfig.padding * 3),
       child: SingleChildScrollView(
+        controller: _scrollController,
         child: Column(
           spacing: AppConfig.spacing * 2,
           children: [

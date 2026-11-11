@@ -117,6 +117,9 @@ class TranslationsUnitFr {
 
 	/// fr: '€/km'
 	String get costPerKm => '€/km';
+
+	/// fr: 'pleins'
+	String get fillUps => 'pleins';
 }
 
 // Path: consumption
@@ -288,6 +291,7 @@ class TranslationsStatisticsFr {
 
 	late final TranslationsStatisticsConsumptionChartFr consumptionChart = TranslationsStatisticsConsumptionChartFr._(_root);
 	late final TranslationsStatisticsExpensesChartFr expensesChart = TranslationsStatisticsExpensesChartFr._(_root);
+	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
 }
 
 // Path: global.forms
@@ -431,6 +435,194 @@ class TranslationsStatisticsExpensesChartFr {
 	String get title => 'Dépenses mensuelles';
 }
 
+// Path: statistics.chart
+class TranslationsStatisticsChartFr {
+	TranslationsStatisticsChartFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ajouter un graphique'
+	String get add => 'Ajouter un graphique';
+
+	/// fr: 'Nouveau graphique'
+	String get newTitle => 'Nouveau graphique';
+
+	/// fr: 'Modifier le graphique'
+	String get editTitle => 'Modifier le graphique';
+
+	/// fr: 'Aperçu'
+	String get preview => 'Aperçu';
+
+	/// fr: 'Titre'
+	String get title => 'Titre';
+
+	/// fr: 'Ex. : Prix du litre'
+	String get titleHint => 'Ex. : Prix du litre';
+
+	/// fr: 'Type'
+	String get type => 'Type';
+
+	late final TranslationsStatisticsChartKindFr kind = TranslationsStatisticsChartKindFr._(_root);
+
+	/// fr: 'Données'
+	String get data => 'Données';
+
+	/// fr: 'Ajouter une donnée'
+	String get addSeries => 'Ajouter une donnée';
+
+	/// fr: 'Retirer cette donnée'
+	String get removeSeries => 'Retirer cette donnée';
+
+	/// fr: 'Donnée'
+	String get metric => 'Donnée';
+
+	/// fr: 'Regroupement'
+	String get aggregation => 'Regroupement';
+
+	/// fr: 'Moyenne mobile'
+	String get movingAverage => 'Moyenne mobile';
+
+	/// fr: 'Aucune'
+	String get movingAverageNone => 'Aucune';
+
+	/// fr: 'Sur $count pleins'
+	String movingAverageCount({required Object count}) => 'Sur ${count} pleins';
+
+	/// fr: 'Style'
+	String get style => 'Style';
+
+	late final TranslationsStatisticsChartStylesFr styles = TranslationsStatisticsChartStylesFr._(_root);
+
+	/// fr: 'Couleur'
+	String get color => 'Couleur';
+
+	/// fr: 'Options'
+	String get options => 'Options';
+
+	/// fr: 'Ligne de moyenne'
+	String get averageLine => 'Ligne de moyenne';
+
+	/// fr: 'Axe vertical à partir de 0'
+	String get yFromZero => 'Axe vertical à partir de 0';
+
+	/// fr: 'Courbe de tendance'
+	String get trend => 'Courbe de tendance';
+
+	/// fr: 'Tendance : $value / mois'
+	String trendLegend({required Object value}) => 'Tendance : ${value} / mois';
+
+	/// fr: 'Enregistrer'
+	String get save => 'Enregistrer';
+
+	/// fr: 'Modifier'
+	String get edit => 'Modifier';
+
+	/// fr: 'Supprimer le graphique « $title » ?'
+	String deleteConfirm({required Object title}) => 'Supprimer le graphique « ${title} » ?';
+
+	late final TranslationsStatisticsChartMetricsFr metrics = TranslationsStatisticsChartMetricsFr._(_root);
+	late final TranslationsStatisticsChartAggregationsFr aggregations = TranslationsStatisticsChartAggregationsFr._(_root);
+	late final TranslationsStatisticsChartSeriesLabelFr seriesLabel = TranslationsStatisticsChartSeriesLabelFr._(_root);
+}
+
+// Path: statistics.chart.kind
+class TranslationsStatisticsChartKindFr {
+	TranslationsStatisticsChartKindFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Courbe'
+	String get line => 'Courbe';
+
+	/// fr: 'Barres'
+	String get bar => 'Barres';
+}
+
+// Path: statistics.chart.styles
+class TranslationsStatisticsChartStylesFr {
+	TranslationsStatisticsChartStylesFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Principal'
+	String get main => 'Principal';
+
+	/// fr: 'Discret'
+	String get light => 'Discret';
+}
+
+// Path: statistics.chart.metrics
+class TranslationsStatisticsChartMetricsFr {
+	TranslationsStatisticsChartMetricsFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Consommation'
+	String get litersPer100km => 'Consommation';
+
+	/// fr: 'Coût par km'
+	String get costPerKm => 'Coût par km';
+
+	/// fr: 'Prix du litre'
+	String get pricePerLiter => 'Prix du litre';
+
+	/// fr: 'Dépense'
+	String get totalPrice => 'Dépense';
+
+	/// fr: 'Volume'
+	String get liters => 'Volume';
+
+	/// fr: 'Distance'
+	String get distance => 'Distance';
+
+	/// fr: 'Nombre de pleins'
+	String get fillUps => 'Nombre de pleins';
+}
+
+// Path: statistics.chart.aggregations
+class TranslationsStatisticsChartAggregationsFr {
+	TranslationsStatisticsChartAggregationsFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Par plein'
+	String get perFillUp => 'Par plein';
+
+	/// fr: 'Total par mois'
+	String get monthlySum => 'Total par mois';
+
+	/// fr: 'Moyenne par mois'
+	String get monthlyAverage => 'Moyenne par mois';
+}
+
+// Path: statistics.chart.seriesLabel
+class TranslationsStatisticsChartSeriesLabelFr {
+	TranslationsStatisticsChartSeriesLabelFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: '$metric (moy. $count pleins)'
+	String movingAverage({required Object metric, required Object count}) => '${metric} (moy. ${count} pleins)';
+
+	/// fr: '$metric (total/mois)'
+	String monthlySum({required Object metric}) => '${metric} (total/mois)';
+
+	/// fr: '$metric (moy./mois)'
+	String monthlyAverage({required Object metric}) => '${metric} (moy./mois)';
+}
+
 /// The flat map containing all translations for locale <fr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -468,6 +660,7 @@ extension on Translations {
 			'unit.pricePerLiter' => '€/L',
 			'unit.litersPer100km' => 'L/100km',
 			'unit.costPerKm' => '€/km',
+			'unit.fillUps' => 'pleins',
 			'consumption.warningDeleteAll' => 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?',
 			'consumption.noData' => 'Aucune consommation trouvée',
 			'consumption.totalPrice' => 'Prix total',
@@ -520,6 +713,48 @@ extension on Translations {
 			'statistics.consumptionChart.fillUp' => 'Plein',
 			'statistics.consumptionChart.movingAverage' => ({required Object count}) => 'Moyenne sur ${count} pleins',
 			'statistics.expensesChart.title' => 'Dépenses mensuelles',
+			'statistics.chart.add' => 'Ajouter un graphique',
+			'statistics.chart.newTitle' => 'Nouveau graphique',
+			'statistics.chart.editTitle' => 'Modifier le graphique',
+			'statistics.chart.preview' => 'Aperçu',
+			'statistics.chart.title' => 'Titre',
+			'statistics.chart.titleHint' => 'Ex. : Prix du litre',
+			'statistics.chart.type' => 'Type',
+			'statistics.chart.kind.line' => 'Courbe',
+			'statistics.chart.kind.bar' => 'Barres',
+			'statistics.chart.data' => 'Données',
+			'statistics.chart.addSeries' => 'Ajouter une donnée',
+			'statistics.chart.removeSeries' => 'Retirer cette donnée',
+			'statistics.chart.metric' => 'Donnée',
+			'statistics.chart.aggregation' => 'Regroupement',
+			'statistics.chart.movingAverage' => 'Moyenne mobile',
+			'statistics.chart.movingAverageNone' => 'Aucune',
+			'statistics.chart.movingAverageCount' => ({required Object count}) => 'Sur ${count} pleins',
+			'statistics.chart.style' => 'Style',
+			'statistics.chart.styles.main' => 'Principal',
+			'statistics.chart.styles.light' => 'Discret',
+			'statistics.chart.color' => 'Couleur',
+			'statistics.chart.options' => 'Options',
+			'statistics.chart.averageLine' => 'Ligne de moyenne',
+			'statistics.chart.yFromZero' => 'Axe vertical à partir de 0',
+			'statistics.chart.trend' => 'Courbe de tendance',
+			'statistics.chart.trendLegend' => ({required Object value}) => 'Tendance : ${value} / mois',
+			'statistics.chart.save' => 'Enregistrer',
+			'statistics.chart.edit' => 'Modifier',
+			'statistics.chart.deleteConfirm' => ({required Object title}) => 'Supprimer le graphique « ${title} » ?',
+			'statistics.chart.metrics.litersPer100km' => 'Consommation',
+			'statistics.chart.metrics.costPerKm' => 'Coût par km',
+			'statistics.chart.metrics.pricePerLiter' => 'Prix du litre',
+			'statistics.chart.metrics.totalPrice' => 'Dépense',
+			'statistics.chart.metrics.liters' => 'Volume',
+			'statistics.chart.metrics.distance' => 'Distance',
+			'statistics.chart.metrics.fillUps' => 'Nombre de pleins',
+			'statistics.chart.aggregations.perFillUp' => 'Par plein',
+			'statistics.chart.aggregations.monthlySum' => 'Total par mois',
+			'statistics.chart.aggregations.monthlyAverage' => 'Moyenne par mois',
+			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (moy. ${count} pleins)',
+			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/mois)',
+			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (moy./mois)',
 			_ => null,
 		};
 	}

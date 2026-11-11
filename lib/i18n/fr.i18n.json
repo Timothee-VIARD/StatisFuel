@@ -34,7 +34,8 @@
     "price": "€",
     "pricePerLiter": "€/L",
     "litersPer100km": "L/100km",
-    "costPerKm": "€/km"
+    "costPerKm": "€/km",
+    "fillUps": "pleins"
   },
   "consumption": {
     "warningDeleteAll": "Êtes-vous sûr de vouloir supprimer toutes les consommations ?",
@@ -106,6 +107,60 @@
     },
     "expensesChart": {
       "title": "Dépenses mensuelles"
+    },
+    "chart": {
+      "add": "Ajouter un graphique",
+      "newTitle": "Nouveau graphique",
+      "editTitle": "Modifier le graphique",
+      "preview": "Aperçu",
+      "title": "Titre",
+      "titleHint": "Ex. : Prix du litre",
+      "type": "Type",
+      "kind": {
+        "line": "Courbe",
+        "bar": "Barres"
+      },
+      "data": "Données",
+      "addSeries": "Ajouter une donnée",
+      "removeSeries": "Retirer cette donnée",
+      "metric": "Donnée",
+      "aggregation": "Regroupement",
+      "movingAverage": "Moyenne mobile",
+      "movingAverageNone": "Aucune",
+      "movingAverageCount": "Sur $count pleins",
+      "style": "Style",
+      "styles": {
+        "main": "Principal",
+        "light": "Discret"
+      },
+      "color": "Couleur",
+      "options": "Options",
+      "averageLine": "Ligne de moyenne",
+      "yFromZero": "Axe vertical à partir de 0",
+      "trend": "Courbe de tendance",
+      "trendLegend": "Tendance : $value / mois",
+      "save": "Enregistrer",
+      "edit": "Modifier",
+      "deleteConfirm": "Supprimer le graphique « $title » ?",
+      "metrics": {
+        "litersPer100km": "Consommation",
+        "costPerKm": "Coût par km",
+        "pricePerLiter": "Prix du litre",
+        "totalPrice": "Dépense",
+        "liters": "Volume",
+        "distance": "Distance",
+        "fillUps": "Nombre de pleins"
+      },
+      "aggregations": {
+        "perFillUp": "Par plein",
+        "monthlySum": "Total par mois",
+        "monthlyAverage": "Moyenne par mois"
+      },
+      "seriesLabel": {
+        "movingAverage": "$metric (moy. $count pleins)",
+        "monthlySum": "$metric (total/mois)",
+        "monthlyAverage": "$metric (moy./mois)"
+      }
     }
   }
 }

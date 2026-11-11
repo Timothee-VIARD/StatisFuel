@@ -7,7 +7,10 @@ class TVCard extends StatelessWidget {
   final Widget content;
   final String Function(BuildContext context)? title;
 
-  const TVCard({super.key, required this.content, this.title});
+  /// Optional widget at the end of the title row (e.g. a menu button).
+  final Widget? action;
+
+  const TVCard({super.key, required this.content, this.title, this.action});
 
   @override
   Widget build(BuildContext context) {
@@ -50,12 +53,19 @@ class TVCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (title != null)
-              Text(
-                title!(context),
-                style: Theme.of(context)
-                    .textTheme
-                    .displayMedium
-                    ?.copyWith(color: effectiveForegroundColor),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      title!(context),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(color: effectiveForegroundColor),
+                    ),
+                  ),
+                  if (action != null) action!,
+                ],
               ),
             content,
           ],

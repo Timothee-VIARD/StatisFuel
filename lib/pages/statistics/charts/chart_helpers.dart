@@ -123,19 +123,6 @@ String fullDateLabel(BuildContext context, DateTime date) => DateFormat(
       _languageCode(context),
     ).format(date);
 
-final NumberFormat consumptionAxisFormat = NumberFormat('0.0', 'fr_FR');
-final NumberFormat consumptionFormat = NumberFormat('0.00', 'fr_FR');
-final NumberFormat currencyAxisFormat = NumberFormat.currency(
-  locale: 'fr_FR',
-  symbol: t.unit.price,
-  decimalDigits: 0,
-);
-final NumberFormat currencyFormat = NumberFormat.currency(
-  locale: 'fr_FR',
-  symbol: t.unit.price,
-  decimalDigits: 2,
-);
-
 /// Rounds a raw interval to 1, 2 or 5 times a power of ten.
 double niceInterval(double range, {int targetTicks = 4}) {
   final raw = range / targetTicks;
@@ -207,6 +194,18 @@ class ChartStyle {
       tooltipText: scheme.onInverseSurface,
     );
   }
+
+  /// Color of the series number [index] of a chart: brand blue, brand
+  /// green, then orange and purple.
+  Color seriesColor(int index) => switch (index % 4) {
+        0 => primary,
+        1 => accent,
+        2 => const Color(0xFFF2994A),
+        _ => const Color(0xFF9B6BDF),
+      };
+
+  /// Number of colors offered by [seriesColor].
+  static const int paletteSize = 4;
 
   TextStyle get labelStyle =>
       TextStyle(fontSize: chartLabelFontSize, color: labels, height: 1.2);

@@ -43,16 +43,38 @@ class SeriesData {
 
 /// Computes [series] from [data], between [from] (null: everything) and
 /// [to] (null: the last fill-up).
+///
+/// [monthSlots]: the X axis is made of month slots (charts with bars) where
+/// month `key` is centred on `x = key`; otherwise it is a continuous time
+/// axis (see [monthPositionOf]).
 SeriesData computeSeries(
   ChartSeries series,
   List<Consumption> data, {
-  required ChartKind kind,
+  required bool monthSlots,
   DateTime? from,
   DateTime? to,
 }) {
-  return series.aggregation.isMonthly
-      ? _monthly(series, data, kind: kind, from: from, to: to)
-      : _perFillUp(series, data, from: from);
+  if (series.aggregation.isMonthly) {
+    return _monthly(series, data, monthSlots: monthSlots, from: from, to: to);
+  }
+  if (!monthSlots) {
+    return _perFillUp(series, data, from: from);
+  }
+  // Month slots start at the 1st day of the first month, and month `key`
+  // spans [key - 0.5, key + 0.5].
+  final result = _perFillUp(
+    series,
+    data,
+    from: from != null ? DateTime(from.year, from.month) : null,
+  );
+  return SeriesData(
+    series: series,
+    hasLeadingPoint: result.hasLeadingPoint,
+    points: [
+      for (final point in result.points)
+        ChartPoint(x: point.x - 0.5, y: point.y, date: point.date),
+    ],
+  );
 }
 
 SeriesData _perFillUp(
@@ -115,7 +137,7 @@ SeriesData _perFillUp(
 SeriesData _monthly(
   ChartSeries series,
   List<Consumption> data, {
-  required ChartKind kind,
+  required bool monthSlots,
   DateTime? from,
   DateTime? to,
 }) {
@@ -159,8 +181,8 @@ SeriesData _monthly(
     }
     points.add(
       ChartPoint(
-        // Lines put the monthly value in the middle of the month.
-        x: kind == ChartKind.bar ? key.toDouble() : key + 0.5,
+        // On a time axis, the monthly value is in the middle of the month.
+        x: monthSlots ? key.toDouble() : key + 0.5,
         y: y,
         date: dateFromMonthKey(key),
       ),

@@ -510,6 +510,21 @@ class TranslationsStatisticsChartFr {
 	/// fr: 'Courbe de tendance'
 	String get trend => 'Courbe de tendance';
 
+	/// fr: 'Échelle séparée (axe de droite)'
+	String get separateScale => 'Échelle séparée (axe de droite)';
+
+	/// fr: 'Unité différente de la première donnée'
+	String get separateScaleForced => 'Unité différente de la première donnée';
+
+	/// fr: 'Nom de l'axe de gauche'
+	String get leftAxisName => 'Nom de l\'axe de gauche';
+
+	/// fr: 'Nom de l'axe de droite'
+	String get rightAxisName => 'Nom de l\'axe de droite';
+
+	/// fr: 'Facultatif : vide, le nom est automatique'
+	String get axisNameHelper => 'Facultatif : vide, le nom est automatique';
+
 	/// fr: 'Tendance : $value / mois'
 	String trendLegend({required Object value}) => 'Tendance : ${value} / mois';
 
@@ -521,6 +536,18 @@ class TranslationsStatisticsChartFr {
 
 	/// fr: 'Supprimer le graphique « $title » ?'
 	String deleteConfirm({required Object title}) => 'Supprimer le graphique « ${title} » ?';
+
+	/// fr: 'Supprimer tous les graphiques'
+	String get deleteAll => 'Supprimer tous les graphiques';
+
+	/// fr: 'Supprimer tous les graphiques de la page, y compris ceux par défaut ? Vous pourrez restaurer les graphiques par défaut.'
+	String get deleteAllConfirm => 'Supprimer tous les graphiques de la page, y compris ceux par défaut ? Vous pourrez restaurer les graphiques par défaut.';
+
+	/// fr: 'Restaurer les graphiques par défaut'
+	String get restoreDefaults => 'Restaurer les graphiques par défaut';
+
+	/// fr: 'Aucun graphique'
+	String get noCharts => 'Aucun graphique';
 
 	late final TranslationsStatisticsChartMetricsFr metrics = TranslationsStatisticsChartMetricsFr._(_root);
 	late final TranslationsStatisticsChartAggregationsFr aggregations = TranslationsStatisticsChartAggregationsFr._(_root);
@@ -738,10 +765,19 @@ extension on Translations {
 			'statistics.chart.averageLine' => 'Ligne de moyenne',
 			'statistics.chart.yFromZero' => 'Axe vertical à partir de 0',
 			'statistics.chart.trend' => 'Courbe de tendance',
+			'statistics.chart.separateScale' => 'Échelle séparée (axe de droite)',
+			'statistics.chart.separateScaleForced' => 'Unité différente de la première donnée',
+			'statistics.chart.leftAxisName' => 'Nom de l\'axe de gauche',
+			'statistics.chart.rightAxisName' => 'Nom de l\'axe de droite',
+			'statistics.chart.axisNameHelper' => 'Facultatif : vide, le nom est automatique',
 			'statistics.chart.trendLegend' => ({required Object value}) => 'Tendance : ${value} / mois',
 			'statistics.chart.save' => 'Enregistrer',
 			'statistics.chart.edit' => 'Modifier',
 			'statistics.chart.deleteConfirm' => ({required Object title}) => 'Supprimer le graphique « ${title} » ?',
+			'statistics.chart.deleteAll' => 'Supprimer tous les graphiques',
+			'statistics.chart.deleteAllConfirm' => 'Supprimer tous les graphiques de la page, y compris ceux par défaut ? Vous pourrez restaurer les graphiques par défaut.',
+			'statistics.chart.restoreDefaults' => 'Restaurer les graphiques par défaut',
+			'statistics.chart.noCharts' => 'Aucun graphique',
 			'statistics.chart.metrics.litersPer100km' => 'Consommation',
 			'statistics.chart.metrics.costPerKm' => 'Coût par km',
 			'statistics.chart.metrics.pricePerLiter' => 'Prix du litre',

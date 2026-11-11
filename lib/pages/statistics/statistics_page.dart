@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/period/period_selector.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
-import 'package:statisfuel/pages/statistics/charts/builtin_charts.dart';
 import 'package:statisfuel/pages/statistics/charts/chart_config.dart';
 import 'package:statisfuel/pages/statistics/charts/chart_editor.dart';
 import 'package:statisfuel/pages/statistics/charts/stat_chart.dart';
@@ -34,14 +33,22 @@ class StatisticsPage extends StatelessWidget {
         child: Column(
           spacing: AppConfig.spacing * 2,
           children: [
-            Center(
-              child: Text(
-                t.statistics.title,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontFamily: 'MPLUSRounded1c',
+            // Title centred, page menu on the right.
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Text(
+                  t.statistics.title,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontFamily: 'MPLUSRounded1c',
+                  ),
                 ),
-              ),
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: _PageMenu(),
+                ),
+              ],
             ),
             BlocBuilder<StatisticsCubit, StatisticsState>(
               builder: (BuildContext context, StatisticsState state) {
@@ -67,21 +74,24 @@ class StatisticsPage extends StatelessWidget {
                       selected: state.period,
                       onChanged: context.read<StatisticsCubit>().setPeriod,
                     ),
-                    for (final chart in builtinCharts())
-                      StatChart(
-                        config: chart,
-                        data: state.consumptions,
-                        from: from,
-                        to: to,
+                    if (state.chartsLoaded && state.charts.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppConfig.padding * 3,
+                        ),
+                        child: Text(
+                          t.statistics.chart.noCharts,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
                       ),
-                    for (final chart in state.customCharts)
+                    for (final chart in state.charts)
                       StatChart(
                         key: ValueKey(chart.id),
                         config: chart,
                         data: state.consumptions,
                         from: from,
                         to: to,
-                        action: _CustomChartMenu(
+                        action: _ChartMenu(
                           chart: chart,
                           from: from,
                           to: to,
@@ -144,13 +154,13 @@ class _AddChartButton extends StatelessWidget {
   }
 }
 
-/// "⋮" menu of a chart created by the user: edit or delete it.
-class _CustomChartMenu extends StatelessWidget {
+/// "⋮" menu of a chart: edit or delete it.
+class _ChartMenu extends StatelessWidget {
   final ChartConfig chart;
   final DateTime? from;
   final DateTime? to;
 
-  const _CustomChartMenu({required this.chart, this.from, this.to});
+  const _ChartMenu({required this.chart, this.from, this.to});
 
   @override
   Widget build(BuildContext context) {
@@ -197,6 +207,56 @@ class _CustomChartMenu extends StatelessWidget {
     );
     if (confirmed ?? false) {
       await cubit.deleteChart(chart.id);
+    }
+  }
+}
+
+/// "⋮" menu of the page: restore the default charts, delete every chart.
+class _PageMenu extends StatelessWidget {
+  const _PageMenu();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<StatisticsCubit>();
+    return PopupMenuButton<VoidCallback>(
+      icon: const Icon(Icons.more_vert),
+      onSelected: (action) => action(),
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: cubit.restoreDefaultCharts,
+          child: Text(t.statistics.chart.restoreDefaults),
+        ),
+        PopupMenuItem(
+          value: () => _confirmDeleteAll(context, cubit),
+          child: Text(t.statistics.chart.deleteAll),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _confirmDeleteAll(
+    BuildContext context,
+    StatisticsCubit cubit,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(t.global.confirm),
+        content: Text(t.statistics.chart.deleteAllConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(t.global.forms.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(t.global.deleteAll),
+          ),
+        ],
+      ),
+    );
+    if (confirmed ?? false) {
+      await cubit.deleteAllCharts();
     }
   }
 }

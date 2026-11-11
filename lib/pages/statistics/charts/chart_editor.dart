@@ -61,6 +61,10 @@ class _ChartEditorState extends State<ChartEditor> {
   late ChartConfig _config;
   late final TextEditingController _titleController;
 
+  /// Optional axis names: empty means automatic name.
+  late final TextEditingController _leftAxisController;
+  late final TextEditingController _rightAxisController;
+
   bool get _isNew => widget.initial == null;
 
   @override
@@ -70,7 +74,6 @@ class _ChartEditorState extends State<ChartEditor> {
         ChartConfig(
           id: DateTime.now().microsecondsSinceEpoch.toString(),
           title: '',
-          kind: ChartKind.line,
           series: const [ChartSeries(metric: ChartMetric.pricePerLiter)],
         );
     _titleController = TextEditingController(text: _config.title)
@@ -79,35 +82,103 @@ class _ChartEditorState extends State<ChartEditor> {
           () => _config = _config.copyWith(title: _titleController.text),
         ),
       );
+    _leftAxisController = TextEditingController(text: _config.leftAxisName)
+      ..addListener(
+        () => setState(
+          () => _config = _config.copyWith(
+            leftAxisName: () => _orNull(_leftAxisController.text),
+          ),
+        ),
+      );
+    _rightAxisController = TextEditingController(text: _config.rightAxisName)
+      ..addListener(
+        () => setState(
+          () => _config = _config.copyWith(
+            rightAxisName: () => _orNull(_rightAxisController.text),
+          ),
+        ),
+      );
   }
+
+  static String? _orNull(String text) =>
+      text.trim().isEmpty ? null : text.trim();
 
   @override
   void dispose() {
     _titleController.dispose();
+    _leftAxisController.dispose();
+    _rightAxisController.dispose();
     super.dispose();
   }
 
-  /// Keeps only the combinations that make sense: bar charts are monthly,
-  /// and the moving average only applies to per fill-up lines.
+  /// Keeps only the combinations that make sense:
+  /// - bars are monthly, and the moving average only applies to per fill-up
+  ///   lines;
+  /// - the first series defines the main axis; a series with another unit
+  ///   is always on the separate scale (right axis), and only one other unit
+  ///   is possible (a third scale would be unreadable).
   ChartConfig _normalize(ChartConfig config) {
-    final isBar = config.kind == ChartKind.bar;
+    final mainUnit = config.series.first.metric.unit;
+    final rightUnit = config.series
+        .skip(1)
+        .map((series) => series.metric.unit)
+        .where((unit) => unit != mainUnit)
+        .firstOrNull;
+
     return config.copyWith(
-      yFromZero: isBar ? false : config.yFromZero,
       series: [
-        for (final series in config.series)
+        for (var i = 0; i < config.series.length; i++)
           () {
-            final allowed = _aggregationsFor(series.metric, config.kind);
+            var series = config.series[i];
+            final unit = series.metric.unit;
+            if (unit != mainUnit && unit != rightUnit) {
+              // Third unit: replaced by a metric of the right axis unit.
+              series = series.copyWith(
+                metric: ChartMetric.values.firstWhere(
+                  (metric) => metric.unit == rightUnit,
+                ),
+              );
+            }
+            final allowed = _aggregationsFor(series.metric, series.kind);
             final aggregation = allowed.contains(series.aggregation)
                 ? series.aggregation
                 : allowed.first;
+            final isMain = series.metric.unit == mainUnit;
             return series.copyWith(
               aggregation: aggregation,
               movingAverage: aggregation.isMonthly ? () => null : null,
-              style: isBar ? SeriesStyle.main : null,
+              separateScale: i == 0
+                  ? false
+                  : !isMain ||
+                      (series.separateScale && _canSeparate(config, i)),
             );
           }(),
       ],
     );
+  }
+
+  /// A series with the main unit can use the separate scale only if the
+  /// right axis is not already used by another unit.
+  bool _canSeparate(ChartConfig config, int index) {
+    final mainUnit = config.series.first.metric.unit;
+    return index > 0 &&
+        config.series[index].metric.unit == mainUnit &&
+        !config.series.skip(1).any((series) => series.metric.unit != mainUnit);
+  }
+
+  /// Metrics offered for the series [index]: at most two units in a chart.
+  List<ChartMetric> _metricsFor(ChartConfig config, int index) {
+    final otherUnits = {
+      for (var i = 0; i < config.series.length; i++)
+        if (i != index) config.series[i].metric.unit,
+    };
+    if (otherUnits.length < 2) {
+      return ChartMetric.values;
+    }
+    return [
+      for (final metric in ChartMetric.values)
+        if (otherUnits.contains(metric.unit)) metric,
+    ];
   }
 
   List<ChartAggregation> _aggregationsFor(ChartMetric metric, ChartKind kind) {
@@ -203,29 +274,23 @@ class _ChartEditorState extends State<ChartEditor> {
                         isDense: true,
                       ),
                     ),
-                    _SectionLabel(t.statistics.chart.type),
-                    PillSelector<ChartKind>(
-                      values: ChartKind.values,
-                      selected: _config.kind,
-                      labelOf: (kind) => kind.label,
-                      onChanged: (kind) =>
-                          _update(_config.copyWith(kind: kind)),
-                    ),
                     _SectionLabel(t.statistics.chart.data),
                     for (var i = 0; i < _config.series.length; i++)
                       _SeriesEditor(
                         // Rebuilt when the series changes, so that the
                         // dropdowns show the normalized values.
-                        key: ValueKey(
-                          '$i-${_config.kind}-'
-                          '${_config.series[i].toJson()}',
-                        ),
+                        key: ValueKey('$i-${_config.series[i].toJson()}'),
                         series: _config.series[i],
-                        kind: _config.kind,
-                        aggregations: _aggregationsFor(
-                          _config.series[i].metric,
-                          _config.kind,
+                        isFirst: i == 0,
+                        metrics: _metricsFor(_config, i),
+                        aggregationsOf: (metric) => _aggregationsFor(
+                          metric,
+                          _config.series[i].kind,
                         ),
+                        scaleForced: i > 0 &&
+                            _config.series[i].metric.unit !=
+                                _config.series.first.metric.unit,
+                        canSeparate: _canSeparate(_config, i),
                         onChanged: (series) => _updateSeries(i, series),
                         onRemove: _config.series.length > 1
                             ? () => _removeSeries(i)
@@ -252,13 +317,28 @@ class _ChartEditorState extends State<ChartEditor> {
                         _config.copyWith(showAverageLine: value),
                       ),
                     ),
-                    if (_config.kind == ChartKind.line)
-                      SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(t.statistics.chart.yFromZero),
-                        value: _config.yFromZero,
-                        onChanged: (value) =>
-                            _update(_config.copyWith(yFromZero: value)),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(t.statistics.chart.yFromZero),
+                      value: _config.yFromZero,
+                      onChanged: (value) =>
+                          _update(_config.copyWith(yFromZero: value)),
+                    ),
+                    // Optional: the automatic name is shown as a hint.
+                    _AxisNameField(
+                      controller: _leftAxisController,
+                      label: t.statistics.chart.leftAxisName,
+                      automaticName: _config.series.first.metric.axisName,
+                    ),
+                    if (_config.series
+                            .skip(1)
+                            .where((series) => series.separateScale)
+                            .firstOrNull
+                        case final rightSeries?)
+                      _AxisNameField(
+                        controller: _rightAxisController,
+                        label: t.statistics.chart.rightAxisName,
+                        automaticName: rightSeries.metric.axisName,
                       ),
                   ],
                 ),
@@ -297,6 +377,34 @@ class _ChartEditorState extends State<ChartEditor> {
   }
 }
 
+class _AxisNameField extends StatelessWidget {
+  final TextEditingController controller;
+  final String label;
+  final String automaticName;
+
+  const _AxisNameField({
+    required this.controller,
+    required this.label,
+    required this.automaticName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      textCapitalization: TextCapitalization.sentences,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: automaticName,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        helperText: t.statistics.chart.axisNameHelper,
+        border: const OutlineInputBorder(),
+        isDense: true,
+      ),
+    );
+  }
+}
+
 class _SectionLabel extends StatelessWidget {
   final String text;
 
@@ -311,20 +419,32 @@ class _SectionLabel extends StatelessWidget {
   }
 }
 
-/// Settings of one data series: metric, grouping, moving average, style
-/// and color.
+/// Settings of one data series: type, metric, grouping, moving average,
+/// style, color, trend and scale.
 class _SeriesEditor extends StatelessWidget {
   final ChartSeries series;
-  final ChartKind kind;
-  final List<ChartAggregation> aggregations;
+
+  /// The first series defines the main axis: no separate scale.
+  final bool isFirst;
+  final List<ChartMetric> metrics;
+
+  /// Groupings offered for a metric, the most natural one first.
+  final List<ChartAggregation> Function(ChartMetric metric) aggregationsOf;
+
+  /// The unit differs from the first series: always on the right axis.
+  final bool scaleForced;
+  final bool canSeparate;
   final ValueChanged<ChartSeries> onChanged;
   final VoidCallback? onRemove;
 
   const _SeriesEditor({
     super.key,
     required this.series,
-    required this.kind,
-    required this.aggregations,
+    required this.isFirst,
+    required this.metrics,
+    required this.aggregationsOf,
+    required this.scaleForced,
+    required this.canSeparate,
     required this.onChanged,
     this.onRemove,
   });
@@ -332,7 +452,7 @@ class _SeriesEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = ChartStyle.of(context);
-    final isLine = kind == ChartKind.line;
+    final isLine = series.kind == ChartKind.line;
 
     return Container(
       padding: const EdgeInsets.all(AppConfig.padding * 1.5),
@@ -363,17 +483,30 @@ class _SeriesEditor extends StatelessWidget {
                 ),
             ],
           ),
+          PillSelector<ChartKind>(
+            values: ChartKind.values,
+            selected: series.kind,
+            labelOf: (kind) => kind.label,
+            onChanged: (kind) => onChanged(series.copyWith(kind: kind)),
+          ),
           _Dropdown<ChartMetric>(
             label: t.statistics.chart.metric,
             value: series.metric,
-            values: ChartMetric.values,
+            values: metrics,
             labelOf: (metric) => metric.label,
-            onChanged: (metric) => onChanged(series.copyWith(metric: metric)),
+            // A new metric starts with its most natural grouping (e.g. the
+            // monthly total for amounts).
+            onChanged: (metric) => onChanged(
+              series.copyWith(
+                metric: metric,
+                aggregation: aggregationsOf(metric).first,
+              ),
+            ),
           ),
           _Dropdown<ChartAggregation>(
             label: t.statistics.chart.aggregation,
             value: series.aggregation,
-            values: aggregations,
+            values: aggregationsOf(series.metric),
             labelOf: (aggregation) => aggregation.label,
             onChanged: (aggregation) =>
                 onChanged(series.copyWith(aggregation: aggregation)),
@@ -389,13 +522,12 @@ class _SeriesEditor extends StatelessWidget {
               onChanged: (count) =>
                   onChanged(series.copyWith(movingAverage: () => count)),
             ),
-          if (isLine)
-            PillSelector<SeriesStyle>(
-              values: SeriesStyle.values,
-              selected: series.style,
-              labelOf: (style) => style.label,
-              onChanged: (style) => onChanged(series.copyWith(style: style)),
-            ),
+          PillSelector<SeriesStyle>(
+            values: SeriesStyle.values,
+            selected: series.style,
+            labelOf: (style) => style.label,
+            onChanged: (style) => onChanged(series.copyWith(style: style)),
+          ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             dense: true,
@@ -403,6 +535,19 @@ class _SeriesEditor extends StatelessWidget {
             value: series.showTrend,
             onChanged: (value) => onChanged(series.copyWith(showTrend: value)),
           ),
+          if (!isFirst)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(t.statistics.chart.separateScale),
+              subtitle: scaleForced
+                  ? Text(t.statistics.chart.separateScaleForced)
+                  : null,
+              value: series.separateScale,
+              onChanged: scaleForced || !canSeparate
+                  ? null
+                  : (value) => onChanged(series.copyWith(separateScale: value)),
+            ),
         ],
       ),
     );

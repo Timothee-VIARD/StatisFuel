@@ -68,6 +68,10 @@ enum ChartMetric {
         ChartMetric.fillUps => t.unit.fillUps,
       };
 
+  /// Automatic name of an axis showing this metric, e.g. "Prix du litre
+  /// (€/L)". Each unit belongs to a single metric, so it is never ambiguous.
+  String get axisName => this == ChartMetric.fillUps ? label : '$label ($unit)';
+
   /// Value of [consumption] for this metric (null when unknown).
   double? valueOf(Consumption consumption) {
     final value = switch (this) {
@@ -114,15 +118,9 @@ enum ChartMetric {
     return '${NumberFormat(pattern, 'fr_FR').format(value)} $unit';
   }
 
-  /// Value displayed on the Y axis (no unit, except for amounts).
+  /// Value displayed on the Y axis, without unit: the unit is displayed
+  /// once above the axis.
   String formatAxis(double value) {
-    if (this == ChartMetric.totalPrice) {
-      return NumberFormat.currency(
-        locale: 'fr_FR',
-        symbol: unit,
-        decimalDigits: 0,
-      ).format(value);
-    }
     final pattern = switch (this) {
       ChartMetric.costPerKm || ChartMetric.pricePerLiter => '0.00',
       ChartMetric.litersPer100km => '0.0',
@@ -166,8 +164,17 @@ class ChartSeries {
   /// Dashed linear regression line of the visible values.
   final bool showTrend;
 
+  /// Line or bars; bars need a monthly aggregation.
+  final ChartKind kind;
+
+  /// Drawn on its own scale, read on the right axis (e.g. a number of
+  /// fill-ups next to amounts). The first series always uses the main axis.
+  final bool separateScale;
+
   const ChartSeries({
     required this.metric,
+    this.kind = ChartKind.line,
+    this.separateScale = false,
     this.aggregation = ChartAggregation.perFillUp,
     this.movingAverage,
     this.style = SeriesStyle.main,
@@ -198,9 +205,13 @@ class ChartSeries {
     SeriesStyle? style,
     int? colorIndex,
     bool? showTrend,
+    ChartKind? kind,
+    bool? separateScale,
   }) {
     return ChartSeries(
       metric: metric ?? this.metric,
+      kind: kind ?? this.kind,
+      separateScale: separateScale ?? this.separateScale,
       aggregation: aggregation ?? this.aggregation,
       movingAverage:
           movingAverage != null ? movingAverage() : this.movingAverage,
@@ -213,6 +224,8 @@ class ChartSeries {
 
   Map<String, dynamic> toJson() => {
         'metric': metric.name,
+        'kind': kind.name,
+        if (separateScale) 'separateScale': true,
         'aggregation': aggregation.name,
         if (movingAverage != null) 'movingAverage': movingAverage,
         'style': style.name,
@@ -221,13 +234,20 @@ class ChartSeries {
         if (showTrend) 'trend': true,
       };
 
-  static ChartSeries? fromJson(Map<String, dynamic> json) {
+  /// [defaultKind]: type of the whole chart in the first saved version, when
+  /// the type was not chosen per series.
+  static ChartSeries? fromJson(
+    Map<String, dynamic> json, {
+    ChartKind defaultKind = ChartKind.line,
+  }) {
     final metric = _byName(ChartMetric.values, json['metric']);
     if (metric == null) {
       return null;
     }
     return ChartSeries(
       metric: metric,
+      kind: _byName(ChartKind.values, json['kind']) ?? defaultKind,
+      separateScale: json['separateScale'] as bool? ?? false,
       aggregation: _byName(ChartAggregation.values, json['aggregation']) ??
           ChartAggregation.perFillUp,
       movingAverage: json['movingAverage'] as int?,
@@ -245,67 +265,87 @@ class ChartSeries {
 class ChartConfig {
   final String id;
   final String title;
-  final ChartKind kind;
   final List<ChartSeries> series;
 
   /// Dashed horizontal line at the average of the first series.
   final bool showAverageLine;
 
-  /// The Y axis starts at 0 (always the case for bar charts).
+  /// The Y axis starts at 0 (always the case for an axis with bars).
   final bool yFromZero;
+
+  /// Names chosen by the user for the axes; null: automatic name (see
+  /// [ChartMetric.axisName]).
+  final String? leftAxisName;
+  final String? rightAxisName;
 
   const ChartConfig({
     required this.id,
     required this.title,
-    required this.kind,
     required this.series,
     this.showAverageLine = false,
     this.yFromZero = false,
+    this.leftAxisName,
+    this.rightAxisName,
   });
+
+  /// With bars, the X axis is made of month slots; otherwise it is a
+  /// continuous time axis.
+  bool get hasBars => series.any((item) => item.kind == ChartKind.bar);
+
+  /// True when some series is drawn on the right axis.
+  bool get hasSeparateScale => series.skip(1).any((item) => item.separateScale);
 
   ChartConfig copyWith({
     String? title,
-    ChartKind? kind,
     List<ChartSeries>? series,
     bool? showAverageLine,
     bool? yFromZero,
+    String? Function()? leftAxisName,
+    String? Function()? rightAxisName,
   }) {
     return ChartConfig(
       id: id,
       title: title ?? this.title,
-      kind: kind ?? this.kind,
       series: series ?? this.series,
       showAverageLine: showAverageLine ?? this.showAverageLine,
       yFromZero: yFromZero ?? this.yFromZero,
+      leftAxisName: leftAxisName != null ? leftAxisName() : this.leftAxisName,
+      rightAxisName:
+          rightAxisName != null ? rightAxisName() : this.rightAxisName,
     );
   }
 
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
-        'kind': kind.name,
         'series': [for (final item in series) item.toJson()],
         'showAverageLine': showAverageLine,
         'yFromZero': yFromZero,
+        if (leftAxisName != null) 'leftAxisName': leftAxisName,
+        if (rightAxisName != null) 'rightAxisName': rightAxisName,
       };
 
   /// Null when the saved data is not usable (e.g. unknown metric).
   static ChartConfig? fromJson(Map<String, dynamic> json) {
-    final kind = _byName(ChartKind.values, json['kind']);
+    // First saved version: one type for the whole chart.
+    final legacyKind =
+        _byName(ChartKind.values, json['kind']) ?? ChartKind.line;
     final series = [
       for (final item in json['series'] as List? ?? const [])
-        if (item is Map<String, dynamic>) ChartSeries.fromJson(item),
+        if (item is Map<String, dynamic>)
+          ChartSeries.fromJson(item, defaultKind: legacyKind),
     ].whereType<ChartSeries>().toList();
-    if (kind == null || series.isEmpty || json['id'] is! String) {
+    if (series.isEmpty || json['id'] is! String) {
       return null;
     }
     return ChartConfig(
       id: json['id'] as String,
       title: json['title'] as String? ?? '',
-      kind: kind,
       series: series,
       showAverageLine: json['showAverageLine'] as bool? ?? false,
       yFromZero: json['yFromZero'] as bool? ?? false,
+      leftAxisName: json['leftAxisName'] as String?,
+      rightAxisName: json['rightAxisName'] as String?,
     );
   }
 }

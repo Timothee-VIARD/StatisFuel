@@ -8,8 +8,12 @@ class StatisticsState extends Equatable {
   final List<Consumption> consumptions;
   final Period period;
 
-  /// Charts created by the user, displayed after the built-in ones.
-  final List<ChartConfig> customCharts;
+  /// Charts of the page, in display order (defaults and user charts).
+  final List<ChartConfig> charts;
+
+  /// False until the saved charts are read (avoids a flash of the empty
+  /// message).
+  final bool chartsLoaded;
   final String? errorMessage;
   final String? successMessage;
 
@@ -17,7 +21,8 @@ class StatisticsState extends Equatable {
     this.isLoading = false,
     this.consumptions = const [],
     this.period = Period.oneYear,
-    this.customCharts = const [],
+    this.charts = const [],
+    this.chartsLoaded = false,
     this.errorMessage,
     this.successMessage,
   });
@@ -26,7 +31,8 @@ class StatisticsState extends Equatable {
     bool? isLoading,
     List<Consumption>? consumptions,
     Period? period,
-    List<ChartConfig>? customCharts,
+    List<ChartConfig>? charts,
+    bool? chartsLoaded,
     String? errorMessage,
     String? successMessage,
   }) {
@@ -34,7 +40,8 @@ class StatisticsState extends Equatable {
       isLoading: isLoading ?? this.isLoading,
       consumptions: consumptions ?? this.consumptions,
       period: period ?? this.period,
-      customCharts: customCharts ?? this.customCharts,
+      charts: charts ?? this.charts,
+      chartsLoaded: chartsLoaded ?? this.chartsLoaded,
       errorMessage: errorMessage,
       successMessage: successMessage,
     );
@@ -45,7 +52,8 @@ class StatisticsState extends Equatable {
         isLoading,
         consumptions,
         period,
-        customCharts,
+        charts,
+        chartsLoaded,
         errorMessage,
         successMessage,
       ];

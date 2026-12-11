@@ -1,0 +1,102 @@
+{
+  // Lancer : Ctrl+Maj+P > "Tasks: Run Task" > "Publier sur Firebase App Distribution".
+  // Le script est scripts/release.ps1 ; sa configuration (identifiant de
+  // l'app Firebase, groupes de testeurs) est dans scripts/release.config.json.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Publier sur Firebase App Distribution",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/release.ps1",
+        "-Bump",
+        "${input:releaseBump}"
+      ],
+      "options": {
+        // Passées par l'environnement pour ne pas avoir à échapper les
+        // guillemets et les accents des notes.
+        "env": {
+          "RELEASE_NOTES": "${input:releaseNotes}",
+          "RELEASE_GROUPS": "${input:releaseGroups}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Publier sur Firebase App Distribution (simulation)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/release.ps1",
+        "-Bump",
+        "${input:releaseBump}",
+        "-DryRun"
+      ],
+      "options": {
+        "env": {
+          "RELEASE_NOTES": "${input:releaseNotes}",
+          "RELEASE_GROUPS": "${input:releaseGroups}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "releaseBump",
+      "type": "pickString",
+      "description": "Quelle version publier ? (le numéro de build augmente toujours de 1)",
+      "options": [
+        {
+          "label": "Nouveau build, même version (0.1.0 → 0.1.0)",
+          "value": "build"
+        },
+        {
+          "label": "Corrections (0.1.0 → 0.1.1)",
+          "value": "patch"
+        },
+        {
+          "label": "Nouvelles fonctionnalités (0.1.0 → 0.2.0)",
+          "value": "minor"
+        },
+        {
+          "label": "Version majeure (0.1.0 → 1.0.0)",
+          "value": "major"
+        }
+      ],
+      "default": "build"
+    },
+    {
+      "id": "releaseNotes",
+      "type": "promptString",
+      "description": "Notes de version pour les testeurs (vide : « Version x.y.z (n) »)",
+      "default": ""
+    },
+    {
+      "id": "releaseGroups",
+      "type": "promptString",
+      "description": "Groupes de testeurs, séparés par des virgules (vide : ceux de scripts/release.config.json)",
+      "default": ""
+    }
+  ]
+}

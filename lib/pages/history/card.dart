@@ -138,20 +138,25 @@ class ConsumptionCard extends StatelessWidget {
               ),
 
               // Informations détaillées
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildDetailItem(
-                    Symbols.price_change_rounded,
-                    '${t.consumption.pricePerLiter}:',
-                    consumption.pricePerLiter.toFormattedString(unit: t.unit.pricePerLiter),
-                  ),
-                  _buildDetailItem(
-                    Icons.directions_car,
-                    '${t.consumption.mileage}:',
-                    consumption.mileage.toFormattedString(unit: t.unit.distance),
-                  ),
-                ],
+              // (sur deux lignes si l'écran est trop étroit)
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: AppConfig.spacing,
+                  children: [
+                    _buildDetailItem(
+                      Symbols.price_change_rounded,
+                      '${t.consumption.pricePerLiter}:',
+                      consumption.pricePerLiter.toFormattedString(unit: t.unit.pricePerLiter),
+                    ),
+                    _buildDetailItem(
+                      Icons.directions_car,
+                      '${t.consumption.mileage}:',
+                      consumption.mileage.toFormattedString(unit: t.unit.distance),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

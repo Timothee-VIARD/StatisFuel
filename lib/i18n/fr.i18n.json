@@ -96,7 +96,17 @@
     }
   },
   "history": {
-    "title": "Historique"
+    "title": "Historique",
+    "filters": {
+      "title": "Filtrer",
+      "allDates": "Toutes les dates",
+      "station": "Station",
+      "showAllStations": "Afficher les $count stations",
+      "reset": "Réinitialiser",
+      "apply": "Afficher les résultats ($count)",
+      "results": "Résultats : $count sur $total",
+      "noResults": "Aucun plein ne correspond aux filtres"
+    }
   },
   "period": {
     "threeMonths": "3 mois",

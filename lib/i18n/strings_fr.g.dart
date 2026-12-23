@@ -248,6 +248,8 @@ class TranslationsHistoryFr {
 
 	/// fr: 'Historique'
 	String get title => 'Historique';
+
+	late final TranslationsHistoryFiltersFr filters = TranslationsHistoryFiltersFr._(_root);
 }
 
 // Path: period
@@ -432,6 +434,39 @@ class TranslationsDashboardEditFr {
 
 	/// fr: 'Réduire à une colonne'
 	String get shrink => 'Réduire à une colonne';
+}
+
+// Path: history.filters
+class TranslationsHistoryFiltersFr {
+	TranslationsHistoryFiltersFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Filtrer'
+	String get title => 'Filtrer';
+
+	/// fr: 'Toutes les dates'
+	String get allDates => 'Toutes les dates';
+
+	/// fr: 'Station'
+	String get station => 'Station';
+
+	/// fr: 'Afficher les $count stations'
+	String showAllStations({required Object count}) => 'Afficher les ${count} stations';
+
+	/// fr: 'Réinitialiser'
+	String get reset => 'Réinitialiser';
+
+	/// fr: 'Afficher les résultats ($count)'
+	String apply({required Object count}) => 'Afficher les résultats (${count})';
+
+	/// fr: 'Résultats : $count sur $total'
+	String results({required Object count, required Object total}) => 'Résultats : ${count} sur ${total}';
+
+	/// fr: 'Aucun plein ne correspond aux filtres'
+	String get noResults => 'Aucun plein ne correspond aux filtres';
 }
 
 // Path: period.range
@@ -844,6 +879,14 @@ extension on Translations {
 			'dashboard.edit.expand' => 'Étendre à deux colonnes',
 			'dashboard.edit.shrink' => 'Réduire à une colonne',
 			'history.title' => 'Historique',
+			'history.filters.title' => 'Filtrer',
+			'history.filters.allDates' => 'Toutes les dates',
+			'history.filters.station' => 'Station',
+			'history.filters.showAllStations' => ({required Object count}) => 'Afficher les ${count} stations',
+			'history.filters.reset' => 'Réinitialiser',
+			'history.filters.apply' => ({required Object count}) => 'Afficher les résultats (${count})',
+			'history.filters.results' => ({required Object count, required Object total}) => 'Résultats : ${count} sur ${total}',
+			'history.filters.noResults' => 'Aucun plein ne correspond aux filtres',
 			'period.threeMonths' => '3 mois',
 			'period.sixMonths' => '6 mois',
 			'period.oneYear' => '1 an',

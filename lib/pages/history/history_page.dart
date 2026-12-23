@@ -4,6 +4,8 @@ import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/card.dart';
+import 'package:statisfuel/pages/history/filters/filter_bar.dart';
+import 'package:statisfuel/pages/history/filters/history_filter.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
@@ -41,16 +43,18 @@ class HistoryView extends StatelessWidget {
         spacing: AppConfig.spacing,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Historique',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontFamily: 'MPLUSRounded1c',
-                  fontWeight: FontWeight.bold,
+              const Expanded(
+                child: Text(
+                  'Historique',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontFamily: 'MPLUSRounded1c',
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
+              const HistoryFilterButton(),
               Directionality(
                 textDirection: TextDirection.rtl,
                 child: MenuAnchor(
@@ -127,6 +131,7 @@ class HistoryView extends StatelessWidget {
               ),
             ],
           ),
+          const HistoryActiveFilters(),
           Expanded(
             child: BlocConsumer<HistoryCubit, HistoryState>(
               listener: (context, state) {
@@ -141,12 +146,14 @@ class HistoryView extends StatelessWidget {
                 }
               },
               buildWhen: (previous, current) {
-                return previous.consumptions != current.consumptions;
+                return previous.consumptions != current.consumptions ||
+                    previous.filter != current.filter;
               },
               builder: (context, state) {
+                final consumptions = state.filteredConsumptions;
                 if (state.isLoading) {
                   return const Center(child: CircularProgressIndicator());
-                } else if (state.consumptions.isEmpty) {
+                } else if (consumptions.isEmpty) {
                   return Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -158,10 +165,19 @@ class HistoryView extends StatelessWidget {
                           color: Colors.grey[400],
                         ),
                         Text(
-                          t.consumption.noData,
+                          state.consumptions.isEmpty
+                              ? t.consumption.noData
+                              : t.history.filters.noResults,
                           style:
                               const TextStyle(fontSize: 18, color: Colors.grey),
                         ),
+                        if (state.consumptions.isNotEmpty)
+                          OutlinedButton(
+                            onPressed: () => context
+                                .read<HistoryCubit>()
+                                .setFilter(const HistoryFilter()),
+                            child: Text(t.history.filters.reset),
+                          ),
                       ],
                     ),
                   );
@@ -184,9 +200,9 @@ class HistoryView extends StatelessWidget {
                           controller: scrollController,
                           separatorBuilder: (context, index) =>
                               const SizedBox(height: AppConfig.spacing * 2),
-                          itemCount: state.consumptions.length,
+                          itemCount: consumptions.length,
                           itemBuilder: (context, index) {
-                            final consumption = state.consumptions[index];
+                            final consumption = consumptions[index];
                             return Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: AppConfig.padding,

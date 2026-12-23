@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:statisfuel/collections/consumption/consumption.dart';
+import 'package:statisfuel/pages/history/filters/history_filter.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 
 import 'state.dart';
@@ -19,6 +20,8 @@ class HistoryCubit extends Cubit<HistoryState> {
       emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
     }
   }
+
+  void setFilter(HistoryFilter filter) => emit(state.copyWith(filter: filter));
 
   Future<void> updateConsumption(Consumption consumption, int id) async {
     try {

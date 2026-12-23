@@ -293,6 +293,7 @@ class TranslationsStatisticsFr {
 	late final TranslationsStatisticsExpensesChartFr expensesChart = TranslationsStatisticsExpensesChartFr._(_root);
 	late final TranslationsStatisticsPricePerLiterChartFr pricePerLiterChart = TranslationsStatisticsPricePerLiterChartFr._(_root);
 	late final TranslationsStatisticsCostPerKmChartFr costPerKmChart = TranslationsStatisticsCostPerKmChartFr._(_root);
+	late final TranslationsStatisticsBestWorstFillUpFr bestWorstFillUp = TranslationsStatisticsBestWorstFillUpFr._(_root);
 	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
 }
 
@@ -459,6 +460,27 @@ class TranslationsStatisticsCostPerKmChartFr {
 
 	/// fr: 'Coût par km'
 	String get title => 'Coût par km';
+}
+
+// Path: statistics.bestWorstFillUp
+class TranslationsStatisticsBestWorstFillUpFr {
+	TranslationsStatisticsBestWorstFillUpFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Meilleur et pire plein'
+	String get title => 'Meilleur et pire plein';
+
+	/// fr: 'Meilleur'
+	String get best => 'Meilleur';
+
+	/// fr: 'Pire'
+	String get worst => 'Pire';
+
+	/// fr: 'Il faut au moins deux pleins sur cette période'
+	String get notEnoughData => 'Il faut au moins deux pleins sur cette période';
 }
 
 // Path: statistics.chart
@@ -768,6 +790,10 @@ extension on Translations {
 			'statistics.expensesChart.title' => 'Dépenses mensuelles',
 			'statistics.pricePerLiterChart.title' => 'Prix du litre',
 			'statistics.costPerKmChart.title' => 'Coût par km',
+			'statistics.bestWorstFillUp.title' => 'Meilleur et pire plein',
+			'statistics.bestWorstFillUp.best' => 'Meilleur',
+			'statistics.bestWorstFillUp.worst' => 'Pire',
+			'statistics.bestWorstFillUp.notEnoughData' => 'Il faut au moins deux pleins sur cette période',
 			'statistics.chart.add' => 'Ajouter un graphique',
 			'statistics.chart.newTitle' => 'Nouveau graphique',
 			'statistics.chart.editTitle' => 'Modifier le graphique',

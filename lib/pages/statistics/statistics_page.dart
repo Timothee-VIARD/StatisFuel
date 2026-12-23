@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/period/period_selector.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
+import 'package:statisfuel/pages/statistics/cards/best_worst_fill_up_card.dart';
 import 'package:statisfuel/pages/statistics/charts/chart_config.dart';
 import 'package:statisfuel/pages/statistics/charts/chart_editor.dart';
 import 'package:statisfuel/pages/statistics/charts/stat_chart.dart';
@@ -74,6 +75,7 @@ class StatisticsPage extends StatelessWidget {
                       selected: state.period,
                       onChanged: context.read<StatisticsCubit>().setPeriod,
                     ),
+                    BestWorstFillUpCard(data: state.consumptions, from: from),
                     if (state.chartsLoaded && state.charts.isEmpty)
                       Padding(
                         padding: const EdgeInsets.symmetric(

@@ -114,6 +114,12 @@
     "costPerKmChart": {
       "title": "Coût par km"
     },
+    "bestWorstFillUp": {
+      "title": "Meilleur et pire plein",
+      "best": "Meilleur",
+      "worst": "Pire",
+      "notEnoughData": "Il faut au moins deux pleins sur cette période"
+    },
     "chart": {
       "add": "Ajouter un graphique",
       "newTitle": "Nouveau graphique",

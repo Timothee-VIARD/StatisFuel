@@ -37,4 +37,28 @@ List<ChartConfig> defaultCharts() => [
         ],
         showAverageLine: true,
       ),
+      // Price per liter of each fill-up, with the average of the period.
+      ChartConfig(
+        id: 'default_price_per_liter',
+        title: t.statistics.pricePerLiterChart.title,
+        series: const [ChartSeries(metric: ChartMetric.pricePerLiter)],
+        showAverageLine: true,
+      ),
+      // Cost per km of each fill-up (discreet dots) and its moving average.
+      ChartConfig(
+        id: 'default_cost_per_km',
+        title: t.statistics.costPerKmChart.title,
+        series: [
+          ChartSeries(
+            metric: ChartMetric.costPerKm,
+            style: SeriesStyle.light,
+            label: t.statistics.consumptionChart.fillUp,
+          ),
+          ChartSeries(
+            metric: ChartMetric.costPerKm,
+            movingAverage: 5,
+            label: t.statistics.consumptionChart.movingAverage(count: 5),
+          ),
+        ],
+      ),
     ];

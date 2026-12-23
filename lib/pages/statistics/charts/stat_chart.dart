@@ -376,6 +376,7 @@ class _Axes {
       leftValues.isEmpty ? [0] : leftValues,
       zeroBased: zeroBased(false),
       isInteger: leftSeries.metric.isInteger,
+      minRange: leftSeries.metric.minAxisRange,
     );
     final left = _Axis(
       min: leftBounds.min,
@@ -414,6 +415,7 @@ class _Axes {
     List<double> values, {
     required bool zeroBased,
     required bool isInteger,
+    required double minRange,
   }) {
     if (zeroBased) {
       final maxValue = max(values.fold<double>(0, max), isInteger ? 1.0 : 0.1);
@@ -424,7 +426,7 @@ class _Axes {
       final upper = max(1, ((maxValue * 1.1) / interval).ceil()) * interval;
       return (min: 0, max: upper, interval: interval);
     }
-    final bounds = paddedBounds(values);
+    final bounds = paddedBounds(values, minRange: minRange);
     if (!isInteger || bounds.interval >= 1) {
       return bounds;
     }

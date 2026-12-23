@@ -108,6 +108,12 @@
     "expensesChart": {
       "title": "Dépenses mensuelles"
     },
+    "pricePerLiterChart": {
+      "title": "Prix du litre"
+    },
+    "costPerKmChart": {
+      "title": "Coût par km"
+    },
     "chart": {
       "add": "Ajouter un graphique",
       "newTitle": "Nouveau graphique",

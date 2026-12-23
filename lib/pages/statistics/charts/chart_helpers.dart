@@ -142,14 +142,16 @@ double niceInterval(double range, {int targetTicks = 4}) {
 }
 
 /// Y axis bounds around [values], with a margin so that the curve never
-/// touches the chart border, aligned on [interval].
+/// touches the chart border, aligned on [interval]. The axis never zooms on
+/// less than [minRange].
 ({double min, double max, double interval}) paddedBounds(
   Iterable<double> values, {
+  required double minRange,
   double floor = 0,
 }) {
   final minValue = values.reduce(min);
   final maxValue = values.reduce(max);
-  final range = max(maxValue - minValue, 0.5);
+  final range = max(maxValue - minValue, minRange);
   final interval = niceInterval(range + range * 0.2, targetTicks: 5);
   final margin = range * 0.1;
   final lower = max(floor, ((minValue - margin) / interval).floor() * interval);

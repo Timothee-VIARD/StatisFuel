@@ -100,6 +100,15 @@ enum ChartMetric {
   /// The Y axis keeps integer steps (e.g. a number of fill-ups).
   bool get isInteger => this == ChartMetric.fillUps;
 
+  /// Smallest range of values the Y axis zooms on: small enough to show the
+  /// variations of the metric, large enough for distinct axis labels (see
+  /// [formatAxis]).
+  double get minAxisRange => switch (this) {
+        ChartMetric.costPerKm => 0.05,
+        ChartMetric.pricePerLiter => 0.1,
+        _ => 0.5,
+      };
+
   /// Value with its unit, as displayed in the tooltips.
   ///
   /// [precise] keeps more decimals, for averages and slopes (e.g. 1,7

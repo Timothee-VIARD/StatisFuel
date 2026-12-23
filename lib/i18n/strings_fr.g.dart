@@ -291,6 +291,8 @@ class TranslationsStatisticsFr {
 
 	late final TranslationsStatisticsConsumptionChartFr consumptionChart = TranslationsStatisticsConsumptionChartFr._(_root);
 	late final TranslationsStatisticsExpensesChartFr expensesChart = TranslationsStatisticsExpensesChartFr._(_root);
+	late final TranslationsStatisticsPricePerLiterChartFr pricePerLiterChart = TranslationsStatisticsPricePerLiterChartFr._(_root);
+	late final TranslationsStatisticsCostPerKmChartFr costPerKmChart = TranslationsStatisticsCostPerKmChartFr._(_root);
 	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
 }
 
@@ -433,6 +435,30 @@ class TranslationsStatisticsExpensesChartFr {
 
 	/// fr: 'Dépenses mensuelles'
 	String get title => 'Dépenses mensuelles';
+}
+
+// Path: statistics.pricePerLiterChart
+class TranslationsStatisticsPricePerLiterChartFr {
+	TranslationsStatisticsPricePerLiterChartFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Prix du litre'
+	String get title => 'Prix du litre';
+}
+
+// Path: statistics.costPerKmChart
+class TranslationsStatisticsCostPerKmChartFr {
+	TranslationsStatisticsCostPerKmChartFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Coût par km'
+	String get title => 'Coût par km';
 }
 
 // Path: statistics.chart
@@ -740,6 +766,8 @@ extension on Translations {
 			'statistics.consumptionChart.fillUp' => 'Plein',
 			'statistics.consumptionChart.movingAverage' => ({required Object count}) => 'Moyenne sur ${count} pleins',
 			'statistics.expensesChart.title' => 'Dépenses mensuelles',
+			'statistics.pricePerLiterChart.title' => 'Prix du litre',
+			'statistics.costPerKmChart.title' => 'Coût par km',
 			'statistics.chart.add' => 'Ajouter un graphique',
 			'statistics.chart.newTitle' => 'Nouveau graphique',
 			'statistics.chart.editTitle' => 'Modifier le graphique',

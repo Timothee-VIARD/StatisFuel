@@ -19,6 +19,10 @@
       "monthShortFormat": "MMM",
       "monthYearFormat": "MMMM yyyy"
     },
+    "tiles": {
+      "restoreDefaults": "Restaurer les tuiles par défaut",
+      "deleteAll": "Supprimer toutes les tuiles"
+    },
     "confirm": "Confirmer",
     "delete": "Supprimer",
     "deleteAll": "Tout supprimer",
@@ -78,7 +82,17 @@
     "edit": {
       "title": "Modifier le tableau de bord",
       "period": "Période des métriques",
-      "done": "Terminer"
+      "done": "Terminer",
+      "deleteAllConfirm": "Supprimer toutes les tuiles du tableau de bord ? Vous pourrez les rajouter ou restaurer les tuiles par défaut.",
+      "cards": "Cartes affichées",
+      "cardsHint": "Faites glisser une carte pour la déplacer.",
+      "available": "Cartes à ajouter",
+      "allAdded": "Toutes les cartes sont affichées.",
+      "empty": "Aucune carte affichée",
+      "add": "Ajouter la carte",
+      "remove": "Retirer la carte",
+      "expand": "Étendre à deux colonnes",
+      "shrink": "Réduire à une colonne"
     }
   },
   "history": {
@@ -113,6 +127,12 @@
     },
     "costPerKmChart": {
       "title": "Coût par km"
+    },
+    "edit": {
+      "title": "Modifier les statistiques",
+      "hint": "Faites glisser une tuile pour la déplacer.",
+      "deleteAllConfirm": "Supprimer toutes les tuiles de la page, y compris vos graphiques ? Vous pourrez restaurer les tuiles par défaut.",
+      "done": "Terminer"
     },
     "bestWorstFillUp": {
       "title": "Meilleur et pire plein",
@@ -159,10 +179,7 @@
       "save": "Enregistrer",
       "edit": "Modifier",
       "deleteConfirm": "Supprimer le graphique « $title » ?",
-      "deleteAll": "Supprimer tous les graphiques",
-      "deleteAllConfirm": "Supprimer tous les graphiques de la page, y compris ceux par défaut ? Vous pourrez restaurer les graphiques par défaut.",
-      "restoreDefaults": "Restaurer les graphiques par défaut",
-      "noCharts": "Aucun graphique",
+      "noCharts": "Aucune tuile",
       "metrics": {
         "litersPer100km": "Consommation",
         "costPerKm": "Coût par km",

@@ -47,10 +47,6 @@ class StatsCard<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DashboardEditTrigger(child: _buildCard(context));
-  }
-
-  Widget _buildCard(BuildContext context) {
     return TVCard(
       title: (context) => title,
       content: ConstrainedBox(
@@ -86,7 +82,7 @@ class StatsCard<T> extends StatelessWidget {
   }
 }
 
-/// Opens the dashboard edit mode on a long press on [child] (a metric).
+/// Opens the dashboard edit mode on a long press on [child] (a card).
 class DashboardEditTrigger extends StatelessWidget {
   final Widget child;
 

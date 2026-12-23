@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/global/period/period.dart';
+import 'package:statisfuel/pages/dashboard/cards/dashboard_card.dart';
 import 'package:statisfuel/pages/dashboard/state/state.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 
@@ -16,21 +20,83 @@ class DashboardCubit extends Cubit<DashboardState> {
             isLoading: true,
           ),
         ) {
-    _loadPeriodAndStats();
+    _loadSettingsAndStats();
   }
 
   static const String _periodKey = 'dashboard_period';
+  static const String _cardsKey = 'dashboard_cards';
 
-  /// Restores the period saved in the edit mode, then computes the metrics.
-  Future<void> _loadPeriodAndStats() async {
+  /// Restores the period and the cards saved in the edit mode, then computes the metrics.
+  Future<void> _loadSettingsAndStats() async {
     final preferences = await SharedPreferences.getInstance();
     final storedName = preferences.getString(_periodKey);
     final period = Period.values.where((p) => p.name == storedName).firstOrNull;
-    if (period != null && !isClosed) {
-      emit(state.copyWith(period: period));
+    if (!isClosed) {
+      emit(
+        state.copyWith(
+          period: period,
+          cards: _decodeCards(preferences.getString(_cardsKey)),
+          cardsLoaded: true,
+        ),
+      );
     }
     await getStats();
   }
+
+  static List<DashboardCard> _decodeCards(String? stored) {
+    if (stored == null) {
+      return defaultDashboardCards();
+    }
+    try {
+      // By type: a card is never displayed twice.
+      final cards = <DashboardCardType, DashboardCard>{};
+      for (final item in jsonDecode(stored) as List) {
+        final card = DashboardCard.fromJson(item as Map<String, dynamic>);
+        if (card != null) {
+          cards[card.type] = card;
+        }
+      }
+      return cards.values.toList();
+    } catch (error, stackTrace) {
+      // Unreadable saved cards must not prevent the page from working.
+      Logger().e(
+        'Unable to load the dashboard cards',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return defaultDashboardCards();
+    }
+  }
+
+  /// Displays and saves [cards].
+  Future<void> setCards(List<DashboardCard> cards) async {
+    emit(state.copyWith(cards: cards));
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString(
+      _cardsKey,
+      jsonEncode([for (final card in cards) card.toJson()]),
+    );
+  }
+
+  /// Adds a card at the end of the dashboard.
+  Future<void> addCard(DashboardCardType type) => setCards([
+        ...state.cards.where((card) => card.type != type),
+        DashboardCard.withDefaultSize(type),
+      ]);
+
+  Future<void> removeCard(DashboardCardType type) =>
+      setCards(state.cards.where((card) => card.type != type).toList());
+
+  Future<void> removeAllCards() => setCards(const []);
+
+  /// Puts back every card, with the default order and sizes.
+  Future<void> restoreDefaultCards() => setCards(defaultDashboardCards());
+
+  /// Switches a card between one and two columns.
+  Future<void> toggleCardSize(DashboardCardType type) => setCards([
+        for (final card in state.cards)
+          card.type == type ? DashboardCard(type, wide: !card.wide) : card,
+      ]);
 
   void startEditing() {
     if (!state.isEditing) {
@@ -103,6 +169,8 @@ class DashboardCubit extends Cubit<DashboardState> {
         DashboardState(
           period: state.period,
           isEditing: state.isEditing,
+          cards: state.cards,
+          cardsLoaded: state.cardsLoaded,
           isSubmitting: state.isSubmitting,
           isSuccess: state.isSuccess,
           lastConsumption: lastConsumption,

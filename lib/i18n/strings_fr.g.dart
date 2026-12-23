@@ -66,6 +66,7 @@ class TranslationsGlobalFr {
 
 	late final TranslationsGlobalFormsFr forms = TranslationsGlobalFormsFr._(_root);
 	late final TranslationsGlobalDateFr date = TranslationsGlobalDateFr._(_root);
+	late final TranslationsGlobalTilesFr tiles = TranslationsGlobalTilesFr._(_root);
 
 	/// fr: 'Confirmer'
 	String get confirm => 'Confirmer';
@@ -293,6 +294,7 @@ class TranslationsStatisticsFr {
 	late final TranslationsStatisticsExpensesChartFr expensesChart = TranslationsStatisticsExpensesChartFr._(_root);
 	late final TranslationsStatisticsPricePerLiterChartFr pricePerLiterChart = TranslationsStatisticsPricePerLiterChartFr._(_root);
 	late final TranslationsStatisticsCostPerKmChartFr costPerKmChart = TranslationsStatisticsCostPerKmChartFr._(_root);
+	late final TranslationsStatisticsEditFr edit = TranslationsStatisticsEditFr._(_root);
 	late final TranslationsStatisticsBestWorstFillUpFr bestWorstFillUp = TranslationsStatisticsBestWorstFillUpFr._(_root);
 	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
 }
@@ -354,6 +356,21 @@ class TranslationsGlobalDateFr {
 	String get monthYearFormat => 'MMMM yyyy';
 }
 
+// Path: global.tiles
+class TranslationsGlobalTilesFr {
+	TranslationsGlobalTilesFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Restaurer les tuiles par défaut'
+	String get restoreDefaults => 'Restaurer les tuiles par défaut';
+
+	/// fr: 'Supprimer toutes les tuiles'
+	String get deleteAll => 'Supprimer toutes les tuiles';
+}
+
 // Path: consumption.place
 class TranslationsConsumptionPlaceFr {
 	TranslationsConsumptionPlaceFr._(this._root);
@@ -385,6 +402,36 @@ class TranslationsDashboardEditFr {
 
 	/// fr: 'Terminer'
 	String get done => 'Terminer';
+
+	/// fr: 'Supprimer toutes les tuiles du tableau de bord ? Vous pourrez les rajouter ou restaurer les tuiles par défaut.'
+	String get deleteAllConfirm => 'Supprimer toutes les tuiles du tableau de bord ? Vous pourrez les rajouter ou restaurer les tuiles par défaut.';
+
+	/// fr: 'Cartes affichées'
+	String get cards => 'Cartes affichées';
+
+	/// fr: 'Faites glisser une carte pour la déplacer.'
+	String get cardsHint => 'Faites glisser une carte pour la déplacer.';
+
+	/// fr: 'Cartes à ajouter'
+	String get available => 'Cartes à ajouter';
+
+	/// fr: 'Toutes les cartes sont affichées.'
+	String get allAdded => 'Toutes les cartes sont affichées.';
+
+	/// fr: 'Aucune carte affichée'
+	String get empty => 'Aucune carte affichée';
+
+	/// fr: 'Ajouter la carte'
+	String get add => 'Ajouter la carte';
+
+	/// fr: 'Retirer la carte'
+	String get remove => 'Retirer la carte';
+
+	/// fr: 'Étendre à deux colonnes'
+	String get expand => 'Étendre à deux colonnes';
+
+	/// fr: 'Réduire à une colonne'
+	String get shrink => 'Réduire à une colonne';
 }
 
 // Path: period.range
@@ -460,6 +507,27 @@ class TranslationsStatisticsCostPerKmChartFr {
 
 	/// fr: 'Coût par km'
 	String get title => 'Coût par km';
+}
+
+// Path: statistics.edit
+class TranslationsStatisticsEditFr {
+	TranslationsStatisticsEditFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Modifier les statistiques'
+	String get title => 'Modifier les statistiques';
+
+	/// fr: 'Faites glisser une tuile pour la déplacer.'
+	String get hint => 'Faites glisser une tuile pour la déplacer.';
+
+	/// fr: 'Supprimer toutes les tuiles de la page, y compris vos graphiques ? Vous pourrez restaurer les tuiles par défaut.'
+	String get deleteAllConfirm => 'Supprimer toutes les tuiles de la page, y compris vos graphiques ? Vous pourrez restaurer les tuiles par défaut.';
+
+	/// fr: 'Terminer'
+	String get done => 'Terminer';
 }
 
 // Path: statistics.bestWorstFillUp
@@ -585,17 +653,8 @@ class TranslationsStatisticsChartFr {
 	/// fr: 'Supprimer le graphique « $title » ?'
 	String deleteConfirm({required Object title}) => 'Supprimer le graphique « ${title} » ?';
 
-	/// fr: 'Supprimer tous les graphiques'
-	String get deleteAll => 'Supprimer tous les graphiques';
-
-	/// fr: 'Supprimer tous les graphiques de la page, y compris ceux par défaut ? Vous pourrez restaurer les graphiques par défaut.'
-	String get deleteAllConfirm => 'Supprimer tous les graphiques de la page, y compris ceux par défaut ? Vous pourrez restaurer les graphiques par défaut.';
-
-	/// fr: 'Restaurer les graphiques par défaut'
-	String get restoreDefaults => 'Restaurer les graphiques par défaut';
-
-	/// fr: 'Aucun graphique'
-	String get noCharts => 'Aucun graphique';
+	/// fr: 'Aucune tuile'
+	String get noCharts => 'Aucune tuile';
 
 	late final TranslationsStatisticsChartMetricsFr metrics = TranslationsStatisticsChartMetricsFr._(_root);
 	late final TranslationsStatisticsChartAggregationsFr aggregations = TranslationsStatisticsChartAggregationsFr._(_root);
@@ -721,6 +780,8 @@ extension on Translations {
 			'global.date.monthFormat' => 'MMMM',
 			'global.date.monthShortFormat' => 'MMM',
 			'global.date.monthYearFormat' => 'MMMM yyyy',
+			'global.tiles.restoreDefaults' => 'Restaurer les tuiles par défaut',
+			'global.tiles.deleteAll' => 'Supprimer toutes les tuiles',
 			'global.confirm' => 'Confirmer',
 			'global.delete' => 'Supprimer',
 			'global.deleteAll' => 'Tout supprimer',
@@ -772,6 +833,16 @@ extension on Translations {
 			'dashboard.edit.title' => 'Modifier le tableau de bord',
 			'dashboard.edit.period' => 'Période des métriques',
 			'dashboard.edit.done' => 'Terminer',
+			'dashboard.edit.deleteAllConfirm' => 'Supprimer toutes les tuiles du tableau de bord ? Vous pourrez les rajouter ou restaurer les tuiles par défaut.',
+			'dashboard.edit.cards' => 'Cartes affichées',
+			'dashboard.edit.cardsHint' => 'Faites glisser une carte pour la déplacer.',
+			'dashboard.edit.available' => 'Cartes à ajouter',
+			'dashboard.edit.allAdded' => 'Toutes les cartes sont affichées.',
+			'dashboard.edit.empty' => 'Aucune carte affichée',
+			'dashboard.edit.add' => 'Ajouter la carte',
+			'dashboard.edit.remove' => 'Retirer la carte',
+			'dashboard.edit.expand' => 'Étendre à deux colonnes',
+			'dashboard.edit.shrink' => 'Réduire à une colonne',
 			'history.title' => 'Historique',
 			'period.threeMonths' => '3 mois',
 			'period.sixMonths' => '6 mois',
@@ -790,6 +861,10 @@ extension on Translations {
 			'statistics.expensesChart.title' => 'Dépenses mensuelles',
 			'statistics.pricePerLiterChart.title' => 'Prix du litre',
 			'statistics.costPerKmChart.title' => 'Coût par km',
+			'statistics.edit.title' => 'Modifier les statistiques',
+			'statistics.edit.hint' => 'Faites glisser une tuile pour la déplacer.',
+			'statistics.edit.deleteAllConfirm' => 'Supprimer toutes les tuiles de la page, y compris vos graphiques ? Vous pourrez restaurer les tuiles par défaut.',
+			'statistics.edit.done' => 'Terminer',
 			'statistics.bestWorstFillUp.title' => 'Meilleur et pire plein',
 			'statistics.bestWorstFillUp.best' => 'Meilleur',
 			'statistics.bestWorstFillUp.worst' => 'Pire',
@@ -828,10 +903,7 @@ extension on Translations {
 			'statistics.chart.save' => 'Enregistrer',
 			'statistics.chart.edit' => 'Modifier',
 			'statistics.chart.deleteConfirm' => ({required Object title}) => 'Supprimer le graphique « ${title} » ?',
-			'statistics.chart.deleteAll' => 'Supprimer tous les graphiques',
-			'statistics.chart.deleteAllConfirm' => 'Supprimer tous les graphiques de la page, y compris ceux par défaut ? Vous pourrez restaurer les graphiques par défaut.',
-			'statistics.chart.restoreDefaults' => 'Restaurer les graphiques par défaut',
-			'statistics.chart.noCharts' => 'Aucun graphique',
+			'statistics.chart.noCharts' => 'Aucune tuile',
 			'statistics.chart.metrics.litersPer100km' => 'Consommation',
 			'statistics.chart.metrics.costPerKm' => 'Coût par km',
 			'statistics.chart.metrics.pricePerLiter' => 'Prix du litre',

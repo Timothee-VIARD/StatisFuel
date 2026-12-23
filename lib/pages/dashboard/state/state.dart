@@ -1,13 +1,20 @@
 import 'package:equatable/equatable.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/global/period/period.dart';
+import 'package:statisfuel/pages/dashboard/cards/dashboard_card.dart';
 
 class DashboardState extends Equatable {
   final Period period;
 
-  /// Edit mode of the dashboard (opened by a long press on a metric). For
-  /// now it only allows choosing [period].
+  /// Edit mode of the dashboard (opened by a long press on a card), to
+  /// choose [period] and [cards].
   final bool isEditing;
+
+  /// Cards of the dashboard, in display order.
+  final List<DashboardCard> cards;
+
+  /// False until the saved cards are read.
+  final bool cardsLoaded;
   final Consumption? lastConsumption;
   final double? averageConsumption;
   final double? averageCostPerKm;
@@ -24,6 +31,8 @@ class DashboardState extends Equatable {
   const DashboardState({
     this.period = Period.oneYear,
     this.isEditing = false,
+    this.cards = const [],
+    this.cardsLoaded = false,
     this.lastConsumption,
     this.averageConsumption,
     this.averageCostPerKm,
@@ -41,6 +50,8 @@ class DashboardState extends Equatable {
   DashboardState copyWith({
     Period? period,
     bool? isEditing,
+    List<DashboardCard>? cards,
+    bool? cardsLoaded,
     Consumption? lastConsumption,
     double? averageConsumption,
     double? averageCostPerKm,
@@ -57,6 +68,8 @@ class DashboardState extends Equatable {
     return DashboardState(
       period: period ?? this.period,
       isEditing: isEditing ?? this.isEditing,
+      cards: cards ?? this.cards,
+      cardsLoaded: cardsLoaded ?? this.cardsLoaded,
       lastConsumption: lastConsumption ?? this.lastConsumption,
       averageConsumption: averageConsumption ?? this.averageConsumption,
       averageCostPerKm: averageCostPerKm ?? this.averageCostPerKm,
@@ -77,6 +90,8 @@ class DashboardState extends Equatable {
   List<Object?> get props => [
         period,
         isEditing,
+        cards,
+        cardsLoaded,
         lastConsumption,
         averageConsumption,
         averageCostPerKm,

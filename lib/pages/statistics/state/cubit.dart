@@ -5,7 +5,7 @@ import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/global/period/period.dart';
 import 'package:statisfuel/pages/statistics/charts/chart_config.dart';
-import 'package:statisfuel/pages/statistics/charts/default_charts.dart';
+import 'package:statisfuel/pages/statistics/statistics_tile.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 
 import 'state.dart';
@@ -15,10 +15,13 @@ class StatisticsCubit extends Cubit<StatisticsState> {
 
   StatisticsCubit({required this.consumptionRepository})
       : super(const StatisticsState()) {
-    _loadCharts();
+    _loadTiles();
   }
 
-  static const String _chartsKey = 'statistics_charts';
+  static const String _tilesKey = 'statistics_tiles';
+
+  /// Second version: only the charts were saved, the cards were fixed.
+  static const String _legacyChartsKey = 'statistics_charts';
 
   /// First version: only the charts created by the user were saved, the
   /// default ones were written in the code.
@@ -44,75 +47,103 @@ class StatisticsCubit extends Cubit<StatisticsState> {
     emit(state.copyWith(period: period));
   }
 
-  /// Adds [chart], or replaces the saved chart with the same id.
-  Future<void> saveChart(ChartConfig chart) async {
-    final charts = [...state.charts];
-    final index = charts.indexWhere((item) => item.id == chart.id);
-    if (index >= 0) {
-      charts[index] = chart;
-    } else {
-      charts.add(chart);
+  void startEditing() => emit(state.copyWith(isEditing: true));
+
+  void stopEditing() => emit(state.copyWith(isEditing: false));
+
+  /// Moves a tile, with the indexes given by `ReorderableListView`:
+  /// [newIndex] counts the moved tile, still at [oldIndex].
+  Future<void> moveTile(int oldIndex, int newIndex) async {
+    final target = newIndex > oldIndex ? newIndex - 1 : newIndex;
+    if (target == oldIndex) {
+      return;
     }
-    await _storeCharts(charts);
+    final tiles = [...state.tiles];
+    tiles.insert(target, tiles.removeAt(oldIndex));
+    await _storeTiles(tiles);
   }
 
-  Future<void> deleteChart(String id) =>
-      _storeCharts(state.charts.where((chart) => chart.id != id).toList());
+  /// Adds [chart], or replaces the saved chart with the same id.
+  Future<void> saveChart(ChartConfig chart) => _saveTile(ChartTile(chart));
 
-  Future<void> deleteAllCharts() => _storeCharts(const []);
+  /// Adds a card at the end of the page.
+  Future<void> addCard(StatisticsCardType type) => _saveTile(CardTile(type));
 
-  /// Puts the default charts back, before the charts of the user (a default
+  Future<void> _saveTile(StatisticsTile tile) async {
+    final tiles = [...state.tiles];
+    final index = tiles.indexWhere((item) => item.id == tile.id);
+    if (index >= 0) {
+      tiles[index] = tile;
+    } else {
+      tiles.add(tile);
+    }
+    await _storeTiles(tiles);
+  }
+
+  Future<void> deleteTile(String id) =>
+      _storeTiles(state.tiles.where((tile) => tile.id != id).toList());
+
+  Future<void> deleteAllTiles() => _storeTiles(const []);
+
+  /// Puts the default tiles back, before the charts of the user (a default
   /// chart still present is replaced by its original version).
-  Future<void> restoreDefaultCharts() {
-    final defaults = defaultCharts();
-    final ids = defaults.map((chart) => chart.id).toSet();
-    return _storeCharts([
+  Future<void> restoreDefaultTiles() {
+    final defaults = defaultTiles();
+    final ids = defaults.map((tile) => tile.id).toSet();
+    return _storeTiles([
       ...defaults,
-      ...state.charts.where((chart) => !ids.contains(chart.id)),
+      ...state.tiles.where((tile) => !ids.contains(tile.id)),
     ]);
   }
 
-  Future<void> _loadCharts() async {
-    var charts = <ChartConfig>[];
+  Future<void> _loadTiles() async {
+    var tiles = <StatisticsTile>[];
     try {
       final preferences = await SharedPreferences.getInstance();
-      final stored = preferences.getString(_chartsKey);
+      final stored = preferences.getString(_tilesKey);
       if (stored != null) {
-        charts = _decode(stored);
+        tiles = _decode(stored);
       } else {
-        // First launch, or update from the first version: the default
-        // charts, then the charts the user had created.
-        final legacy = preferences.getString(_legacyCustomChartsKey);
-        charts = [...defaultCharts(), if (legacy != null) ..._decode(legacy)];
-        await preferences.setString(_chartsKey, _encode(charts));
+        // First launch, or update from a previous version.
+        final charts = preferences.getString(_legacyChartsKey);
+        final custom = preferences.getString(_legacyCustomChartsKey);
+        tiles = charts != null
+            // The cards were displayed above the charts.
+            ? [
+                ...StatisticsCardType.values.map(CardTile.new),
+                ..._decode(charts),
+              ]
+            : [...defaultTiles(), if (custom != null) ..._decode(custom)];
+        await preferences.setString(_tilesKey, _encode(tiles));
+        await preferences.remove(_legacyChartsKey);
         await preferences.remove(_legacyCustomChartsKey);
       }
     } catch (error, stackTrace) {
-      // Unreadable saved charts must not prevent the page from working.
+      // Unreadable saved tiles must not prevent the page from working.
       Logger().e(
-        'Unable to load the charts',
+        'Unable to load the statistics tiles',
         error: error,
         stackTrace: stackTrace,
       );
     }
     if (!isClosed) {
-      emit(state.copyWith(charts: charts, chartsLoaded: true));
+      emit(state.copyWith(tiles: tiles, tilesLoaded: true));
     }
   }
 
-  static List<ChartConfig> _decode(String stored) => [
+  static List<StatisticsTile> _decode(String stored) => [
         for (final item in jsonDecode(stored) as List)
-          if (item is Map<String, dynamic>) ChartConfig.fromJson(item),
-      ].whereType<ChartConfig>().toList();
+          if (item is Map<String, dynamic>) StatisticsTile.fromJson(item),
+      ].whereType<StatisticsTile>().toList();
 
-  static String _encode(List<ChartConfig> charts) =>
-      jsonEncode([for (final chart in charts) chart.toJson()]);
+  static String _encode(List<StatisticsTile> tiles) =>
+      jsonEncode([for (final tile in tiles) tile.toJson()]);
 
-  Future<void> _storeCharts(List<ChartConfig> charts) async {
+  Future<void> _storeTiles(List<StatisticsTile> tiles) async {
     if (!isClosed) {
-      emit(state.copyWith(charts: charts));
+      emit(state.copyWith(tiles: tiles));
     }
     final preferences = await SharedPreferences.getInstance();
-    await preferences.setString(_chartsKey, _encode(charts));
+    await preferences.setString(_tilesKey, _encode(tiles));
   }
 }

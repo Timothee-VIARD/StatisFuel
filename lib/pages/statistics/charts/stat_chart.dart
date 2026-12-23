@@ -29,16 +29,12 @@ class StatChart extends StatelessWidget {
   /// End of the period (null: the last fill-up).
   final DateTime? to;
 
-  /// Optional widget in the card header (e.g. edit menu).
-  final Widget? action;
-
   const StatChart({
     super.key,
     required this.config,
     required this.data,
     this.from,
     this.to,
-    this.action,
   });
 
   @override
@@ -72,7 +68,6 @@ class StatChart extends StatelessWidget {
     if (isEmpty) {
       return TVCard(
         title: (_) => config.title,
-        action: action,
         content: const ChartEmptyMessage(),
       );
     }
@@ -96,7 +91,6 @@ class StatChart extends StatelessWidget {
 
     return TVCard(
       title: (_) => config.title,
-      action: action,
       content: Column(
         spacing: 12,
         children: [
@@ -106,16 +100,24 @@ class StatChart extends StatelessWidget {
             spacing: 10,
             children: [
               _AxisNames(axes: axes, style: style, title: config.title),
-              AspectRatio(
-                aspectRatio: 1.6,
-                child: monthSlots
-                    ? LayoutBuilder(
-                        builder: (context, constraints) => _SlotsChart(
-                          data: chartData,
-                          width: constraints.maxWidth,
-                        ),
-                      )
-                    : _TimeChart(data: chartData, from: from, to: to),
+              // A long press on the plot shows the values. Around it (axis
+              // labels), it does nothing: it must not open the edit mode of
+              // the page when the finger is slightly off the plot.
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onLongPress: () {},
+                child: AspectRatio(
+                  aspectRatio: 1.6,
+                  child: monthSlots
+                      ? LayoutBuilder(
+                          builder: (context, constraints) => _SlotsChart(
+                            data: chartData,
+                            width: constraints.maxWidth,
+                          ),
+                        )
+                      : _TimeChart(data: chartData, from: from, to: to),
+                ),
               ),
             ],
           ),

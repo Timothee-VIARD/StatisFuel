@@ -1,19 +1,22 @@
 import 'package:equatable/equatable.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/global/period/period.dart';
-import 'package:statisfuel/pages/statistics/charts/chart_config.dart';
+import 'package:statisfuel/pages/statistics/statistics_tile.dart';
 
 class StatisticsState extends Equatable {
   final bool isLoading;
   final List<Consumption> consumptions;
   final Period period;
 
-  /// Charts of the page, in display order (defaults and user charts).
-  final List<ChartConfig> charts;
+  /// Charts and cards of the page, in display order.
+  final List<StatisticsTile> tiles;
 
-  /// False until the saved charts are read (avoids a flash of the empty
+  /// False until the saved tiles are read (avoids a flash of the empty
   /// message).
-  final bool chartsLoaded;
+  final bool tilesLoaded;
+
+  /// Edit mode of the page, where the tiles are managed.
+  final bool isEditing;
   final String? errorMessage;
   final String? successMessage;
 
@@ -21,8 +24,9 @@ class StatisticsState extends Equatable {
     this.isLoading = false,
     this.consumptions = const [],
     this.period = Period.oneYear,
-    this.charts = const [],
-    this.chartsLoaded = false,
+    this.tiles = const [],
+    this.tilesLoaded = false,
+    this.isEditing = false,
     this.errorMessage,
     this.successMessage,
   });
@@ -31,8 +35,9 @@ class StatisticsState extends Equatable {
     bool? isLoading,
     List<Consumption>? consumptions,
     Period? period,
-    List<ChartConfig>? charts,
-    bool? chartsLoaded,
+    List<StatisticsTile>? tiles,
+    bool? tilesLoaded,
+    bool? isEditing,
     String? errorMessage,
     String? successMessage,
   }) {
@@ -40,8 +45,9 @@ class StatisticsState extends Equatable {
       isLoading: isLoading ?? this.isLoading,
       consumptions: consumptions ?? this.consumptions,
       period: period ?? this.period,
-      charts: charts ?? this.charts,
-      chartsLoaded: chartsLoaded ?? this.chartsLoaded,
+      tiles: tiles ?? this.tiles,
+      tilesLoaded: tilesLoaded ?? this.tilesLoaded,
+      isEditing: isEditing ?? this.isEditing,
       errorMessage: errorMessage,
       successMessage: successMessage,
     );
@@ -52,8 +58,9 @@ class StatisticsState extends Equatable {
         isLoading,
         consumptions,
         period,
-        charts,
-        chartsLoaded,
+        tiles,
+        tilesLoaded,
+        isEditing,
         errorMessage,
         successMessage,
       ];

@@ -8,8 +8,8 @@ import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
 /// Panel shown at the top of the dashboard in edit mode (opened by a long
-/// press on a metric). For now it only allows choosing the period of the
-/// metrics; the layout of the cards will be editable here later.
+/// press on a card), to choose the period of the metrics. The cards are managed
+/// below, in `DashboardEditGrid`.
 class DashboardEditPanel extends StatefulWidget {
   const DashboardEditPanel({super.key});
 

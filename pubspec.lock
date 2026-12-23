@@ -821,14 +821,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "7.0.2"
-  pixel_snap:
-    dependency: transitive
-    description:
-      name: pixel_snap
-      sha256: "677410ea37b07cd37ecb6d5e6c0d8d7615a7cf3bd92ba406fd1ac57e937d1fb0"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.5"
   platform:
     dependency: transitive
     description:
@@ -1098,22 +1090,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "15.0.2"
-  vph_common_widgets:
-    dependency: transitive
-    description:
-      name: vph_common_widgets
-      sha256: "596f6655cd67d3aba8f81e77d2c5148d86378c4f19469acf06afc84009606c09"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.0.3"
-  vph_web_date_picker:
-    dependency: "direct main"
-    description:
-      name: vph_web_date_picker
-      sha256: "360a8a1119341e778ca6ce356d213c5f40d8ee5d1166376395e4d920b513da18"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.10"
   watcher:
     dependency: transitive
     description:

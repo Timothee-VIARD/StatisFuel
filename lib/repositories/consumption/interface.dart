@@ -10,6 +10,10 @@ abstract class IConsumptionRepository {
 
   Future<void> createConsumption(Consumption consumption);
 
+  /// Saves every value of [consumption], also the ones that were cleared.
+  Future<void> replaceConsumption(Consumption consumption);
+
+  /// Only changes the given values.
   Future<void> updateConsumption(
     Id id, {
     DateTime? date,

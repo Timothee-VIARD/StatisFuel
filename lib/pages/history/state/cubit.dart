@@ -23,23 +23,14 @@ class HistoryCubit extends Cubit<HistoryState> {
 
   void setFilter(HistoryFilter filter) => emit(state.copyWith(filter: filter));
 
-  Future<void> updateConsumption(Consumption consumption, int id) async {
+  Future<void> updateConsumption(Consumption consumption) async {
     try {
-      await consumptionRepository.updateConsumption(
-        id,
-        date: consumption.date,
-        totalPrice: consumption.totalPrice,
-        pricePerLiter: consumption.pricePerLiter,
-        liters: consumption.liters,
-        distance: consumption.distance,
-        mileage: consumption.mileage,
-        location: consumption.location,
-      );
+      await consumptionRepository.replaceConsumption(consumption);
       emit(
         state.copyWith(
           isLoading: false,
           consumptions: state.consumptions
-              .map((c) => c.id == id ? consumption : c)
+              .map((c) => c.id == consumption.id ? consumption : c)
               .toList(growable: false)
             ..sort(
               (a, b) => (b.date).compareTo(a.date),

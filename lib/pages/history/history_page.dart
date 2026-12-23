@@ -209,10 +209,10 @@ class HistoryView extends StatelessWidget {
                               ),
                               child: ConsumptionCard(
                                 consumption: consumption,
-                                onSave: (consumption, id) {
+                                onSave: (consumption) {
                                   context
                                       .read<HistoryCubit>()
-                                      .updateConsumption(consumption, id!);
+                                      .updateConsumption(consumption);
                                 },
                                 onDelete: (id) {
                                   context

@@ -270,8 +270,6 @@ class _ChartEditorState extends State<ChartEditor> {
                       textCapitalization: TextCapitalization.sentences,
                       decoration: InputDecoration(
                         hintText: t.statistics.chart.titleHint,
-                        border: const OutlineInputBorder(),
-                        isDense: true,
                       ),
                     ),
                     _SectionLabel(t.statistics.chart.data),
@@ -398,8 +396,6 @@ class _AxisNameField extends StatelessWidget {
         hintText: automaticName,
         floatingLabelBehavior: FloatingLabelBehavior.always,
         helperText: t.statistics.chart.axisNameHelper,
-        border: const OutlineInputBorder(),
-        isDense: true,
       ),
     );
   }
@@ -576,8 +572,6 @@ class _Dropdown<T> extends StatelessWidget {
       isExpanded: true,
       decoration: InputDecoration(
         labelText: label,
-        border: const OutlineInputBorder(),
-        isDense: true,
       ),
       items: [
         for (final item in values)

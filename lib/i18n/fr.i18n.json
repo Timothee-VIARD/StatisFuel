@@ -53,10 +53,25 @@
     "modify": "Modifier",
     "place": {
       "label": "Lieu",
-      "utiliserMaPositionActuelle": "Utiliser ma position actuelle"
+      "utiliserMaPositionActuelle": "Utiliser ma position actuelle",
+      "hint": "Adresse ou ville",
+      "unavailable": "Position indisponible, vous pouvez saisir l'adresse.",
+      "notFound": "Adresse introuvable : elle sera enregistrée telle quelle."
     },
     "date": "Date",
     "newConsumption": "Nouvelle consommation",
+    "form": {
+      "newTitle": "Nouveau plein",
+      "editTitle": "Modifier le plein",
+      "close": "Fermer",
+      "fuel": "Carburant",
+      "trip": "Trajet",
+      "computed": "Calculé",
+      "previousMileage": "Relevé précédent : $value",
+      "deleteConfirm": "Supprimer le plein du $date ?",
+      "discardConfirm": "Fermer sans enregistrer vos modifications ?",
+      "discard": "Ne pas enregistrer"
+    },
     "incomplete": "Consommation incomplète"
   },
   "dashboard": {

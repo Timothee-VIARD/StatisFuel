@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/global/dashed_arrow.dart';
+import 'package:statisfuel/global/fill_up_form/fill_up_form.dart';
 import 'package:statisfuel/global/period/period.dart';
 import 'package:statisfuel/global/widget.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/dashboard/cards/dashboard_card.dart';
-import 'package:statisfuel/pages/dashboard/dialogs/new_consumption_dialog.dart';
 import 'package:statisfuel/pages/dashboard/state/cubit.dart';
 import 'package:statisfuel/pages/dashboard/stats_card.dart';
 import 'package:statisfuel/theme/app_config.dart';
@@ -163,7 +163,10 @@ Widget buildAddConsumptionButton(BuildContext context) {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           IconButton(
-            onPressed: () => buildItemCreation(context),
+            onPressed: () => showFillUpForm(
+              context,
+              onSave: context.read<DashboardCubit>().createConsumption,
+            ),
             icon: Container(
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(

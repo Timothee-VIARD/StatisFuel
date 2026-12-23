@@ -166,6 +166,8 @@ class TranslationsConsumptionFr {
 	/// fr: 'Nouvelle consommation'
 	String get newConsumption => 'Nouvelle consommation';
 
+	late final TranslationsConsumptionFormFr form = TranslationsConsumptionFormFr._(_root);
+
 	/// fr: 'Consommation incomplète'
 	String get incomplete => 'Consommation incomplète';
 }
@@ -386,6 +388,54 @@ class TranslationsConsumptionPlaceFr {
 
 	/// fr: 'Utiliser ma position actuelle'
 	String get utiliserMaPositionActuelle => 'Utiliser ma position actuelle';
+
+	/// fr: 'Adresse ou ville'
+	String get hint => 'Adresse ou ville';
+
+	/// fr: 'Position indisponible, vous pouvez saisir l'adresse.'
+	String get unavailable => 'Position indisponible, vous pouvez saisir l\'adresse.';
+
+	/// fr: 'Adresse introuvable : elle sera enregistrée telle quelle.'
+	String get notFound => 'Adresse introuvable : elle sera enregistrée telle quelle.';
+}
+
+// Path: consumption.form
+class TranslationsConsumptionFormFr {
+	TranslationsConsumptionFormFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Nouveau plein'
+	String get newTitle => 'Nouveau plein';
+
+	/// fr: 'Modifier le plein'
+	String get editTitle => 'Modifier le plein';
+
+	/// fr: 'Fermer'
+	String get close => 'Fermer';
+
+	/// fr: 'Carburant'
+	String get fuel => 'Carburant';
+
+	/// fr: 'Trajet'
+	String get trip => 'Trajet';
+
+	/// fr: 'Calculé'
+	String get computed => 'Calculé';
+
+	/// fr: 'Relevé précédent : $value'
+	String previousMileage({required Object value}) => 'Relevé précédent : ${value}';
+
+	/// fr: 'Supprimer le plein du $date ?'
+	String deleteConfirm({required Object date}) => 'Supprimer le plein du ${date} ?';
+
+	/// fr: 'Fermer sans enregistrer vos modifications ?'
+	String get discardConfirm => 'Fermer sans enregistrer vos modifications ?';
+
+	/// fr: 'Ne pas enregistrer'
+	String get discard => 'Ne pas enregistrer';
 }
 
 // Path: dashboard.edit
@@ -843,8 +893,21 @@ extension on Translations {
 			'consumption.modify' => 'Modifier',
 			'consumption.place.label' => 'Lieu',
 			'consumption.place.utiliserMaPositionActuelle' => 'Utiliser ma position actuelle',
+			'consumption.place.hint' => 'Adresse ou ville',
+			'consumption.place.unavailable' => 'Position indisponible, vous pouvez saisir l\'adresse.',
+			'consumption.place.notFound' => 'Adresse introuvable : elle sera enregistrée telle quelle.',
 			'consumption.date' => 'Date',
 			'consumption.newConsumption' => 'Nouvelle consommation',
+			'consumption.form.newTitle' => 'Nouveau plein',
+			'consumption.form.editTitle' => 'Modifier le plein',
+			'consumption.form.close' => 'Fermer',
+			'consumption.form.fuel' => 'Carburant',
+			'consumption.form.trip' => 'Trajet',
+			'consumption.form.computed' => 'Calculé',
+			'consumption.form.previousMileage' => ({required Object value}) => 'Relevé précédent : ${value}',
+			'consumption.form.deleteConfirm' => ({required Object date}) => 'Supprimer le plein du ${date} ?',
+			'consumption.form.discardConfirm' => 'Fermer sans enregistrer vos modifications ?',
+			'consumption.form.discard' => 'Ne pas enregistrer',
 			'consumption.incomplete' => 'Consommation incomplète',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Consommation moyenne',

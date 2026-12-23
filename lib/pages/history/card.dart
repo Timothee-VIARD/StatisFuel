@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/fill_up_form/fill_up_form.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
-import 'package:statisfuel/pages/dashboard/dialogs/consumption_form/consumption_form.dart';
 import 'package:statisfuel/theme/app_config.dart';
 import 'package:statisfuel/utils/num.dart';
 
 class ConsumptionCard extends StatelessWidget {
   final Consumption consumption;
-  final void Function(Consumption consumtpion, int? id) onSave;
+  final void Function(Consumption consumption) onSave;
   final void Function(int id) onDelete;
 
   const ConsumptionCard({
@@ -24,7 +24,12 @@ class ConsumptionCard extends StatelessWidget {
     final Color primaryColor = Theme.of(context).primaryColor;
 
     return GestureDetector(
-      onTap: () => _buildItemEdit(context),
+      onTap: () => showFillUpForm(
+        context,
+        initial: consumption,
+        onSave: onSave,
+        onDelete: () => onDelete(consumption.id),
+      ),
       child: Card(
         margin: const EdgeInsets.all(0),
         elevation: 2,
@@ -235,72 +240,6 @@ class ConsumptionCard extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  void _buildItemEdit(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext contextDialog) {
-        return Center(
-          child: SizedBox(
-            width: double.infinity,
-            child: Padding(
-              padding: const EdgeInsets.all(AppConfig.padding * 2),
-              child: Dialog(
-                insetPadding: EdgeInsets.zero,
-                surfaceTintColor: Colors.transparent,
-                clipBehavior: Clip.antiAlias,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24.0),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppConfig.padding * 3),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              t.consumption.modify,
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.close),
-                              onPressed: () => {
-                                Navigator.of(contextDialog).pop(),
-                              },
-                            ),
-                          ],
-                        ),
-                        ConsumptionForm(
-                          consumption: consumption,
-                          (consumption, id) {
-                            if (id != null) {
-                              consumption.id = id;
-                            }
-                            onSave(consumption, id);
-                            Navigator.of(contextDialog).pop();
-                          },
-                          onDelete: () {
-                            onDelete.call(consumption.id);
-                            Navigator.of(contextDialog).pop();
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
     );
   }
 }

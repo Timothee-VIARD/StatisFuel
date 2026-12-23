@@ -57,6 +57,17 @@ class Location {
     this.longitude,
   });
 
+  /// Address typed by the user, whose position is not known: "street, city"
+  /// or only a city.
+  factory Location.typed(String address) {
+    final comma = address.lastIndexOf(',');
+    final street = comma < 0 ? '' : address.substring(0, comma).trim();
+    final city = address.substring(comma + 1).trim();
+    return street.isEmpty || city.isEmpty
+        ? Location(locality: address)
+        : Location(street: street, locality: city);
+  }
+
   Location copyWith({
     String? name,
     String? street,
@@ -92,7 +103,22 @@ class Location {
 
   @override
   String toString() {
-    return '$name,$street,$isoCountryCode,$country,$postalCode,$administrativeArea,$subAdministrativeArea,$locality,$subLocality,$thoroughfare,$subThoroughfare,$latitude,$longitude';
+    // [fromString] splits on the commas: a value must not contain any.
+    return [
+      name,
+      street,
+      isoCountryCode,
+      country,
+      postalCode,
+      administrativeArea,
+      subAdministrativeArea,
+      locality,
+      subLocality,
+      thoroughfare,
+      subThoroughfare,
+      latitude,
+      longitude,
+    ].map((value) => '$value'.replaceAll(',', ' ')).join(',');
   }
 
   Location fromString(String str) {

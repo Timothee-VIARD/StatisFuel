@@ -1,174 +1,170 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:logger/logger.dart';
 import 'package:statisfuel/collections/location/location.dart';
-import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
+import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/utils/location.dart';
 
+/// Address field: typed (its position is then searched), or found from the
+/// current position.
 class LocationField extends StatefulWidget {
-  final Function(Location? location) onChanged;
-  final Function(PointerEvent event)? onTapOutside;
-  final Function(String)? onFieldSubmitted;
-  final Function()? onEditingComplete;
-  final FocusNode? focusNode;
-  final TextInputAction? textInputAction;
-  final InputDecoration? decoration;
-  final String? Function(String?)? validator;
   final Location? initialValue;
+
+  /// Fills the field with the current position when it opens.
+  final bool locateOnStart;
+
+  /// Called with every new value. A typed address is first given as is, so
+  /// that it is never lost, then with its position once found.
+  final ValueChanged<Location?> onChanged;
+
+  /// Called when the user changes the field, unlike [locateOnStart].
+  final VoidCallback? onEdited;
 
   const LocationField({
     super.key,
-    required this.onChanged,
-    this.onTapOutside,
-    this.onFieldSubmitted,
-    this.onEditingComplete,
-    this.focusNode,
-    this.textInputAction,
-    this.decoration,
-    this.validator,
     this.initialValue,
+    this.locateOnStart = false,
+    required this.onChanged,
+    this.onEdited,
   });
 
   @override
-  State<LocationField> createState() => _LocationFieldState();
+  State<LocationField> createState() => LocationFieldState();
 }
 
-class _LocationFieldState extends State<LocationField> {
-  late final TextEditingController _controller;
-  late final ValueNotifier<_LocationUiState> _state;
+class LocationFieldState extends State<LocationField> {
+  late final _controller =
+      TextEditingController(text: widget.initialValue?.title);
+  final _focusNode = FocusNode();
+
+  /// Search in progress.
+  Future<void>? _search;
+  String? _message;
+
+  /// The typed address was not searched yet.
+  bool _isPending = false;
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: widget.initialValue?.title);
-    _state = ValueNotifier(const _LocationUiState());
-    if (widget.initialValue == null) {
-      _fetchCurrentLocation();
+    _focusNode.addListener(() {
+      if (!_focusNode.hasFocus) {
+        complete();
+      }
+    });
+    if (widget.locateOnStart) {
+      _search = _run(
+        LocationService.getCurrentLocation,
+        t.consumption.place.unavailable,
+      );
     }
   }
 
   @override
   void dispose() {
     _controller.dispose();
-    _state.dispose();
+    _focusNode.dispose();
     super.dispose();
+  }
+
+  /// Searches the typed address if needed, and waits for the end of the
+  /// search in progress.
+  Future<void> complete() async {
+    if (_isPending) {
+      _isPending = false;
+      final address = _controller.text.trim();
+      _start(
+        () => LocationService.getLocationFromAddress(address),
+        t.consumption.place.notFound,
+      );
+    }
+    await _search;
+  }
+
+  void _start(Future<Location?> Function() find, String errorMessage) {
+    setState(() {
+      _message = null;
+      _search = _run(find, errorMessage);
+    });
+  }
+
+  Future<void> _run(
+    Future<Location?> Function() find,
+    String errorMessage,
+  ) async {
+    final text = _controller.text;
+    Location? location;
+    try {
+      location = await find();
+    } catch (error, stackTrace) {
+      Logger().w('Location search', error: error, stackTrace: stackTrace);
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _search = null;
+      // The user typed something else in the meantime: the result is ignored.
+      if (_controller.text != text) {
+        return;
+      }
+      if (location == null) {
+        _message = errorMessage;
+      } else {
+        _controller.text = location.title;
+        widget.onChanged(location);
+      }
+    });
+  }
+
+  void _onTyped(String text) {
+    final address = text.trim();
+    _isPending = address.isNotEmpty;
+    if (_message != null) {
+      setState(() => _message = null);
+    }
+    widget.onChanged(address.isEmpty ? null : Location.typed(address));
+    widget.onEdited?.call();
+  }
+
+  void _useCurrentPosition() {
+    _isPending = false;
+    widget.onEdited?.call();
+    _start(
+      LocationService.getCurrentLocation,
+      t.consumption.place.unavailable,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<_LocationUiState>(
-      valueListenable: _state,
-      builder: (context, ui, _) {
-        final isLoading = ui.isLoading;
-
-        return Row(
-          children: [
-            Expanded(
-              child: TextFormField(
-                controller: _controller,
-                focusNode: widget.focusNode,
-                textInputAction: widget.textInputAction,
-                onTapOutside: widget.onTapOutside,
-                onEditingComplete: () {
-                  _fetchLocationFromName(_controller.value.text);
-                  widget.onEditingComplete?.call();
-                },
-                onFieldSubmitted: widget.onFieldSubmitted,
-                decoration:
-                    (widget.decoration ?? const InputDecoration()).copyWith(
-                  suffixIcon: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (isLoading)
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.0),
-                          child: SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                        )
-                      else
-                        IconButton(
-                          onPressed: () =>
-                              _fetchLocationFromName(_controller.value.text),
-                          icon: const Icon(
-                            Icons.search,
-                          ),
-                        ),
-                    ],
-                  ),
+    return TextField(
+      controller: _controller,
+      focusNode: _focusNode,
+      textInputAction: TextInputAction.done,
+      textCapitalization: TextCapitalization.words,
+      onTapOutside: (_) => _focusNode.unfocus(),
+      onChanged: _onTyped,
+      decoration: InputDecoration(
+        hintText: t.consumption.place.hint,
+        helperText: _message,
+        helperMaxLines: 2,
+        prefixIcon: const Icon(Icons.location_on_outlined, size: 20),
+        suffixIcon: _search != null
+            ? const Padding(
+                padding: EdgeInsets.all(14),
+                child: SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-                validator: widget.validator,
+              )
+            : IconButton(
+                tooltip: t.consumption.place.utiliserMaPositionActuelle,
+                onPressed: _useCurrentPosition,
+                icon: const Icon(Icons.my_location, size: 20),
               ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  void _setLoading(bool loading) {
-    _state.value = _state.value.copyWith(isLoading: loading);
-  }
-
-  void _applyLocation(Location location) {
-    _controller.text = location.title;
-    widget.onChanged(location);
-    _state.value = _state.value.copyWith(location: location);
-  }
-
-  void _showError(String message) {
-    context.read<NotificationCubit>().showError(message);
-  }
-
-  Future<void> _fetchCurrentLocation() async {
-    _setLoading(true);
-    try {
-      final location = await LocationService.getCurrentLocation();
-      if (location == null) {
-        _showError('Impossible d\'obtenir la position.');
-        return;
-      }
-      _applyLocation(location);
-    } catch (e) {
-      _showError('Erreur : ${e.toString()}');
-    } finally {
-      _setLoading(false);
-    }
-  }
-
-  Future<void> _fetchLocationFromName(String name) async {
-    // Si l'utilisateur n'a rien tapé, ne lance pas la requête
-    if (name.trim().isEmpty) return;
-    _setLoading(true);
-    try {
-      final location = await LocationService.getLocationFromAddress(name);
-      if (location == null) {
-        _showError('Impossible d\'obtenir la position.');
-        return;
-      }
-      _applyLocation(location);
-    } catch (e) {
-      _showError('Erreur : ${e.toString()}');
-    } finally {
-      _setLoading(false);
-    }
-  }
-}
-
-class _LocationUiState {
-  final bool isLoading;
-  final Location? location;
-
-  const _LocationUiState({this.isLoading = false, this.location});
-
-  _LocationUiState copyWith({
-    bool? isLoading,
-    Location? location,
-  }) {
-    return _LocationUiState(
-      isLoading: isLoading ?? this.isLoading,
-      location: location ?? this.location,
+      ),
     );
   }
 }

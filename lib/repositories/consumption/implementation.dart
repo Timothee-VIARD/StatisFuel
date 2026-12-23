@@ -48,6 +48,11 @@ class ConsumptionRepository extends RepositoryBase
     });
   }
 
+  // Same id: the saved fill-up is replaced.
+  @override
+  Future<void> replaceConsumption(Consumption consumption) =>
+      createConsumption(consumption);
+
   @override
   Future<void> updateConsumption(
     Id id, {

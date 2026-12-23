@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:statisfuel/global/theme/extensions/tv_button_theme.dart';
+import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_config.dart';
 import 'package:statisfuel/theme/app_texts.dart';
 import 'package:statisfuel/theme/app_theme_config.dart';
@@ -53,6 +54,10 @@ ThemeData getAppTheme(
         backgroundColor: colors.surface,
       ),
     ),
+    inputDecorationTheme: _inputDecorationTheme(
+      colors,
+      accent: accentColorFor(brightness),
+    ),
     dialogTheme: DialogThemeData(
       backgroundColor: colors.surface,
       shape: const RoundedRectangleBorder(
@@ -97,6 +102,38 @@ ThemeData getAppTheme(
         padding: const EdgeInsets.all(AppConfig.padding),
       ),
     ],
+  );
+}
+
+/// Same style for the fields of every form.
+InputDecorationTheme _inputDecorationTheme(
+  AppColorScheme colors, {
+  required Color accent,
+}) {
+  OutlineInputBorder border(Color color, [double width = 1]) =>
+      OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        borderSide: BorderSide(color: color, width: width),
+      );
+  return InputDecorationTheme(
+    isDense: true,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+    border: border(colors.border),
+    enabledBorder: border(colors.border),
+    focusedBorder: border(accent, 2),
+    errorBorder: border(colors.error),
+    focusedErrorBorder: border(colors.error, 2),
+    labelStyle: TextStyle(color: colors.onSurface.withValues(alpha: 0.7)),
+    floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+      (states) => TextStyle(
+        color: states.contains(WidgetState.focused)
+            ? accent
+            : colors.onSurface.withValues(alpha: 0.7),
+      ),
+    ),
+    hintStyle: TextStyle(color: colors.onSurface.withValues(alpha: 0.5)),
+    prefixIconColor: accent,
+    suffixIconColor: accent,
   );
 }
 

@@ -45,6 +45,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	String get app_title => 'StatisFuel';
 
 	late final TranslationsGlobalFr global = TranslationsGlobalFr._(_root);
+	late final TranslationsSettingsFr settings = TranslationsSettingsFr._(_root);
 	late final TranslationsUnitFr unit = TranslationsUnitFr._(_root);
 	late final TranslationsConsumptionFr consumption = TranslationsConsumptionFr._(_root);
 	late final TranslationsDashboardFr dashboard = TranslationsDashboardFr._(_root);
@@ -91,6 +92,55 @@ class TranslationsGlobalFr {
 
 	/// fr: 'Importer depuis CSV'
 	String get importFromCSV => 'Importer depuis CSV';
+
+	late final TranslationsGlobalCsvFr csv = TranslationsGlobalCsvFr._(_root);
+}
+
+// Path: settings
+class TranslationsSettingsFr {
+	TranslationsSettingsFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Paramètres'
+	String get title => 'Paramètres';
+
+	/// fr: 'Apparence'
+	String get appearance => 'Apparence';
+
+	/// fr: 'Changer le thème'
+	String get changeTheme => 'Changer le thème';
+
+	late final TranslationsSettingsThemesFr themes = TranslationsSettingsThemesFr._(_root);
+
+	/// fr: 'Langue et région'
+	String get region => 'Langue et région';
+
+	/// fr: 'Langue'
+	String get language => 'Langue';
+
+	/// fr: 'Format de la date'
+	String get dateFormat => 'Format de la date';
+
+	/// fr: 'Devise'
+	String get currency => 'Devise';
+
+	/// fr: 'Automatique'
+	String get automatic => 'Automatique';
+
+	/// fr: 'Automatique ($value)'
+	String automaticValue({required Object value}) => 'Automatique (${value})';
+
+	/// fr: 'Automatique : langue du téléphone.'
+	String get languageHint => 'Automatique : langue du téléphone.';
+
+	/// fr: 'Automatique : suit la langue.'
+	String get dateFormatHint => 'Automatique : suit la langue.';
+
+	/// fr: 'Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.'
+	String get currencyHint => 'Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.';
 }
 
 // Path: unit
@@ -107,17 +157,8 @@ class TranslationsUnitFr {
 	/// fr: 'L'
 	String get volume => 'L';
 
-	/// fr: '€'
-	String get price => '€';
-
-	/// fr: '€/L'
-	String get pricePerLiter => '€/L';
-
 	/// fr: 'L/100km'
 	String get litersPer100km => 'L/100km';
-
-	/// fr: '€/km'
-	String get costPerKm => '€/km';
 
 	/// fr: 'pleins'
 	String get fillUps => 'pleins';
@@ -251,6 +292,7 @@ class TranslationsHistoryFr {
 	/// fr: 'Historique'
 	String get title => 'Historique';
 
+	late final TranslationsHistoryMessagesFr messages = TranslationsHistoryMessagesFr._(_root);
 	late final TranslationsHistoryFiltersFr filters = TranslationsHistoryFiltersFr._(_root);
 }
 
@@ -344,9 +386,6 @@ class TranslationsGlobalDateFr {
 	/// fr: 'Date inconnue'
 	String get noDate => 'Date inconnue';
 
-	/// fr: 'dd/MM/yyyy'
-	String get format => 'dd/MM/yyyy';
-
 	/// fr: 'dd MMMM yyyy'
 	String get formatReadable => 'dd MMMM yyyy';
 
@@ -373,6 +412,42 @@ class TranslationsGlobalTilesFr {
 
 	/// fr: 'Supprimer toutes les tuiles'
 	String get deleteAll => 'Supprimer toutes les tuiles';
+}
+
+// Path: global.csv
+class TranslationsGlobalCsvFr {
+	TranslationsGlobalCsvFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Enregistrer le fichier CSV'
+	String get saveTitle => 'Enregistrer le fichier CSV';
+
+	/// fr: 'Export annulé'
+	String get exportCancelled => 'Export annulé';
+
+	/// fr: 'Aucun fichier sélectionné'
+	String get importCancelled => 'Aucun fichier sélectionné';
+}
+
+// Path: settings.themes
+class TranslationsSettingsThemesFr {
+	TranslationsSettingsThemesFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Système'
+	String get system => 'Système';
+
+	/// fr: 'Clair'
+	String get light => 'Clair';
+
+	/// fr: 'Sombre'
+	String get dark => 'Sombre';
 }
 
 // Path: consumption.place
@@ -484,6 +559,33 @@ class TranslationsDashboardEditFr {
 
 	/// fr: 'Réduire à une colonne'
 	String get shrink => 'Réduire à une colonne';
+}
+
+// Path: history.messages
+class TranslationsHistoryMessagesFr {
+	TranslationsHistoryMessagesFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Plein modifié'
+	String get updated => 'Plein modifié';
+
+	/// fr: 'Plein supprimé'
+	String get deleted => 'Plein supprimé';
+
+	/// fr: 'Tous les pleins ont été mis à jour'
+	String get updatedAll => 'Tous les pleins ont été mis à jour';
+
+	/// fr: 'Tous les pleins ont été supprimés'
+	String get deletedAll => 'Tous les pleins ont été supprimés';
+
+	/// fr: 'Export CSV terminé'
+	String get exported => 'Export CSV terminé';
+
+	/// fr: 'Import CSV terminé'
+	String get imported => 'Import CSV terminé';
 }
 
 // Path: history.filters
@@ -860,7 +962,6 @@ extension on Translations {
 			'global.forms.error' => 'Une erreur est survenue',
 			'global.forms.notSpecified' => 'Non spécifié',
 			'global.date.noDate' => 'Date inconnue',
-			'global.date.format' => 'dd/MM/yyyy',
 			'global.date.formatReadable' => 'dd MMMM yyyy',
 			'global.date.monthFormat' => 'MMMM',
 			'global.date.monthShortFormat' => 'MMM',
@@ -875,12 +976,27 @@ extension on Translations {
 			'global.no' => 'Non',
 			'global.exportToCSV' => 'Exporter en CSV',
 			'global.importFromCSV' => 'Importer depuis CSV',
+			'global.csv.saveTitle' => 'Enregistrer le fichier CSV',
+			'global.csv.exportCancelled' => 'Export annulé',
+			'global.csv.importCancelled' => 'Aucun fichier sélectionné',
+			'settings.title' => 'Paramètres',
+			'settings.appearance' => 'Apparence',
+			'settings.changeTheme' => 'Changer le thème',
+			'settings.themes.system' => 'Système',
+			'settings.themes.light' => 'Clair',
+			'settings.themes.dark' => 'Sombre',
+			'settings.region' => 'Langue et région',
+			'settings.language' => 'Langue',
+			'settings.dateFormat' => 'Format de la date',
+			'settings.currency' => 'Devise',
+			'settings.automatic' => 'Automatique',
+			'settings.automaticValue' => ({required Object value}) => 'Automatique (${value})',
+			'settings.languageHint' => 'Automatique : langue du téléphone.',
+			'settings.dateFormatHint' => 'Automatique : suit la langue.',
+			'settings.currencyHint' => 'Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
-			'unit.price' => '€',
-			'unit.pricePerLiter' => '€/L',
 			'unit.litersPer100km' => 'L/100km',
-			'unit.costPerKm' => '€/km',
 			'unit.fillUps' => 'pleins',
 			'consumption.warningDeleteAll' => 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?',
 			'consumption.noData' => 'Aucune consommation trouvée',
@@ -942,6 +1058,12 @@ extension on Translations {
 			'dashboard.edit.expand' => 'Étendre à deux colonnes',
 			'dashboard.edit.shrink' => 'Réduire à une colonne',
 			'history.title' => 'Historique',
+			'history.messages.updated' => 'Plein modifié',
+			'history.messages.deleted' => 'Plein supprimé',
+			'history.messages.updatedAll' => 'Tous les pleins ont été mis à jour',
+			'history.messages.deletedAll' => 'Tous les pleins ont été supprimés',
+			'history.messages.exported' => 'Export CSV terminé',
+			'history.messages.imported' => 'Import CSV terminé',
 			'history.filters.title' => 'Filtrer',
 			'history.filters.allDates' => 'Toutes les dates',
 			'history.filters.station' => 'Station',

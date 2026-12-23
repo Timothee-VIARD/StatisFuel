@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:intl/intl.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 
 /// Description of a statistics chart: everything needed to draw it, and to
@@ -60,9 +60,9 @@ enum ChartMetric {
 
   String get unit => switch (this) {
         ChartMetric.litersPer100km => t.unit.litersPer100km,
-        ChartMetric.costPerKm => t.unit.costPerKm,
-        ChartMetric.pricePerLiter => t.unit.pricePerLiter,
-        ChartMetric.totalPrice => t.unit.price,
+        ChartMetric.costPerKm => AppFormats.costPerKm,
+        ChartMetric.pricePerLiter => AppFormats.pricePerLiter,
+        ChartMetric.totalPrice => AppFormats.price,
         ChartMetric.liters => t.unit.volume,
         ChartMetric.distance => t.unit.distance,
         ChartMetric.fillUps => t.unit.fillUps,
@@ -114,17 +114,15 @@ enum ChartMetric {
   /// [precise] keeps more decimals, for averages and slopes (e.g. 1,7
   /// fill-ups per month, +0,004 €/L per month) that are not raw values.
   String format(double value, {bool precise = false}) {
-    if (this == ChartMetric.totalPrice) {
-      return NumberFormat.currency(locale: 'fr_FR', symbol: unit).format(value);
-    }
     final pattern = switch (this) {
       ChartMetric.costPerKm => precise ? '0.0000' : '0.000',
       ChartMetric.pricePerLiter when precise => '0.000',
       ChartMetric.distance => precise ? '#,##0.#' : '#,##0',
       ChartMetric.fillUps => precise ? '0.##' : '0',
+      ChartMetric.totalPrice => '#,##0.00',
       _ => '0.00',
     };
-    return '${NumberFormat(pattern, 'fr_FR').format(value)} $unit';
+    return AppFormats.withUnit(AppFormats.number(pattern).format(value), unit);
   }
 
   /// Value displayed on the Y axis, without unit: the unit is displayed
@@ -135,7 +133,7 @@ enum ChartMetric {
       ChartMetric.litersPer100km => '0.0',
       _ => '#,##0',
     };
-    return NumberFormat(pattern, 'fr_FR').format(value);
+    return AppFormats.number(pattern).format(value);
   }
 }
 
@@ -230,6 +228,18 @@ class ChartSeries {
       showTrend: showTrend ?? this.showTrend,
     );
   }
+
+  ChartSeries withLabel(String? label) => ChartSeries(
+        metric: metric,
+        kind: kind,
+        separateScale: separateScale,
+        aggregation: aggregation,
+        movingAverage: movingAverage,
+        style: style,
+        colorIndex: colorIndex,
+        label: label,
+        showTrend: showTrend,
+      );
 
   Map<String, dynamic> toJson() => {
         'metric': metric.name,

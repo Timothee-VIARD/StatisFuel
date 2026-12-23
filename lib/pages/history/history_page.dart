@@ -44,10 +44,10 @@ class HistoryView extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Historique',
-                  style: TextStyle(
+                  t.history.title,
+                  style: const TextStyle(
                     fontSize: 24,
                     fontFamily: 'MPLUSRounded1c',
                     fontWeight: FontWeight.bold,

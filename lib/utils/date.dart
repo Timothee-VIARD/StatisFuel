@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 
 extension DateExtensions on DateTime? {
   String toFormattedString({String? format}) {
-    format ??= t.global.date.format;
+    format ??= AppFormats.date.pattern;
     return this != null ? DateFormat(format).format(this!) : '-';
   }
 

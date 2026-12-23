@@ -1,30 +1,140 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:get_it/get_it.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
+import 'package:statisfuel/global/region/cubit/region_cubit.dart';
+import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/main.dart';
+import 'package:statisfuel/repositories/consumption/implementation.dart';
+
+class FakeRepository implements ConsumptionRepository {
+  final List<Consumption> _data = [
+    for (var month = 6; month > 0; month--)
+      Consumption(
+        id: month,
+        date: DateTime(2026, month, 10),
+        totalPrice: 60.0 + month,
+        pricePerLiter: 1.7 + month / 100,
+        liters: 35,
+        distance: 600,
+        mileage: 10000.0 + 600 * month,
+        location: Location(street: '1 rue A', locality: 'Lyon'),
+      ),
+  ];
+
+  @override
+  Future<List<Consumption>> getConsumptions() async => _data;
+
+  @override
+  Future<Consumption?> getLastConsumption() async => _data.first;
+
+  @override
+  Future<int> getTotalFillUps({
+    required DateTime startDate,
+    DateTime? endDate,
+  }) async =>
+      _data.length;
+
+  /// Every average and total of the dashboard.
+  @override
+  dynamic noSuchMethod(Invocation invocation) => Future<double>.value(5.5);
+}
+
+Future<RegionCubit> pumpApp(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(360, 760);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final region = RegionCubit(await SharedPreferences.getInstance());
+  addTearDown(region.close);
+  await tester
+      .pumpWidget(TranslationProvider(child: MyApp(regionCubit: region)));
+  await tester.pumpAndSettle();
+  return region;
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  // The default test font is much wider than the font of the app.
+  setUpAll(() async {
+    await initializeDateFormatting();
+    final font = ByteData.sublistView(
+      File('assets/fonts/Roboto-Bold.ttf').readAsBytesSync(),
+    );
+    for (final family in [
+      'Roboto',
+      'Roboto Medium',
+      'MPLUSRounded1c',
+      'Roboto Slab',
+    ]) {
+      await (FontLoader(family)..addFont(Future.value(font))).load();
+    }
   });
+  setUp(() {
+    SharedPreferences.setMockInitialValues({'language': 'fr'});
+    GetIt.I.registerSingleton<ConsumptionRepository>(FakeRepository());
+  });
+  tearDown(() {
+    LocaleSettings.setLocaleSync(AppLocale.fr);
+    return GetIt.I.reset();
+  });
+
+  testWidgets('changing the language updates the whole app', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Historique'));
+    await tester.pumpAndSettle();
+    expect(find.text('10/06/2026'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Paramètres'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Langue'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Deutsch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Einstellungen'), findsOneWidget);
+    expect(find.text('Design ändern'), findsOneWidget);
+
+    // Still on the same page, in the new language and date format.
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('10.06.2026'), findsOneWidget);
+    expect(find.text('Verlauf'), findsWidgets);
+    expect(find.text('Historique'), findsNothing);
+  });
+
+  testWidgets('the currency is chosen in the settings', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byTooltip('Paramètres'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Devise'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('CHF'));
+    await tester.pumpAndSettle();
+    expect(find.text('CHF'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('CHF'), findsWidgets);
+    expect(find.textContaining('€'), findsNothing);
+  });
+
+  for (final language in AppLocale.values) {
+    testWidgets('every page fits a phone in ${language.name}', (tester) async {
+      SharedPreferences.setMockInitialValues({'language': language.name});
+      final region = await pumpApp(tester);
+      await region.setCurrency(AppCurrency.chf);
+      await tester.pumpAndSettle();
+      for (final title in [t.statistics.title, t.history.title]) {
+        await tester.tap(find.text(title).last);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: title);
+      }
+      await tester.tap(find.byTooltip(t.settings.title));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

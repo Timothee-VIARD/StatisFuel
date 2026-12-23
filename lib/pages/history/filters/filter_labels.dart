@@ -1,3 +1,4 @@
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/filters/history_filter.dart';
 import 'package:statisfuel/utils/date.dart';
@@ -13,6 +14,7 @@ String dateRangeLabel(HistoryFilter filter) => filter.hasDates
     ? '${filter.from.toFormattedString()} – ${filter.to.toFormattedString()}'
     : t.history.filters.allDates;
 
-String priceRangeLabel(PriceRange range, String unit) =>
-    '${range.min.toFormattedString()} – '
-    '${range.max.toFormattedString(unit: unit)}';
+String priceRangeLabel(PriceRange range, String unit) => AppFormats.withUnit(
+      '${range.min.toFormattedString()} – ${range.max.toFormattedString()}',
+      unit,
+    );

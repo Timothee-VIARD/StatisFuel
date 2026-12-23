@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:csv/csv.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:statisfuel/i18n/strings.g.dart';
 
 class CsvUtils {
   static Future<void> exportToCsv(List<List<dynamic>> data) async {
@@ -13,7 +14,7 @@ class CsvUtils {
       Uint8List bytes = Uint8List.fromList(utf8.encode(csv));
 
       String? outputFile = await FilePicker.platform.saveFile(
-        dialogTitle: 'Enregistrer le fichier CSV',
+        dialogTitle: t.global.csv.saveTitle,
         fileName: 'exported_consumption.csv',
         type: FileType.custom,
         allowedExtensions: ['csv'],
@@ -21,7 +22,7 @@ class CsvUtils {
       );
 
       if (outputFile == null) {
-        throw Exception('Export annulé par l\'utilisateur');
+        throw Exception(t.global.csv.exportCancelled);
       }
     } catch (e) {
       rethrow;
@@ -56,7 +57,7 @@ class CsvUtils {
             );
         return fields;
       } else {
-        throw Exception('Invalid selection');
+        throw Exception(t.global.csv.importCancelled);
       }
     } catch (e) {
       rethrow;

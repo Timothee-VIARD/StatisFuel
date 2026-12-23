@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
 import '../../../theme/app_theme_config.dart';
@@ -23,14 +24,14 @@ class ThemeSwitcher extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Changer le thème',
-                  style: TextStyle(fontSize: 16),
+                  t.settings.changeTheme,
+                  style: const TextStyle(fontSize: 16),
                 ),
               ),
               Tooltip(
-                message: state.mode.name.toUpperCase(),
+                message: _labelForMode(state.mode),
                 child: Icon(
                   _iconForMode(state.mode),
                   color: colorScheme.onSurface,
@@ -53,6 +54,12 @@ class ThemeSwitcher extends StatelessWidget {
         return AppThemeMode.system;
     }
   }
+
+  String _labelForMode(AppThemeMode mode) => switch (mode) {
+        AppThemeMode.system => t.settings.themes.system,
+        AppThemeMode.light => t.settings.themes.light,
+        AppThemeMode.dark => t.settings.themes.dark,
+      };
 
   IconData _iconForMode(AppThemeMode mode) {
     switch (mode) {

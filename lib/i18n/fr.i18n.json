@@ -13,7 +13,6 @@
     },
     "date": {
       "noDate": "Date inconnue",
-      "format": "dd/MM/yyyy",
       "formatReadable": "dd MMMM yyyy",
       "monthFormat": "MMMM",
       "monthShortFormat": "MMM",
@@ -30,15 +29,36 @@
     "yes": "Oui",
     "no": "Non",
     "exportToCSV": "Exporter en CSV",
-    "importFromCSV": "Importer depuis CSV"
+    "importFromCSV": "Importer depuis CSV",
+    "csv": {
+      "saveTitle": "Enregistrer le fichier CSV",
+      "exportCancelled": "Export annulé",
+      "importCancelled": "Aucun fichier sélectionné"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "appearance": "Apparence",
+    "changeTheme": "Changer le thème",
+    "themes": {
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "region": "Langue et région",
+    "language": "Langue",
+    "dateFormat": "Format de la date",
+    "currency": "Devise",
+    "automatic": "Automatique",
+    "automaticValue": "Automatique ($value)",
+    "languageHint": "Automatique : langue du téléphone.",
+    "dateFormatHint": "Automatique : suit la langue.",
+    "currencyHint": "Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis."
   },
   "unit": {
     "distance": "km",
     "volume": "L",
-    "price": "€",
-    "pricePerLiter": "€/L",
     "litersPer100km": "L/100km",
-    "costPerKm": "€/km",
     "fillUps": "pleins"
   },
   "consumption": {
@@ -112,6 +132,14 @@
   },
   "history": {
     "title": "Historique",
+    "messages": {
+      "updated": "Plein modifié",
+      "deleted": "Plein supprimé",
+      "updatedAll": "Tous les pleins ont été mis à jour",
+      "deletedAll": "Tous les pleins ont été supprimés",
+      "exported": "Export CSV terminé",
+      "imported": "Import CSV terminé"
+    },
     "filters": {
       "title": "Filtrer",
       "allDates": "Toutes les dates",

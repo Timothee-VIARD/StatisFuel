@@ -4,8 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get_it/get_it.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/global/bloc_observer.dart';
+import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 // theme.dart not required here; ThemeBuilder provides light/dark themes
 import 'package:statisfuel/global/theme/cubit/theme_cubit.dart';
@@ -18,13 +19,13 @@ import 'package:statisfuel/theme/theme_builder.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Dates (month names, ...) follow the app language, also for the
-  // DateFormat created without an explicit locale.
-  final languageCode = AppLocaleUtils.instance.baseLocale.languageCode;
-  await initializeDateFormatting(languageCode);
-  Intl.defaultLocale = languageCode;
+  // Month names of every language.
+  await initializeDateFormatting();
+  final preferences = await SharedPreferences.getInstance();
+  // Created before the first frame, to start in the right language.
+  final regionCubit = RegionCubit(preferences);
   setupRegisteries();
-  runApp(TranslationProvider(child: const MyApp()));
+  runApp(TranslationProvider(child: MyApp(regionCubit: regionCubit)));
 }
 
 void setupRegisteries() {
@@ -35,7 +36,9 @@ final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
     GlobalKey<ScaffoldMessengerState>();
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final RegionCubit regionCubit;
+
+  const MyApp({super.key, required this.regionCubit});
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +51,7 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => NotificationCubit()),
         BlocProvider(create: (context) => ThemeCubit()),
+        BlocProvider.value(value: regionCubit),
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, state) {

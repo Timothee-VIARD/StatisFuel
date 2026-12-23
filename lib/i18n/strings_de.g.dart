@@ -1,0 +1,749 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsDe with BaseTranslations<AppLocale, Translations> implements Translations {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsDe({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  $meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.de,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ) {
+		$meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <de>.
+	@override final TranslationMetadata<AppLocale, Translations> $meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => $meta.getTranslation(key);
+
+	late final TranslationsDe _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsDe $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsDe(meta: meta ?? this.$meta);
+
+	// Translations
+	@override String get app_title => 'StatisFuel';
+	@override late final _TranslationsGlobalDe global = _TranslationsGlobalDe._(_root);
+	@override late final _TranslationsSettingsDe settings = _TranslationsSettingsDe._(_root);
+	@override late final _TranslationsUnitDe unit = _TranslationsUnitDe._(_root);
+	@override late final _TranslationsConsumptionDe consumption = _TranslationsConsumptionDe._(_root);
+	@override late final _TranslationsDashboardDe dashboard = _TranslationsDashboardDe._(_root);
+	@override late final _TranslationsHistoryDe history = _TranslationsHistoryDe._(_root);
+	@override late final _TranslationsPeriodDe period = _TranslationsPeriodDe._(_root);
+	@override late final _TranslationsStatisticsDe statistics = _TranslationsStatisticsDe._(_root);
+}
+
+// Path: global
+class _TranslationsGlobalDe implements TranslationsGlobalFr {
+	_TranslationsGlobalDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get loading => 'Wird geladen...';
+	@override late final _TranslationsGlobalFormsDe forms = _TranslationsGlobalFormsDe._(_root);
+	@override late final _TranslationsGlobalDateDe date = _TranslationsGlobalDateDe._(_root);
+	@override late final _TranslationsGlobalTilesDe tiles = _TranslationsGlobalTilesDe._(_root);
+	@override String get confirm => 'Bestätigen';
+	@override String get delete => 'Löschen';
+	@override String get deleteAll => 'Alles löschen';
+	@override String get updateAll => 'Alles aktualisieren';
+	@override String get yes => 'Ja';
+	@override String get no => 'Nein';
+	@override String get exportToCSV => 'Als CSV exportieren';
+	@override String get importFromCSV => 'Aus CSV importieren';
+	@override late final _TranslationsGlobalCsvDe csv = _TranslationsGlobalCsvDe._(_root);
+}
+
+// Path: settings
+class _TranslationsSettingsDe implements TranslationsSettingsFr {
+	_TranslationsSettingsDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Einstellungen';
+	@override String get appearance => 'Darstellung';
+	@override String get changeTheme => 'Design ändern';
+	@override late final _TranslationsSettingsThemesDe themes = _TranslationsSettingsThemesDe._(_root);
+	@override String get region => 'Sprache und Region';
+	@override String get language => 'Sprache';
+	@override String get dateFormat => 'Datumsformat';
+	@override String get currency => 'Währung';
+	@override String get automatic => 'Automatisch';
+	@override String automaticValue({required Object value}) => 'Automatisch (${value})';
+	@override String get languageHint => 'Automatisch: Sprache des Telefons.';
+	@override String get dateFormatHint => 'Automatisch: folgt der Sprache.';
+	@override String get currencyHint => 'Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet.';
+}
+
+// Path: unit
+class _TranslationsUnitDe implements TranslationsUnitFr {
+	_TranslationsUnitDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get distance => 'km';
+	@override String get volume => 'L';
+	@override String get litersPer100km => 'L/100km';
+	@override String get fillUps => 'Tankfüllungen';
+}
+
+// Path: consumption
+class _TranslationsConsumptionDe implements TranslationsConsumptionFr {
+	_TranslationsConsumptionDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get warningDeleteAll => 'Möchten Sie wirklich alle Tankfüllungen löschen?';
+	@override String get noData => 'Keine Tankfüllungen gefunden';
+	@override String get totalPrice => 'Gesamtpreis';
+	@override String get volume => 'Menge';
+	@override String get liters => 'Liter';
+	@override String get distance => 'Strecke';
+	@override String get mileage => 'Kilometerstand';
+	@override String get pricePerLiter => 'Preis/Liter';
+	@override String get modify => 'Bearbeiten';
+	@override late final _TranslationsConsumptionPlaceDe place = _TranslationsConsumptionPlaceDe._(_root);
+	@override String get date => 'Datum';
+	@override String get newConsumption => 'Neue Tankfüllung';
+	@override late final _TranslationsConsumptionFormDe form = _TranslationsConsumptionFormDe._(_root);
+	@override String get incomplete => 'Unvollständige Tankfüllung';
+}
+
+// Path: dashboard
+class _TranslationsDashboardDe implements TranslationsDashboardFr {
+	_TranslationsDashboardDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Übersicht';
+	@override String get averageConsumption => 'Ø-Verbrauch';
+	@override String get averageCostPerKm => 'Ø-Kosten pro km';
+	@override String get addConsumption => 'Tankfüllung hinzufügen';
+	@override String get lastConsumptionInfo => 'Infos zur letzten Tankfüllung';
+	@override String get averageDistanceBetweenFillUps => 'Ø-Strecke zwischen Tankfüllungen';
+	@override String get estimatedDistanceBeforeNextFillUp => 'Geschätzte Strecke bis zur nächsten Tankfüllung';
+	@override String get distanceDriven => 'Gefahrene Strecke';
+	@override String get expense => 'Ausgaben';
+	@override String get fillUps => 'Anzahl der Tankfüllungen';
+	@override String get date => 'Datum';
+	@override String get literPrice => 'Literpreis';
+	@override String get volume => 'Menge';
+	@override String get cost => 'Kosten';
+	@override String get distance => 'Strecke';
+	@override String get consumption => 'Verbrauch';
+	@override String get quickAction => 'Schnellaktion';
+	@override String get info => 'Information';
+	@override String comparedToAverage({required Object period}) => 'im Vergleich zum Durchschnitt ${period}';
+	@override late final _TranslationsDashboardEditDe edit = _TranslationsDashboardEditDe._(_root);
+}
+
+// Path: history
+class _TranslationsHistoryDe implements TranslationsHistoryFr {
+	_TranslationsHistoryDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Verlauf';
+	@override late final _TranslationsHistoryMessagesDe messages = _TranslationsHistoryMessagesDe._(_root);
+	@override late final _TranslationsHistoryFiltersDe filters = _TranslationsHistoryFiltersDe._(_root);
+}
+
+// Path: period
+class _TranslationsPeriodDe implements TranslationsPeriodFr {
+	_TranslationsPeriodDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get threeMonths => '3 Mon.';
+	@override String get sixMonths => '6 Mon.';
+	@override String get oneYear => '1 Jahr';
+	@override String get all => 'Alle';
+	@override late final _TranslationsPeriodRangeDe range = _TranslationsPeriodRangeDe._(_root);
+}
+
+// Path: statistics
+class _TranslationsStatisticsDe implements TranslationsStatisticsFr {
+	_TranslationsStatisticsDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Statistiken';
+	@override String get average => 'Durchschnitt';
+	@override String get noDataForPeriod => 'Keine Daten für diesen Zeitraum';
+	@override late final _TranslationsStatisticsConsumptionChartDe consumptionChart = _TranslationsStatisticsConsumptionChartDe._(_root);
+	@override late final _TranslationsStatisticsExpensesChartDe expensesChart = _TranslationsStatisticsExpensesChartDe._(_root);
+	@override late final _TranslationsStatisticsPricePerLiterChartDe pricePerLiterChart = _TranslationsStatisticsPricePerLiterChartDe._(_root);
+	@override late final _TranslationsStatisticsCostPerKmChartDe costPerKmChart = _TranslationsStatisticsCostPerKmChartDe._(_root);
+	@override late final _TranslationsStatisticsEditDe edit = _TranslationsStatisticsEditDe._(_root);
+	@override late final _TranslationsStatisticsBestWorstFillUpDe bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpDe._(_root);
+	@override late final _TranslationsStatisticsChartDe chart = _TranslationsStatisticsChartDe._(_root);
+}
+
+// Path: global.forms
+class _TranslationsGlobalFormsDe implements TranslationsGlobalFormsFr {
+	_TranslationsGlobalFormsDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get required => 'Dieses Feld ist erforderlich';
+	@override String get invalid => 'Dieses Feld ist ungültig';
+	@override String get save => 'Speichern';
+	@override String get cancel => 'Abbrechen';
+	@override String get success => 'Erfolgreich gespeichert';
+	@override String get error => 'Ein Fehler ist aufgetreten';
+	@override String get notSpecified => 'Nicht angegeben';
+}
+
+// Path: global.date
+class _TranslationsGlobalDateDe implements TranslationsGlobalDateFr {
+	_TranslationsGlobalDateDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get noDate => 'Unbekanntes Datum';
+	@override String get formatReadable => 'd. MMMM yyyy';
+	@override String get monthFormat => 'MMMM';
+	@override String get monthShortFormat => 'MMM';
+	@override String get monthYearFormat => 'MMMM yyyy';
+}
+
+// Path: global.tiles
+class _TranslationsGlobalTilesDe implements TranslationsGlobalTilesFr {
+	_TranslationsGlobalTilesDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get restoreDefaults => 'Standardkacheln wiederherstellen';
+	@override String get deleteAll => 'Alle Kacheln löschen';
+}
+
+// Path: global.csv
+class _TranslationsGlobalCsvDe implements TranslationsGlobalCsvFr {
+	_TranslationsGlobalCsvDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get saveTitle => 'CSV-Datei speichern';
+	@override String get exportCancelled => 'Export abgebrochen';
+	@override String get importCancelled => 'Keine Datei ausgewählt';
+}
+
+// Path: settings.themes
+class _TranslationsSettingsThemesDe implements TranslationsSettingsThemesFr {
+	_TranslationsSettingsThemesDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get system => 'System';
+	@override String get light => 'Hell';
+	@override String get dark => 'Dunkel';
+}
+
+// Path: consumption.place
+class _TranslationsConsumptionPlaceDe implements TranslationsConsumptionPlaceFr {
+	_TranslationsConsumptionPlaceDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Ort';
+	@override String get utiliserMaPositionActuelle => 'Meinen aktuellen Standort verwenden';
+	@override String get hint => 'Adresse oder Stadt';
+	@override String get unavailable => 'Standort nicht verfügbar, Sie können die Adresse eingeben.';
+	@override String get notFound => 'Adresse nicht gefunden: Sie wird unverändert gespeichert.';
+}
+
+// Path: consumption.form
+class _TranslationsConsumptionFormDe implements TranslationsConsumptionFormFr {
+	_TranslationsConsumptionFormDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get newTitle => 'Neue Tankfüllung';
+	@override String get editTitle => 'Tankfüllung bearbeiten';
+	@override String get close => 'Schließen';
+	@override String get fuel => 'Kraftstoff';
+	@override String get trip => 'Fahrt';
+	@override String get computed => 'Berechnet';
+	@override String previousMileage({required Object value}) => 'Vorheriger Stand: ${value}';
+	@override String deleteConfirm({required Object date}) => 'Tankfüllung vom ${date} löschen?';
+	@override String get discardConfirm => 'Schließen, ohne die Änderungen zu speichern?';
+	@override String get discard => 'Nicht speichern';
+}
+
+// Path: dashboard.edit
+class _TranslationsDashboardEditDe implements TranslationsDashboardEditFr {
+	_TranslationsDashboardEditDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Übersicht bearbeiten';
+	@override String get period => 'Zeitraum der Kennzahlen';
+	@override String get done => 'Fertig';
+	@override String get deleteAllConfirm => 'Alle Kacheln der Übersicht löschen? Sie können sie wieder hinzufügen oder die Standardkacheln wiederherstellen.';
+	@override String get cards => 'Angezeigte Karten';
+	@override String get cardsHint => 'Ziehen Sie eine Karte, um sie zu verschieben.';
+	@override String get available => 'Verfügbare Karten';
+	@override String get allAdded => 'Alle Karten werden angezeigt.';
+	@override String get empty => 'Keine Karte angezeigt';
+	@override String get add => 'Karte hinzufügen';
+	@override String get remove => 'Karte entfernen';
+	@override String get expand => 'Auf zwei Spalten vergrößern';
+	@override String get shrink => 'Auf eine Spalte verkleinern';
+}
+
+// Path: history.messages
+class _TranslationsHistoryMessagesDe implements TranslationsHistoryMessagesFr {
+	_TranslationsHistoryMessagesDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get updated => 'Tankfüllung aktualisiert';
+	@override String get deleted => 'Tankfüllung gelöscht';
+	@override String get updatedAll => 'Alle Tankfüllungen aktualisiert';
+	@override String get deletedAll => 'Alle Tankfüllungen gelöscht';
+	@override String get exported => 'CSV-Export abgeschlossen';
+	@override String get imported => 'CSV-Import abgeschlossen';
+}
+
+// Path: history.filters
+class _TranslationsHistoryFiltersDe implements TranslationsHistoryFiltersFr {
+	_TranslationsHistoryFiltersDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Filtern';
+	@override String get allDates => 'Alle Daten';
+	@override String get station => 'Tankstelle';
+	@override String showAllStations({required Object count}) => 'Alle ${count} Tankstellen anzeigen';
+	@override String get reset => 'Zurücksetzen';
+	@override String apply({required Object count}) => 'Ergebnisse anzeigen (${count})';
+	@override String results({required Object count, required Object total}) => 'Ergebnisse: ${count} von ${total}';
+	@override String get noResults => 'Keine Tankfüllung entspricht den Filtern';
+}
+
+// Path: period.range
+class _TranslationsPeriodRangeDe implements TranslationsPeriodRangeFr {
+	_TranslationsPeriodRangeDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get threeMonths => 'über 3 Monate';
+	@override String get sixMonths => 'über 6 Monate';
+	@override String get oneYear => 'über 1 Jahr';
+	@override String get all => 'seit Beginn';
+}
+
+// Path: statistics.consumptionChart
+class _TranslationsStatisticsConsumptionChartDe implements TranslationsStatisticsConsumptionChartFr {
+	_TranslationsStatisticsConsumptionChartDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Verbrauch (L/100km)';
+	@override String get fillUp => 'Tankfüllung';
+	@override String movingAverage({required Object count}) => 'Durchschnitt über ${count} Tankfüllungen';
+}
+
+// Path: statistics.expensesChart
+class _TranslationsStatisticsExpensesChartDe implements TranslationsStatisticsExpensesChartFr {
+	_TranslationsStatisticsExpensesChartDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Monatliche Ausgaben';
+}
+
+// Path: statistics.pricePerLiterChart
+class _TranslationsStatisticsPricePerLiterChartDe implements TranslationsStatisticsPricePerLiterChartFr {
+	_TranslationsStatisticsPricePerLiterChartDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Literpreis';
+}
+
+// Path: statistics.costPerKmChart
+class _TranslationsStatisticsCostPerKmChartDe implements TranslationsStatisticsCostPerKmChartFr {
+	_TranslationsStatisticsCostPerKmChartDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kosten pro km';
+}
+
+// Path: statistics.edit
+class _TranslationsStatisticsEditDe implements TranslationsStatisticsEditFr {
+	_TranslationsStatisticsEditDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Statistiken bearbeiten';
+	@override String get hint => 'Ziehen Sie eine Kachel, um sie zu verschieben.';
+	@override String get deleteAllConfirm => 'Alle Kacheln der Seite löschen, auch Ihre Diagramme? Sie können die Standardkacheln wiederherstellen.';
+	@override String get done => 'Fertig';
+}
+
+// Path: statistics.bestWorstFillUp
+class _TranslationsStatisticsBestWorstFillUpDe implements TranslationsStatisticsBestWorstFillUpFr {
+	_TranslationsStatisticsBestWorstFillUpDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Beste und schlechteste Tankfüllung';
+	@override String get best => 'Beste';
+	@override String get worst => 'Schlechteste';
+	@override String get notEnoughData => 'Für diesen Zeitraum sind mindestens zwei Tankfüllungen nötig';
+}
+
+// Path: statistics.chart
+class _TranslationsStatisticsChartDe implements TranslationsStatisticsChartFr {
+	_TranslationsStatisticsChartDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get add => 'Diagramm hinzufügen';
+	@override String get newTitle => 'Neues Diagramm';
+	@override String get editTitle => 'Diagramm bearbeiten';
+	@override String get preview => 'Vorschau';
+	@override String get title => 'Titel';
+	@override String get titleHint => 'Z. B. Literpreis';
+	@override String get type => 'Typ';
+	@override late final _TranslationsStatisticsChartKindDe kind = _TranslationsStatisticsChartKindDe._(_root);
+	@override String get data => 'Daten';
+	@override String get addSeries => 'Daten hinzufügen';
+	@override String get removeSeries => 'Diese Daten entfernen';
+	@override String get metric => 'Messwert';
+	@override String get aggregation => 'Gruppierung';
+	@override String get movingAverage => 'Gleitender Durchschnitt';
+	@override String get movingAverageNone => 'Keiner';
+	@override String movingAverageCount({required Object count}) => 'Über ${count} Tankfüllungen';
+	@override String get style => 'Stil';
+	@override late final _TranslationsStatisticsChartStylesDe styles = _TranslationsStatisticsChartStylesDe._(_root);
+	@override String get color => 'Farbe';
+	@override String get options => 'Optionen';
+	@override String get averageLine => 'Durchschnittslinie';
+	@override String get yFromZero => 'Vertikale Achse ab 0';
+	@override String get trend => 'Trendlinie';
+	@override String get separateScale => 'Eigene Skala (rechte Achse)';
+	@override String get separateScaleForced => 'Andere Einheit als die ersten Daten';
+	@override String get leftAxisName => 'Name der linken Achse';
+	@override String get rightAxisName => 'Name der rechten Achse';
+	@override String get axisNameHelper => 'Optional: leer = automatischer Name';
+	@override String trendLegend({required Object value}) => 'Trend: ${value} / Monat';
+	@override String get save => 'Speichern';
+	@override String get edit => 'Bearbeiten';
+	@override String deleteConfirm({required Object title}) => 'Diagramm „${title}“ löschen?';
+	@override String get noCharts => 'Keine Kacheln';
+	@override late final _TranslationsStatisticsChartMetricsDe metrics = _TranslationsStatisticsChartMetricsDe._(_root);
+	@override late final _TranslationsStatisticsChartAggregationsDe aggregations = _TranslationsStatisticsChartAggregationsDe._(_root);
+	@override late final _TranslationsStatisticsChartSeriesLabelDe seriesLabel = _TranslationsStatisticsChartSeriesLabelDe._(_root);
+}
+
+// Path: statistics.chart.kind
+class _TranslationsStatisticsChartKindDe implements TranslationsStatisticsChartKindFr {
+	_TranslationsStatisticsChartKindDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Linie';
+	@override String get bar => 'Balken';
+}
+
+// Path: statistics.chart.styles
+class _TranslationsStatisticsChartStylesDe implements TranslationsStatisticsChartStylesFr {
+	_TranslationsStatisticsChartStylesDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get main => 'Kräftig';
+	@override String get light => 'Dezent';
+}
+
+// Path: statistics.chart.metrics
+class _TranslationsStatisticsChartMetricsDe implements TranslationsStatisticsChartMetricsFr {
+	_TranslationsStatisticsChartMetricsDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get litersPer100km => 'Verbrauch';
+	@override String get costPerKm => 'Kosten pro km';
+	@override String get pricePerLiter => 'Literpreis';
+	@override String get totalPrice => 'Ausgaben';
+	@override String get liters => 'Menge';
+	@override String get distance => 'Strecke';
+	@override String get fillUps => 'Anzahl der Tankfüllungen';
+}
+
+// Path: statistics.chart.aggregations
+class _TranslationsStatisticsChartAggregationsDe implements TranslationsStatisticsChartAggregationsFr {
+	_TranslationsStatisticsChartAggregationsDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get perFillUp => 'Pro Tankfüllung';
+	@override String get monthlySum => 'Summe pro Monat';
+	@override String get monthlyAverage => 'Durchschnitt pro Monat';
+}
+
+// Path: statistics.chart.seriesLabel
+class _TranslationsStatisticsChartSeriesLabelDe implements TranslationsStatisticsChartSeriesLabelFr {
+	_TranslationsStatisticsChartSeriesLabelDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String movingAverage({required Object metric, required Object count}) => '${metric} (Ø ${count} Tankfüllungen)';
+	@override String monthlySum({required Object metric}) => '${metric} (Summe/Monat)';
+	@override String monthlyAverage({required Object metric}) => '${metric} (Ø/Monat)';
+}
+
+/// The flat map containing all translations for locale <de>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsDe {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'app_title' => 'StatisFuel',
+			'global.loading' => 'Wird geladen...',
+			'global.forms.required' => 'Dieses Feld ist erforderlich',
+			'global.forms.invalid' => 'Dieses Feld ist ungültig',
+			'global.forms.save' => 'Speichern',
+			'global.forms.cancel' => 'Abbrechen',
+			'global.forms.success' => 'Erfolgreich gespeichert',
+			'global.forms.error' => 'Ein Fehler ist aufgetreten',
+			'global.forms.notSpecified' => 'Nicht angegeben',
+			'global.date.noDate' => 'Unbekanntes Datum',
+			'global.date.formatReadable' => 'd. MMMM yyyy',
+			'global.date.monthFormat' => 'MMMM',
+			'global.date.monthShortFormat' => 'MMM',
+			'global.date.monthYearFormat' => 'MMMM yyyy',
+			'global.tiles.restoreDefaults' => 'Standardkacheln wiederherstellen',
+			'global.tiles.deleteAll' => 'Alle Kacheln löschen',
+			'global.confirm' => 'Bestätigen',
+			'global.delete' => 'Löschen',
+			'global.deleteAll' => 'Alles löschen',
+			'global.updateAll' => 'Alles aktualisieren',
+			'global.yes' => 'Ja',
+			'global.no' => 'Nein',
+			'global.exportToCSV' => 'Als CSV exportieren',
+			'global.importFromCSV' => 'Aus CSV importieren',
+			'global.csv.saveTitle' => 'CSV-Datei speichern',
+			'global.csv.exportCancelled' => 'Export abgebrochen',
+			'global.csv.importCancelled' => 'Keine Datei ausgewählt',
+			'settings.title' => 'Einstellungen',
+			'settings.appearance' => 'Darstellung',
+			'settings.changeTheme' => 'Design ändern',
+			'settings.themes.system' => 'System',
+			'settings.themes.light' => 'Hell',
+			'settings.themes.dark' => 'Dunkel',
+			'settings.region' => 'Sprache und Region',
+			'settings.language' => 'Sprache',
+			'settings.dateFormat' => 'Datumsformat',
+			'settings.currency' => 'Währung',
+			'settings.automatic' => 'Automatisch',
+			'settings.automaticValue' => ({required Object value}) => 'Automatisch (${value})',
+			'settings.languageHint' => 'Automatisch: Sprache des Telefons.',
+			'settings.dateFormatHint' => 'Automatisch: folgt der Sprache.',
+			'settings.currencyHint' => 'Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet.',
+			'unit.distance' => 'km',
+			'unit.volume' => 'L',
+			'unit.litersPer100km' => 'L/100km',
+			'unit.fillUps' => 'Tankfüllungen',
+			'consumption.warningDeleteAll' => 'Möchten Sie wirklich alle Tankfüllungen löschen?',
+			'consumption.noData' => 'Keine Tankfüllungen gefunden',
+			'consumption.totalPrice' => 'Gesamtpreis',
+			'consumption.volume' => 'Menge',
+			'consumption.liters' => 'Liter',
+			'consumption.distance' => 'Strecke',
+			'consumption.mileage' => 'Kilometerstand',
+			'consumption.pricePerLiter' => 'Preis/Liter',
+			'consumption.modify' => 'Bearbeiten',
+			'consumption.place.label' => 'Ort',
+			'consumption.place.utiliserMaPositionActuelle' => 'Meinen aktuellen Standort verwenden',
+			'consumption.place.hint' => 'Adresse oder Stadt',
+			'consumption.place.unavailable' => 'Standort nicht verfügbar, Sie können die Adresse eingeben.',
+			'consumption.place.notFound' => 'Adresse nicht gefunden: Sie wird unverändert gespeichert.',
+			'consumption.date' => 'Datum',
+			'consumption.newConsumption' => 'Neue Tankfüllung',
+			'consumption.form.newTitle' => 'Neue Tankfüllung',
+			'consumption.form.editTitle' => 'Tankfüllung bearbeiten',
+			'consumption.form.close' => 'Schließen',
+			'consumption.form.fuel' => 'Kraftstoff',
+			'consumption.form.trip' => 'Fahrt',
+			'consumption.form.computed' => 'Berechnet',
+			'consumption.form.previousMileage' => ({required Object value}) => 'Vorheriger Stand: ${value}',
+			'consumption.form.deleteConfirm' => ({required Object date}) => 'Tankfüllung vom ${date} löschen?',
+			'consumption.form.discardConfirm' => 'Schließen, ohne die Änderungen zu speichern?',
+			'consumption.form.discard' => 'Nicht speichern',
+			'consumption.incomplete' => 'Unvollständige Tankfüllung',
+			'dashboard.title' => 'Übersicht',
+			'dashboard.averageConsumption' => 'Ø-Verbrauch',
+			'dashboard.averageCostPerKm' => 'Ø-Kosten pro km',
+			'dashboard.addConsumption' => 'Tankfüllung hinzufügen',
+			'dashboard.lastConsumptionInfo' => 'Infos zur letzten Tankfüllung',
+			'dashboard.averageDistanceBetweenFillUps' => 'Ø-Strecke zwischen Tankfüllungen',
+			'dashboard.estimatedDistanceBeforeNextFillUp' => 'Geschätzte Strecke bis zur nächsten Tankfüllung',
+			'dashboard.distanceDriven' => 'Gefahrene Strecke',
+			'dashboard.expense' => 'Ausgaben',
+			'dashboard.fillUps' => 'Anzahl der Tankfüllungen',
+			'dashboard.date' => 'Datum',
+			'dashboard.literPrice' => 'Literpreis',
+			'dashboard.volume' => 'Menge',
+			'dashboard.cost' => 'Kosten',
+			'dashboard.distance' => 'Strecke',
+			'dashboard.consumption' => 'Verbrauch',
+			'dashboard.quickAction' => 'Schnellaktion',
+			'dashboard.info' => 'Information',
+			'dashboard.comparedToAverage' => ({required Object period}) => 'im Vergleich zum Durchschnitt ${period}',
+			'dashboard.edit.title' => 'Übersicht bearbeiten',
+			'dashboard.edit.period' => 'Zeitraum der Kennzahlen',
+			'dashboard.edit.done' => 'Fertig',
+			'dashboard.edit.deleteAllConfirm' => 'Alle Kacheln der Übersicht löschen? Sie können sie wieder hinzufügen oder die Standardkacheln wiederherstellen.',
+			'dashboard.edit.cards' => 'Angezeigte Karten',
+			'dashboard.edit.cardsHint' => 'Ziehen Sie eine Karte, um sie zu verschieben.',
+			'dashboard.edit.available' => 'Verfügbare Karten',
+			'dashboard.edit.allAdded' => 'Alle Karten werden angezeigt.',
+			'dashboard.edit.empty' => 'Keine Karte angezeigt',
+			'dashboard.edit.add' => 'Karte hinzufügen',
+			'dashboard.edit.remove' => 'Karte entfernen',
+			'dashboard.edit.expand' => 'Auf zwei Spalten vergrößern',
+			'dashboard.edit.shrink' => 'Auf eine Spalte verkleinern',
+			'history.title' => 'Verlauf',
+			'history.messages.updated' => 'Tankfüllung aktualisiert',
+			'history.messages.deleted' => 'Tankfüllung gelöscht',
+			'history.messages.updatedAll' => 'Alle Tankfüllungen aktualisiert',
+			'history.messages.deletedAll' => 'Alle Tankfüllungen gelöscht',
+			'history.messages.exported' => 'CSV-Export abgeschlossen',
+			'history.messages.imported' => 'CSV-Import abgeschlossen',
+			'history.filters.title' => 'Filtern',
+			'history.filters.allDates' => 'Alle Daten',
+			'history.filters.station' => 'Tankstelle',
+			'history.filters.showAllStations' => ({required Object count}) => 'Alle ${count} Tankstellen anzeigen',
+			'history.filters.reset' => 'Zurücksetzen',
+			'history.filters.apply' => ({required Object count}) => 'Ergebnisse anzeigen (${count})',
+			'history.filters.results' => ({required Object count, required Object total}) => 'Ergebnisse: ${count} von ${total}',
+			'history.filters.noResults' => 'Keine Tankfüllung entspricht den Filtern',
+			'period.threeMonths' => '3 Mon.',
+			'period.sixMonths' => '6 Mon.',
+			'period.oneYear' => '1 Jahr',
+			'period.all' => 'Alle',
+			'period.range.threeMonths' => 'über 3 Monate',
+			'period.range.sixMonths' => 'über 6 Monate',
+			'period.range.oneYear' => 'über 1 Jahr',
+			'period.range.all' => 'seit Beginn',
+			'statistics.title' => 'Statistiken',
+			'statistics.average' => 'Durchschnitt',
+			'statistics.noDataForPeriod' => 'Keine Daten für diesen Zeitraum',
+			'statistics.consumptionChart.title' => 'Verbrauch (L/100km)',
+			'statistics.consumptionChart.fillUp' => 'Tankfüllung',
+			'statistics.consumptionChart.movingAverage' => ({required Object count}) => 'Durchschnitt über ${count} Tankfüllungen',
+			'statistics.expensesChart.title' => 'Monatliche Ausgaben',
+			'statistics.pricePerLiterChart.title' => 'Literpreis',
+			'statistics.costPerKmChart.title' => 'Kosten pro km',
+			'statistics.edit.title' => 'Statistiken bearbeiten',
+			'statistics.edit.hint' => 'Ziehen Sie eine Kachel, um sie zu verschieben.',
+			'statistics.edit.deleteAllConfirm' => 'Alle Kacheln der Seite löschen, auch Ihre Diagramme? Sie können die Standardkacheln wiederherstellen.',
+			'statistics.edit.done' => 'Fertig',
+			'statistics.bestWorstFillUp.title' => 'Beste und schlechteste Tankfüllung',
+			'statistics.bestWorstFillUp.best' => 'Beste',
+			'statistics.bestWorstFillUp.worst' => 'Schlechteste',
+			'statistics.bestWorstFillUp.notEnoughData' => 'Für diesen Zeitraum sind mindestens zwei Tankfüllungen nötig',
+			'statistics.chart.add' => 'Diagramm hinzufügen',
+			'statistics.chart.newTitle' => 'Neues Diagramm',
+			'statistics.chart.editTitle' => 'Diagramm bearbeiten',
+			'statistics.chart.preview' => 'Vorschau',
+			'statistics.chart.title' => 'Titel',
+			'statistics.chart.titleHint' => 'Z. B. Literpreis',
+			'statistics.chart.type' => 'Typ',
+			'statistics.chart.kind.line' => 'Linie',
+			'statistics.chart.kind.bar' => 'Balken',
+			'statistics.chart.data' => 'Daten',
+			'statistics.chart.addSeries' => 'Daten hinzufügen',
+			'statistics.chart.removeSeries' => 'Diese Daten entfernen',
+			'statistics.chart.metric' => 'Messwert',
+			'statistics.chart.aggregation' => 'Gruppierung',
+			'statistics.chart.movingAverage' => 'Gleitender Durchschnitt',
+			'statistics.chart.movingAverageNone' => 'Keiner',
+			'statistics.chart.movingAverageCount' => ({required Object count}) => 'Über ${count} Tankfüllungen',
+			'statistics.chart.style' => 'Stil',
+			'statistics.chart.styles.main' => 'Kräftig',
+			'statistics.chart.styles.light' => 'Dezent',
+			'statistics.chart.color' => 'Farbe',
+			'statistics.chart.options' => 'Optionen',
+			'statistics.chart.averageLine' => 'Durchschnittslinie',
+			'statistics.chart.yFromZero' => 'Vertikale Achse ab 0',
+			'statistics.chart.trend' => 'Trendlinie',
+			'statistics.chart.separateScale' => 'Eigene Skala (rechte Achse)',
+			'statistics.chart.separateScaleForced' => 'Andere Einheit als die ersten Daten',
+			'statistics.chart.leftAxisName' => 'Name der linken Achse',
+			'statistics.chart.rightAxisName' => 'Name der rechten Achse',
+			'statistics.chart.axisNameHelper' => 'Optional: leer = automatischer Name',
+			'statistics.chart.trendLegend' => ({required Object value}) => 'Trend: ${value} / Monat',
+			'statistics.chart.save' => 'Speichern',
+			'statistics.chart.edit' => 'Bearbeiten',
+			'statistics.chart.deleteConfirm' => ({required Object title}) => 'Diagramm „${title}“ löschen?',
+			'statistics.chart.noCharts' => 'Keine Kacheln',
+			'statistics.chart.metrics.litersPer100km' => 'Verbrauch',
+			'statistics.chart.metrics.costPerKm' => 'Kosten pro km',
+			'statistics.chart.metrics.pricePerLiter' => 'Literpreis',
+			'statistics.chart.metrics.totalPrice' => 'Ausgaben',
+			'statistics.chart.metrics.liters' => 'Menge',
+			'statistics.chart.metrics.distance' => 'Strecke',
+			'statistics.chart.metrics.fillUps' => 'Anzahl der Tankfüllungen',
+			'statistics.chart.aggregations.perFillUp' => 'Pro Tankfüllung',
+			'statistics.chart.aggregations.monthlySum' => 'Summe pro Monat',
+			'statistics.chart.aggregations.monthlyAverage' => 'Durchschnitt pro Monat',
+			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (Ø ${count} Tankfüllungen)',
+			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (Summe/Monat)',
+			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (Ø/Monat)',
+			_ => null,
+		};
+	}
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/filters/filter_labels.dart';
 import 'package:statisfuel/pages/history/filters/filter_sheet.dart';
@@ -70,12 +71,12 @@ class HistoryActiveFilters extends StatelessWidget {
             ),
           if (filter.pricePerLiter case final range?)
             (
-              priceRangeLabel(range, t.unit.pricePerLiter),
+              priceRangeLabel(range, AppFormats.pricePerLiter),
               filter.copyWith(pricePerLiter: () => null),
             ),
           if (filter.totalPrice case final range?)
             (
-              priceRangeLabel(range, t.unit.price),
+              priceRangeLabel(range, AppFormats.price),
               filter.copyWith(totalPrice: () => null),
             ),
         ];

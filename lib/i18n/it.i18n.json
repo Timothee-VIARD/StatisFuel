@@ -1,0 +1,257 @@
+{
+  "app_title": "StatisFuel",
+  "global": {
+    "loading": "Caricamento...",
+    "forms": {
+      "required": "Questo campo è obbligatorio",
+      "invalid": "Questo campo non è valido",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "success": "Salvataggio riuscito",
+      "error": "Si è verificato un errore",
+      "notSpecified": "Non specificato"
+    },
+    "date": {
+      "noDate": "Data sconosciuta",
+      "formatReadable": "d MMMM yyyy",
+      "monthFormat": "MMMM",
+      "monthShortFormat": "MMM",
+      "monthYearFormat": "MMMM yyyy"
+    },
+    "tiles": {
+      "restoreDefaults": "Ripristina i riquadri predefiniti",
+      "deleteAll": "Elimina tutti i riquadri"
+    },
+    "confirm": "Conferma",
+    "delete": "Elimina",
+    "deleteAll": "Elimina tutto",
+    "updateAll": "Aggiorna tutto",
+    "yes": "Sì",
+    "no": "No",
+    "exportToCSV": "Esporta in CSV",
+    "importFromCSV": "Importa da CSV",
+    "csv": {
+      "saveTitle": "Salva il file CSV",
+      "exportCancelled": "Esportazione annullata",
+      "importCancelled": "Nessun file selezionato"
+    }
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "appearance": "Aspetto",
+    "changeTheme": "Cambia tema",
+    "themes": {
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
+    "region": "Lingua e regione",
+    "language": "Lingua",
+    "dateFormat": "Formato della data",
+    "currency": "Valuta",
+    "automatic": "Automatico",
+    "automaticValue": "Automatico ($value)",
+    "languageHint": "Automatico: lingua del telefono.",
+    "dateFormatHint": "Automatico: segue la lingua.",
+    "currencyHint": "Automatico: segue la regione del telefono. Gli importi già inseriti non vengono convertiti."
+  },
+  "unit": {
+    "distance": "km",
+    "volume": "L",
+    "litersPer100km": "L/100km",
+    "fillUps": "rifornimenti"
+  },
+  "consumption": {
+    "warningDeleteAll": "Vuoi davvero eliminare tutti i rifornimenti?",
+    "noData": "Nessun rifornimento trovato",
+    "totalPrice": "Prezzo totale",
+    "volume": "Volume",
+    "liters": "Litri",
+    "distance": "Distanza",
+    "mileage": "Chilometraggio",
+    "pricePerLiter": "Prezzo/Litro",
+    "modify": "Modifica",
+    "place": {
+      "label": "Luogo",
+      "utiliserMaPositionActuelle": "Usa la mia posizione attuale",
+      "hint": "Indirizzo o città",
+      "unavailable": "Posizione non disponibile, puoi inserire l'indirizzo.",
+      "notFound": "Indirizzo non trovato: verrà salvato così com'è."
+    },
+    "date": "Data",
+    "newConsumption": "Nuovo rifornimento",
+    "form": {
+      "newTitle": "Nuovo rifornimento",
+      "editTitle": "Modifica rifornimento",
+      "close": "Chiudi",
+      "fuel": "Carburante",
+      "trip": "Tragitto",
+      "computed": "Calcolato",
+      "previousMileage": "Lettura precedente: $value",
+      "deleteConfirm": "Eliminare il rifornimento del $date?",
+      "discardConfirm": "Chiudere senza salvare le modifiche?",
+      "discard": "Non salvare"
+    },
+    "incomplete": "Rifornimento incompleto"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "averageConsumption": "Consumo medio",
+    "averageCostPerKm": "Costo medio per km",
+    "addConsumption": "Aggiungi un rifornimento",
+    "lastConsumptionInfo": "Dati dell'ultimo rifornimento",
+    "averageDistanceBetweenFillUps": "Distanza media tra i rifornimenti",
+    "estimatedDistanceBeforeNextFillUp": "Distanza stimata fino al prossimo rifornimento",
+    "distanceDriven": "Distanza percorsa",
+    "expense": "Spesa",
+    "fillUps": "Numero di rifornimenti",
+    "date": "Data",
+    "literPrice": "Prezzo al litro",
+    "volume": "Volume",
+    "cost": "Costo",
+    "distance": "Distanza",
+    "consumption": "Consumo",
+    "quickAction": "Azione rapida",
+    "info": "Informazioni",
+    "comparedToAverage": "rispetto alla media $period",
+    "edit": {
+      "title": "Modifica la dashboard",
+      "period": "Periodo delle metriche",
+      "done": "Fine",
+      "deleteAllConfirm": "Eliminare tutti i riquadri della dashboard? Potrai aggiungerli di nuovo o ripristinare quelli predefiniti.",
+      "cards": "Schede visualizzate",
+      "cardsHint": "Trascina una scheda per spostarla.",
+      "available": "Schede da aggiungere",
+      "allAdded": "Tutte le schede sono visualizzate.",
+      "empty": "Nessuna scheda visualizzata",
+      "add": "Aggiungi la scheda",
+      "remove": "Rimuovi la scheda",
+      "expand": "Espandi a due colonne",
+      "shrink": "Riduci a una colonna"
+    }
+  },
+  "history": {
+    "title": "Cronologia",
+    "messages": {
+      "updated": "Rifornimento aggiornato",
+      "deleted": "Rifornimento eliminato",
+      "updatedAll": "Tutti i rifornimenti aggiornati",
+      "deletedAll": "Tutti i rifornimenti eliminati",
+      "exported": "Esportazione CSV completata",
+      "imported": "Importazione CSV completata"
+    },
+    "filters": {
+      "title": "Filtra",
+      "allDates": "Tutte le date",
+      "station": "Stazione",
+      "showAllStations": "Mostra le $count stazioni",
+      "reset": "Reimposta",
+      "apply": "Mostra risultati ($count)",
+      "results": "Risultati: $count su $total",
+      "noResults": "Nessun rifornimento corrisponde ai filtri"
+    }
+  },
+  "period": {
+    "threeMonths": "3 mesi",
+    "sixMonths": "6 mesi",
+    "oneYear": "1 anno",
+    "all": "Tutto",
+    "range": {
+      "threeMonths": "su 3 mesi",
+      "sixMonths": "su 6 mesi",
+      "oneYear": "su 1 anno",
+      "all": "dall'inizio"
+    }
+  },
+  "statistics": {
+    "title": "Statistiche",
+    "average": "Media",
+    "noDataForPeriod": "Nessun dato per questo periodo",
+    "consumptionChart": {
+      "title": "Consumo (L/100km)",
+      "fillUp": "Rifornimento",
+      "movingAverage": "Media su $count rifornimenti"
+    },
+    "expensesChart": {
+      "title": "Spese mensili"
+    },
+    "pricePerLiterChart": {
+      "title": "Prezzo al litro"
+    },
+    "costPerKmChart": {
+      "title": "Costo per km"
+    },
+    "edit": {
+      "title": "Modifica le statistiche",
+      "hint": "Trascina un riquadro per spostarlo.",
+      "deleteAllConfirm": "Eliminare tutti i riquadri della pagina, compresi i tuoi grafici? Potrai ripristinare i riquadri predefiniti.",
+      "done": "Fine"
+    },
+    "bestWorstFillUp": {
+      "title": "Miglior e peggior rifornimento",
+      "best": "Migliore",
+      "worst": "Peggiore",
+      "notEnoughData": "Servono almeno due rifornimenti in questo periodo"
+    },
+    "chart": {
+      "add": "Aggiungi un grafico",
+      "newTitle": "Nuovo grafico",
+      "editTitle": "Modifica grafico",
+      "preview": "Anteprima",
+      "title": "Titolo",
+      "titleHint": "Es.: Prezzo al litro",
+      "type": "Tipo",
+      "kind": {
+        "line": "Linea",
+        "bar": "Barre"
+      },
+      "data": "Dati",
+      "addSeries": "Aggiungi un dato",
+      "removeSeries": "Rimuovi questo dato",
+      "metric": "Dato",
+      "aggregation": "Raggruppamento",
+      "movingAverage": "Media mobile",
+      "movingAverageNone": "Nessuna",
+      "movingAverageCount": "Su $count rifornimenti",
+      "style": "Stile",
+      "styles": {
+        "main": "Principale",
+        "light": "Discreto"
+      },
+      "color": "Colore",
+      "options": "Opzioni",
+      "averageLine": "Linea della media",
+      "yFromZero": "Asse verticale a partire da 0",
+      "trend": "Linea di tendenza",
+      "separateScale": "Scala separata (asse destro)",
+      "separateScaleForced": "Unità diversa dal primo dato",
+      "leftAxisName": "Nome dell'asse sinistro",
+      "rightAxisName": "Nome dell'asse destro",
+      "axisNameHelper": "Facoltativo: nome automatico se vuoto",
+      "trendLegend": "Tendenza: $value / mese",
+      "save": "Salva",
+      "edit": "Modifica",
+      "deleteConfirm": "Eliminare il grafico «$title»?",
+      "noCharts": "Nessun riquadro",
+      "metrics": {
+        "litersPer100km": "Consumo",
+        "costPerKm": "Costo per km",
+        "pricePerLiter": "Prezzo al litro",
+        "totalPrice": "Spesa",
+        "liters": "Volume",
+        "distance": "Distanza",
+        "fillUps": "Numero di rifornimenti"
+      },
+      "aggregations": {
+        "perFillUp": "Per rifornimento",
+        "monthlySum": "Totale mensile",
+        "monthlyAverage": "Media mensile"
+      },
+      "seriesLabel": {
+        "movingAverage": "$metric (media di $count rifornimenti)",
+        "monthlySum": "$metric (totale/mese)",
+        "monthlyAverage": "$metric (media/mese)"
+      }
+    }
+  }
+}

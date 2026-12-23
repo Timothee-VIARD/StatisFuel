@@ -5,6 +5,7 @@ import 'package:logger/logger.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/global/fill_up_form/fill_up_calculator.dart';
 import 'package:statisfuel/global/location_field.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/statistics/charts/chart_config.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
@@ -323,7 +324,7 @@ class _FillUpFormState extends State<FillUpForm> {
           _numberField(
             FillUpField.totalPrice,
             t.consumption.totalPrice,
-            t.unit.price,
+            AppFormats.price,
           ),
           _numberField(
             FillUpField.liters,
@@ -334,7 +335,7 @@ class _FillUpFormState extends State<FillUpForm> {
         _numberField(
           FillUpField.pricePerLiter,
           t.dashboard.literPrice,
-          t.unit.pricePerLiter,
+          AppFormats.pricePerLiter,
         ),
         _sectionTitle(context, t.consumption.form.trip),
         _pair(
@@ -462,7 +463,7 @@ class _Summary extends StatelessWidget {
       if (calculator.litersPer100km case final value?)
         (Icons.speed, ChartMetric.litersPer100km.format(value)),
       if (calculator.costPerKm case final value?)
-        (Icons.euro, ChartMetric.costPerKm.format(value)),
+        (Icons.payments_outlined, ChartMetric.costPerKm.format(value)),
     ];
     if (values.isEmpty) {
       return const SizedBox.shrink();

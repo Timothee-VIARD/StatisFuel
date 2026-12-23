@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/filters/filter_labels.dart';
 import 'package:statisfuel/pages/history/filters/history_filter.dart';
@@ -115,7 +116,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                   _buildStations(accent),
                   _PriceFilter(
                     title: t.dashboard.literPrice,
-                    unit: t.unit.pricePerLiter,
+                    unit: AppFormats.pricePerLiter,
                     step: 0.01,
                     values: widget.data.map((c) => c.pricePerLiter),
                     selected: _filter.pricePerLiter,
@@ -124,7 +125,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                   ),
                   _PriceFilter(
                     title: t.consumption.totalPrice,
-                    unit: t.unit.price,
+                    unit: AppFormats.price,
                     step: 1,
                     values: widget.data.map((c) => c.totalPrice),
                     selected: _filter.totalPrice,

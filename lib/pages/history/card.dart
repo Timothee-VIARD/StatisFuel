@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/global/fill_up_form/fill_up_form.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/app_config.dart';
+import 'package:statisfuel/utils/date.dart';
 import 'package:statisfuel/utils/num.dart';
 
 class ConsumptionCard extends StatelessWidget {
@@ -69,8 +70,7 @@ class ConsumptionCard extends StatelessWidget {
                     children: [
                       Icon(Icons.calendar_today, size: 16, color: primaryColor),
                       Text(
-                        DateFormat(t.global.date.format)
-                            .format(consumption.date),
+                        consumption.date.toFormattedString(),
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -105,8 +105,8 @@ class ConsumptionCard extends StatelessWidget {
                   Expanded(
                     child: _buildInfoColumn(
                       context,
-                      Icons.euro,
-                      consumption.totalPrice.toFormattedString(unit: t.unit.price),
+                      Icons.payments_outlined,
+                      consumption.totalPrice.toFormattedString(unit: AppFormats.price),
                       t.consumption.totalPrice,
                       primaryColor,
                     ),
@@ -153,7 +153,7 @@ class ConsumptionCard extends StatelessWidget {
                     _buildDetailItem(
                       Symbols.price_change_rounded,
                       '${t.consumption.pricePerLiter}:',
-                      consumption.pricePerLiter.toFormattedString(unit: t.unit.pricePerLiter),
+                      consumption.pricePerLiter.toFormattedString(unit: AppFormats.pricePerLiter),
                     ),
                     _buildDetailItem(
                       Icons.directions_car,

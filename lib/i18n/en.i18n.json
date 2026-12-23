@@ -1,0 +1,257 @@
+{
+  "app_title": "StatisFuel",
+  "global": {
+    "loading": "Loading...",
+    "forms": {
+      "required": "This field is required",
+      "invalid": "This field is invalid",
+      "save": "Save",
+      "cancel": "Cancel",
+      "success": "Saved successfully",
+      "error": "An error occurred",
+      "notSpecified": "Not specified"
+    },
+    "date": {
+      "noDate": "Unknown date",
+      "formatReadable": "d MMMM yyyy",
+      "monthFormat": "MMMM",
+      "monthShortFormat": "MMM",
+      "monthYearFormat": "MMMM yyyy"
+    },
+    "tiles": {
+      "restoreDefaults": "Restore default tiles",
+      "deleteAll": "Delete all tiles"
+    },
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "deleteAll": "Delete all",
+    "updateAll": "Update all",
+    "yes": "Yes",
+    "no": "No",
+    "exportToCSV": "Export to CSV",
+    "importFromCSV": "Import from CSV",
+    "csv": {
+      "saveTitle": "Save the CSV file",
+      "exportCancelled": "Export cancelled",
+      "importCancelled": "No file selected"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "changeTheme": "Change theme",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "region": "Language and region",
+    "language": "Language",
+    "dateFormat": "Date format",
+    "currency": "Currency",
+    "automatic": "Automatic",
+    "automaticValue": "Automatic ($value)",
+    "languageHint": "Automatic: language of the phone.",
+    "dateFormatHint": "Automatic: follows the language.",
+    "currencyHint": "Automatic: follows the region of the phone. Amounts already entered are not converted."
+  },
+  "unit": {
+    "distance": "km",
+    "volume": "L",
+    "litersPer100km": "L/100km",
+    "fillUps": "fill-ups"
+  },
+  "consumption": {
+    "warningDeleteAll": "Are you sure you want to delete all fill-ups?",
+    "noData": "No fill-ups found",
+    "totalPrice": "Total price",
+    "volume": "Volume",
+    "liters": "Liters",
+    "distance": "Distance",
+    "mileage": "Mileage",
+    "pricePerLiter": "Price/Liter",
+    "modify": "Edit",
+    "place": {
+      "label": "Place",
+      "utiliserMaPositionActuelle": "Use my current location",
+      "hint": "Address or city",
+      "unavailable": "Location unavailable, you can type the address.",
+      "notFound": "Address not found: it will be saved as is."
+    },
+    "date": "Date",
+    "newConsumption": "New fill-up",
+    "form": {
+      "newTitle": "New fill-up",
+      "editTitle": "Edit fill-up",
+      "close": "Close",
+      "fuel": "Fuel",
+      "trip": "Trip",
+      "computed": "Calculated",
+      "previousMileage": "Previous reading: $value",
+      "deleteConfirm": "Delete the fill-up of $date?",
+      "discardConfirm": "Close without saving your changes?",
+      "discard": "Don't save"
+    },
+    "incomplete": "Incomplete fill-up"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "averageConsumption": "Average consumption",
+    "averageCostPerKm": "Average cost per km",
+    "addConsumption": "Add a fill-up",
+    "lastConsumptionInfo": "Last fill-up details",
+    "averageDistanceBetweenFillUps": "Average distance between fill-ups",
+    "estimatedDistanceBeforeNextFillUp": "Estimated distance before next fill-up",
+    "distanceDriven": "Distance driven",
+    "expense": "Spending",
+    "fillUps": "Number of fill-ups",
+    "date": "Date",
+    "literPrice": "Price per liter",
+    "volume": "Volume",
+    "cost": "Cost",
+    "distance": "Distance",
+    "consumption": "Consumption",
+    "quickAction": "Quick action",
+    "info": "Information",
+    "comparedToAverage": "compared to the average $period",
+    "edit": {
+      "title": "Edit dashboard",
+      "period": "Period of the metrics",
+      "done": "Done",
+      "deleteAllConfirm": "Delete all the tiles of the dashboard? You can add them again or restore the default tiles.",
+      "cards": "Displayed cards",
+      "cardsHint": "Drag a card to move it.",
+      "available": "Cards to add",
+      "allAdded": "All the cards are displayed.",
+      "empty": "No card displayed",
+      "add": "Add the card",
+      "remove": "Remove the card",
+      "expand": "Expand to two columns",
+      "shrink": "Shrink to one column"
+    }
+  },
+  "history": {
+    "title": "History",
+    "messages": {
+      "updated": "Fill-up updated",
+      "deleted": "Fill-up deleted",
+      "updatedAll": "All fill-ups updated",
+      "deletedAll": "All fill-ups deleted",
+      "exported": "CSV export complete",
+      "imported": "CSV import complete"
+    },
+    "filters": {
+      "title": "Filter",
+      "allDates": "All dates",
+      "station": "Station",
+      "showAllStations": "Show all $count stations",
+      "reset": "Reset",
+      "apply": "Show results ($count)",
+      "results": "Results: $count of $total",
+      "noResults": "No fill-up matches the filters"
+    }
+  },
+  "period": {
+    "threeMonths": "3 months",
+    "sixMonths": "6 months",
+    "oneYear": "1 year",
+    "all": "All",
+    "range": {
+      "threeMonths": "over 3 months",
+      "sixMonths": "over 6 months",
+      "oneYear": "over 1 year",
+      "all": "since the beginning"
+    }
+  },
+  "statistics": {
+    "title": "Statistics",
+    "average": "Average",
+    "noDataForPeriod": "No data for this period",
+    "consumptionChart": {
+      "title": "Consumption (L/100km)",
+      "fillUp": "Fill-up",
+      "movingAverage": "Average over $count fill-ups"
+    },
+    "expensesChart": {
+      "title": "Monthly spending"
+    },
+    "pricePerLiterChart": {
+      "title": "Price per liter"
+    },
+    "costPerKmChart": {
+      "title": "Cost per km"
+    },
+    "edit": {
+      "title": "Edit statistics",
+      "hint": "Drag a tile to move it.",
+      "deleteAllConfirm": "Delete all the tiles of the page, including your charts? You can restore the default tiles.",
+      "done": "Done"
+    },
+    "bestWorstFillUp": {
+      "title": "Best and worst fill-up",
+      "best": "Best",
+      "worst": "Worst",
+      "notEnoughData": "At least two fill-ups are needed for this period"
+    },
+    "chart": {
+      "add": "Add a chart",
+      "newTitle": "New chart",
+      "editTitle": "Edit chart",
+      "preview": "Preview",
+      "title": "Title",
+      "titleHint": "E.g. Price per liter",
+      "type": "Type",
+      "kind": {
+        "line": "Line",
+        "bar": "Bars"
+      },
+      "data": "Data",
+      "addSeries": "Add data",
+      "removeSeries": "Remove this data",
+      "metric": "Data",
+      "aggregation": "Grouping",
+      "movingAverage": "Moving average",
+      "movingAverageNone": "None",
+      "movingAverageCount": "Over $count fill-ups",
+      "style": "Style",
+      "styles": {
+        "main": "Main",
+        "light": "Subtle"
+      },
+      "color": "Color",
+      "options": "Options",
+      "averageLine": "Average line",
+      "yFromZero": "Vertical axis starts at 0",
+      "trend": "Trend line",
+      "separateScale": "Separate scale (right axis)",
+      "separateScaleForced": "Different unit from the first data",
+      "leftAxisName": "Left axis name",
+      "rightAxisName": "Right axis name",
+      "axisNameHelper": "Optional: automatic name when empty",
+      "trendLegend": "Trend: $value / month",
+      "save": "Save",
+      "edit": "Edit",
+      "deleteConfirm": "Delete the chart “$title”?",
+      "noCharts": "No tiles",
+      "metrics": {
+        "litersPer100km": "Consumption",
+        "costPerKm": "Cost per km",
+        "pricePerLiter": "Price per liter",
+        "totalPrice": "Spending",
+        "liters": "Volume",
+        "distance": "Distance",
+        "fillUps": "Number of fill-ups"
+      },
+      "aggregations": {
+        "perFillUp": "Per fill-up",
+        "monthlySum": "Monthly total",
+        "monthlyAverage": "Monthly average"
+      },
+      "seriesLabel": {
+        "movingAverage": "$metric (avg. of $count fill-ups)",
+        "monthlySum": "$metric (total/month)",
+        "monthlyAverage": "$metric (avg./month)"
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
 import '../pages/settings/settings_page.dart';
@@ -26,7 +27,7 @@ class HeaderSection extends StatelessWidget {
           ],
         ),
         IconButton(
-          tooltip: 'Paramètres',
+          tooltip: t.settings.title,
           onPressed: () {
             Navigator.of(context).push(
               MaterialPageRoute(

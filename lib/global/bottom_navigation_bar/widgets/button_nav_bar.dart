@@ -47,16 +47,21 @@ class ButtonNavBar extends StatelessWidget {
           shadowColor: isSelected
               ? colorScheme.primary.withValues(alpha: 0.12)
               : Colors.transparent,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: isSelected
-                  ? colorScheme.primary
-                  : colorScheme.onSurface.withValues(alpha: 0.65),
-              fontSize: 14,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-              fontFamily: 'Roboto',
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          // Smaller rather than cut, in the languages with longer names.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: isSelected
+                    ? colorScheme.primary
+                    : colorScheme.onSurface.withValues(alpha: 0.65),
+                fontSize: 14,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                fontFamily: 'Roboto',
+              ),
             ),
           ),
         ),

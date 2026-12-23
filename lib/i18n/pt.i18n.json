@@ -1,0 +1,257 @@
+{
+  "app_title": "StatisFuel",
+  "global": {
+    "loading": "A carregar...",
+    "forms": {
+      "required": "Este campo é obrigatório",
+      "invalid": "Este campo é inválido",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "success": "Guardado com sucesso",
+      "error": "Ocorreu um erro",
+      "notSpecified": "Não especificado"
+    },
+    "date": {
+      "noDate": "Data desconhecida",
+      "formatReadable": "d 'de' MMMM 'de' yyyy",
+      "monthFormat": "MMMM",
+      "monthShortFormat": "MMM",
+      "monthYearFormat": "MMMM 'de' yyyy"
+    },
+    "tiles": {
+      "restoreDefaults": "Restaurar os blocos predefinidos",
+      "deleteAll": "Eliminar todos os blocos"
+    },
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "deleteAll": "Eliminar tudo",
+    "updateAll": "Atualizar tudo",
+    "yes": "Sim",
+    "no": "Não",
+    "exportToCSV": "Exportar para CSV",
+    "importFromCSV": "Importar de CSV",
+    "csv": {
+      "saveTitle": "Guardar o ficheiro CSV",
+      "exportCancelled": "Exportação cancelada",
+      "importCancelled": "Nenhum ficheiro selecionado"
+    }
+  },
+  "settings": {
+    "title": "Definições",
+    "appearance": "Aspeto",
+    "changeTheme": "Alterar o tema",
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "region": "Idioma e região",
+    "language": "Idioma",
+    "dateFormat": "Formato da data",
+    "currency": "Moeda",
+    "automatic": "Automático",
+    "automaticValue": "Automático ($value)",
+    "languageHint": "Automático: idioma do telemóvel.",
+    "dateFormatHint": "Automático: segue o idioma.",
+    "currencyHint": "Automático: segue a região do telemóvel. Os montantes já introduzidos não são convertidos."
+  },
+  "unit": {
+    "distance": "km",
+    "volume": "L",
+    "litersPer100km": "L/100km",
+    "fillUps": "abastecimentos"
+  },
+  "consumption": {
+    "warningDeleteAll": "Tem a certeza de que quer eliminar todos os abastecimentos?",
+    "noData": "Nenhum abastecimento encontrado",
+    "totalPrice": "Preço total",
+    "volume": "Volume",
+    "liters": "Litros",
+    "distance": "Distância",
+    "mileage": "Quilometragem",
+    "pricePerLiter": "Preço/Litro",
+    "modify": "Modificar",
+    "place": {
+      "label": "Local",
+      "utiliserMaPositionActuelle": "Usar a minha localização atual",
+      "hint": "Morada ou cidade",
+      "unavailable": "Localização indisponível, pode escrever a morada.",
+      "notFound": "Morada não encontrada: será guardada tal como está."
+    },
+    "date": "Data",
+    "newConsumption": "Novo abastecimento",
+    "form": {
+      "newTitle": "Novo abastecimento",
+      "editTitle": "Modificar o abastecimento",
+      "close": "Fechar",
+      "fuel": "Combustível",
+      "trip": "Trajeto",
+      "computed": "Calculado",
+      "previousMileage": "Leitura anterior: $value",
+      "deleteConfirm": "Eliminar o abastecimento de $date?",
+      "discardConfirm": "Fechar sem guardar as alterações?",
+      "discard": "Não guardar"
+    },
+    "incomplete": "Abastecimento incompleto"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "averageConsumption": "Consumo médio",
+    "averageCostPerKm": "Custo médio por km",
+    "addConsumption": "Adicionar um abastecimento",
+    "lastConsumptionInfo": "Dados do último abastecimento",
+    "averageDistanceBetweenFillUps": "Distância média entre abastecimentos",
+    "estimatedDistanceBeforeNextFillUp": "Distância estimada até ao próximo abastecimento",
+    "distanceDriven": "Distância percorrida",
+    "expense": "Despesa",
+    "fillUps": "Número de abastecimentos",
+    "date": "Data",
+    "literPrice": "Preço por litro",
+    "volume": "Volume",
+    "cost": "Custo",
+    "distance": "Distância",
+    "consumption": "Consumo",
+    "quickAction": "Ação rápida",
+    "info": "Informação",
+    "comparedToAverage": "em relação à média $period",
+    "edit": {
+      "title": "Modificar o painel",
+      "period": "Período das métricas",
+      "done": "Concluir",
+      "deleteAllConfirm": "Eliminar todos os blocos do painel? Poderá voltar a adicioná-los ou restaurar os predefinidos.",
+      "cards": "Cartões apresentados",
+      "cardsHint": "Arraste um cartão para o mover.",
+      "available": "Cartões para adicionar",
+      "allAdded": "Todos os cartões são apresentados.",
+      "empty": "Nenhum cartão apresentado",
+      "add": "Adicionar o cartão",
+      "remove": "Remover o cartão",
+      "expand": "Expandir para duas colunas",
+      "shrink": "Reduzir para uma coluna"
+    }
+  },
+  "history": {
+    "title": "Histórico",
+    "messages": {
+      "updated": "Abastecimento atualizado",
+      "deleted": "Abastecimento eliminado",
+      "updatedAll": "Todos os abastecimentos atualizados",
+      "deletedAll": "Todos os abastecimentos eliminados",
+      "exported": "Exportação CSV concluída",
+      "imported": "Importação CSV concluída"
+    },
+    "filters": {
+      "title": "Filtrar",
+      "allDates": "Todas as datas",
+      "station": "Posto",
+      "showAllStations": "Mostrar os $count postos",
+      "reset": "Repor",
+      "apply": "Ver resultados ($count)",
+      "results": "Resultados: $count de $total",
+      "noResults": "Nenhum abastecimento corresponde aos filtros"
+    }
+  },
+  "period": {
+    "threeMonths": "3 meses",
+    "sixMonths": "6 meses",
+    "oneYear": "1 ano",
+    "all": "Tudo",
+    "range": {
+      "threeMonths": "em 3 meses",
+      "sixMonths": "em 6 meses",
+      "oneYear": "em 1 ano",
+      "all": "desde o início"
+    }
+  },
+  "statistics": {
+    "title": "Estatísticas",
+    "average": "Média",
+    "noDataForPeriod": "Sem dados neste período",
+    "consumptionChart": {
+      "title": "Consumo (L/100km)",
+      "fillUp": "Abastecimento",
+      "movingAverage": "Média de $count abastecimentos"
+    },
+    "expensesChart": {
+      "title": "Despesas mensais"
+    },
+    "pricePerLiterChart": {
+      "title": "Preço por litro"
+    },
+    "costPerKmChart": {
+      "title": "Custo por km"
+    },
+    "edit": {
+      "title": "Modificar as estatísticas",
+      "hint": "Arraste um bloco para o mover.",
+      "deleteAllConfirm": "Eliminar todos os blocos da página, incluindo os seus gráficos? Poderá restaurar os blocos predefinidos.",
+      "done": "Concluir"
+    },
+    "bestWorstFillUp": {
+      "title": "Melhor e pior abastecimento",
+      "best": "Melhor",
+      "worst": "Pior",
+      "notEnoughData": "São necessários pelo menos dois abastecimentos neste período"
+    },
+    "chart": {
+      "add": "Adicionar um gráfico",
+      "newTitle": "Novo gráfico",
+      "editTitle": "Modificar o gráfico",
+      "preview": "Pré-visualização",
+      "title": "Título",
+      "titleHint": "Ex.: Preço por litro",
+      "type": "Tipo",
+      "kind": {
+        "line": "Linha",
+        "bar": "Barras"
+      },
+      "data": "Dados",
+      "addSeries": "Adicionar dados",
+      "removeSeries": "Remover estes dados",
+      "metric": "Dado",
+      "aggregation": "Agrupamento",
+      "movingAverage": "Média móvel",
+      "movingAverageNone": "Nenhuma",
+      "movingAverageCount": "De $count abastecimentos",
+      "style": "Estilo",
+      "styles": {
+        "main": "Principal",
+        "light": "Discreto"
+      },
+      "color": "Cor",
+      "options": "Opções",
+      "averageLine": "Linha da média",
+      "yFromZero": "Eixo vertical a partir de 0",
+      "trend": "Linha de tendência",
+      "separateScale": "Escala separada (eixo direito)",
+      "separateScaleForced": "Unidade diferente da dos primeiros dados",
+      "leftAxisName": "Nome do eixo esquerdo",
+      "rightAxisName": "Nome do eixo direito",
+      "axisNameHelper": "Opcional: nome automático se estiver vazio",
+      "trendLegend": "Tendência: $value / mês",
+      "save": "Guardar",
+      "edit": "Modificar",
+      "deleteConfirm": "Eliminar o gráfico «$title»?",
+      "noCharts": "Nenhum bloco",
+      "metrics": {
+        "litersPer100km": "Consumo",
+        "costPerKm": "Custo por km",
+        "pricePerLiter": "Preço por litro",
+        "totalPrice": "Despesa",
+        "liters": "Volume",
+        "distance": "Distância",
+        "fillUps": "Número de abastecimentos"
+      },
+      "aggregations": {
+        "perFillUp": "Por abastecimento",
+        "monthlySum": "Total mensal",
+        "monthlyAverage": "Média mensal"
+      },
+      "seriesLabel": {
+        "movingAverage": "$metric (média de $count abastecimentos)",
+        "monthlySum": "$metric (total/mês)",
+        "monthlyAverage": "$metric (média/mês)"
+      }
+    }
+  }
+}

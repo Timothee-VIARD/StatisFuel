@@ -37,7 +37,7 @@ sealed class StatisticsTile {
       return type == null ? null : CardTile(type);
     }
     final chart = ChartConfig.fromJson(json);
-    return chart == null ? null : ChartTile(chart);
+    return chart == null ? null : ChartTile(localizeDefaultTexts(chart));
   }
 }
 

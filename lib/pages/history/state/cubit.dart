@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:statisfuel/collections/consumption/consumption.dart';
+import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/filters/history_filter.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 
@@ -35,7 +36,7 @@ class HistoryCubit extends Cubit<HistoryState> {
             ..sort(
               (a, b) => (b.date).compareTo(a.date),
             ),
-          successMessage: 'Updated consumption',
+          successMessage: t.history.messages.updated,
         ),
       );
     } catch (e) {
@@ -56,7 +57,7 @@ class HistoryCubit extends Cubit<HistoryState> {
         state.copyWith(
           isLoading: false,
           consumptions: consumptions,
-          successMessage: 'Deleted consumption',
+          successMessage: t.history.messages.deleted,
         ),
       );
     } catch (e) {
@@ -73,7 +74,7 @@ class HistoryCubit extends Cubit<HistoryState> {
         state.copyWith(
           isLoading: false,
           consumptions: consumptions,
-          successMessage: 'Deleted all consumptions',
+          successMessage: t.history.messages.deletedAll,
         ),
       );
     } catch (e) {
@@ -90,7 +91,7 @@ class HistoryCubit extends Cubit<HistoryState> {
         state.copyWith(
           isLoading: false,
           consumptions: consumptions,
-          successMessage: 'Updated all consumptions',
+          successMessage: t.history.messages.updatedAll,
         ),
       );
     } catch (e) {
@@ -101,7 +102,7 @@ class HistoryCubit extends Cubit<HistoryState> {
   Future<void> exportToCsv() async {
     try {
       await consumptionRepository.exportToCsv();
-      emit(state.copyWith(successMessage: 'Exported to CSV'));
+      emit(state.copyWith(successMessage: t.history.messages.exported));
     } catch (e) {
       emit(state.copyWith(errorMessage: e.toString()));
     }
@@ -116,7 +117,7 @@ class HistoryCubit extends Cubit<HistoryState> {
         state.copyWith(
           isLoading: false,
           consumptions: consumptions,
-          successMessage: 'Imported from CSV',
+          successMessage: t.history.messages.imported,
         ),
       );
     } catch (e) {

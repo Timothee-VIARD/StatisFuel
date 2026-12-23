@@ -1,4 +1,5 @@
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 
 enum FillUpField { totalPrice, liters, pricePerLiter, distance, mileage }
 
@@ -158,4 +159,4 @@ double? parseNumber(String text) =>
 /// Full precision, so that saving a fill-up again never changes it.
 String formatNumber(double? value) => value == null
     ? ''
-    : value.toString().replaceFirst(RegExp(r'\.0$'), '').replaceFirst('.', ',');
+    : value.toString().replaceFirst(RegExp(r'\.0$'), '').replaceFirst('.', AppFormats.number('0').symbols.DECIMAL_SEP);

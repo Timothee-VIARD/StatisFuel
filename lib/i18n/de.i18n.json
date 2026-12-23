@@ -1,0 +1,257 @@
+{
+  "app_title": "StatisFuel",
+  "global": {
+    "loading": "Wird geladen...",
+    "forms": {
+      "required": "Dieses Feld ist erforderlich",
+      "invalid": "Dieses Feld ist ungültig",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "success": "Erfolgreich gespeichert",
+      "error": "Ein Fehler ist aufgetreten",
+      "notSpecified": "Nicht angegeben"
+    },
+    "date": {
+      "noDate": "Unbekanntes Datum",
+      "formatReadable": "d. MMMM yyyy",
+      "monthFormat": "MMMM",
+      "monthShortFormat": "MMM",
+      "monthYearFormat": "MMMM yyyy"
+    },
+    "tiles": {
+      "restoreDefaults": "Standardkacheln wiederherstellen",
+      "deleteAll": "Alle Kacheln löschen"
+    },
+    "confirm": "Bestätigen",
+    "delete": "Löschen",
+    "deleteAll": "Alles löschen",
+    "updateAll": "Alles aktualisieren",
+    "yes": "Ja",
+    "no": "Nein",
+    "exportToCSV": "Als CSV exportieren",
+    "importFromCSV": "Aus CSV importieren",
+    "csv": {
+      "saveTitle": "CSV-Datei speichern",
+      "exportCancelled": "Export abgebrochen",
+      "importCancelled": "Keine Datei ausgewählt"
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "appearance": "Darstellung",
+    "changeTheme": "Design ändern",
+    "themes": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "region": "Sprache und Region",
+    "language": "Sprache",
+    "dateFormat": "Datumsformat",
+    "currency": "Währung",
+    "automatic": "Automatisch",
+    "automaticValue": "Automatisch ($value)",
+    "languageHint": "Automatisch: Sprache des Telefons.",
+    "dateFormatHint": "Automatisch: folgt der Sprache.",
+    "currencyHint": "Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet."
+  },
+  "unit": {
+    "distance": "km",
+    "volume": "L",
+    "litersPer100km": "L/100km",
+    "fillUps": "Tankfüllungen"
+  },
+  "consumption": {
+    "warningDeleteAll": "Möchten Sie wirklich alle Tankfüllungen löschen?",
+    "noData": "Keine Tankfüllungen gefunden",
+    "totalPrice": "Gesamtpreis",
+    "volume": "Menge",
+    "liters": "Liter",
+    "distance": "Strecke",
+    "mileage": "Kilometerstand",
+    "pricePerLiter": "Preis/Liter",
+    "modify": "Bearbeiten",
+    "place": {
+      "label": "Ort",
+      "utiliserMaPositionActuelle": "Meinen aktuellen Standort verwenden",
+      "hint": "Adresse oder Stadt",
+      "unavailable": "Standort nicht verfügbar, Sie können die Adresse eingeben.",
+      "notFound": "Adresse nicht gefunden: Sie wird unverändert gespeichert."
+    },
+    "date": "Datum",
+    "newConsumption": "Neue Tankfüllung",
+    "form": {
+      "newTitle": "Neue Tankfüllung",
+      "editTitle": "Tankfüllung bearbeiten",
+      "close": "Schließen",
+      "fuel": "Kraftstoff",
+      "trip": "Fahrt",
+      "computed": "Berechnet",
+      "previousMileage": "Vorheriger Stand: $value",
+      "deleteConfirm": "Tankfüllung vom $date löschen?",
+      "discardConfirm": "Schließen, ohne die Änderungen zu speichern?",
+      "discard": "Nicht speichern"
+    },
+    "incomplete": "Unvollständige Tankfüllung"
+  },
+  "dashboard": {
+    "title": "Übersicht",
+    "averageConsumption": "Ø-Verbrauch",
+    "averageCostPerKm": "Ø-Kosten pro km",
+    "addConsumption": "Tankfüllung hinzufügen",
+    "lastConsumptionInfo": "Infos zur letzten Tankfüllung",
+    "averageDistanceBetweenFillUps": "Ø-Strecke zwischen Tankfüllungen",
+    "estimatedDistanceBeforeNextFillUp": "Geschätzte Strecke bis zur nächsten Tankfüllung",
+    "distanceDriven": "Gefahrene Strecke",
+    "expense": "Ausgaben",
+    "fillUps": "Anzahl der Tankfüllungen",
+    "date": "Datum",
+    "literPrice": "Literpreis",
+    "volume": "Menge",
+    "cost": "Kosten",
+    "distance": "Strecke",
+    "consumption": "Verbrauch",
+    "quickAction": "Schnellaktion",
+    "info": "Information",
+    "comparedToAverage": "im Vergleich zum Durchschnitt $period",
+    "edit": {
+      "title": "Übersicht bearbeiten",
+      "period": "Zeitraum der Kennzahlen",
+      "done": "Fertig",
+      "deleteAllConfirm": "Alle Kacheln der Übersicht löschen? Sie können sie wieder hinzufügen oder die Standardkacheln wiederherstellen.",
+      "cards": "Angezeigte Karten",
+      "cardsHint": "Ziehen Sie eine Karte, um sie zu verschieben.",
+      "available": "Verfügbare Karten",
+      "allAdded": "Alle Karten werden angezeigt.",
+      "empty": "Keine Karte angezeigt",
+      "add": "Karte hinzufügen",
+      "remove": "Karte entfernen",
+      "expand": "Auf zwei Spalten vergrößern",
+      "shrink": "Auf eine Spalte verkleinern"
+    }
+  },
+  "history": {
+    "title": "Verlauf",
+    "messages": {
+      "updated": "Tankfüllung aktualisiert",
+      "deleted": "Tankfüllung gelöscht",
+      "updatedAll": "Alle Tankfüllungen aktualisiert",
+      "deletedAll": "Alle Tankfüllungen gelöscht",
+      "exported": "CSV-Export abgeschlossen",
+      "imported": "CSV-Import abgeschlossen"
+    },
+    "filters": {
+      "title": "Filtern",
+      "allDates": "Alle Daten",
+      "station": "Tankstelle",
+      "showAllStations": "Alle $count Tankstellen anzeigen",
+      "reset": "Zurücksetzen",
+      "apply": "Ergebnisse anzeigen ($count)",
+      "results": "Ergebnisse: $count von $total",
+      "noResults": "Keine Tankfüllung entspricht den Filtern"
+    }
+  },
+  "period": {
+    "threeMonths": "3 Mon.",
+    "sixMonths": "6 Mon.",
+    "oneYear": "1 Jahr",
+    "all": "Alle",
+    "range": {
+      "threeMonths": "über 3 Monate",
+      "sixMonths": "über 6 Monate",
+      "oneYear": "über 1 Jahr",
+      "all": "seit Beginn"
+    }
+  },
+  "statistics": {
+    "title": "Statistiken",
+    "average": "Durchschnitt",
+    "noDataForPeriod": "Keine Daten für diesen Zeitraum",
+    "consumptionChart": {
+      "title": "Verbrauch (L/100km)",
+      "fillUp": "Tankfüllung",
+      "movingAverage": "Durchschnitt über $count Tankfüllungen"
+    },
+    "expensesChart": {
+      "title": "Monatliche Ausgaben"
+    },
+    "pricePerLiterChart": {
+      "title": "Literpreis"
+    },
+    "costPerKmChart": {
+      "title": "Kosten pro km"
+    },
+    "edit": {
+      "title": "Statistiken bearbeiten",
+      "hint": "Ziehen Sie eine Kachel, um sie zu verschieben.",
+      "deleteAllConfirm": "Alle Kacheln der Seite löschen, auch Ihre Diagramme? Sie können die Standardkacheln wiederherstellen.",
+      "done": "Fertig"
+    },
+    "bestWorstFillUp": {
+      "title": "Beste und schlechteste Tankfüllung",
+      "best": "Beste",
+      "worst": "Schlechteste",
+      "notEnoughData": "Für diesen Zeitraum sind mindestens zwei Tankfüllungen nötig"
+    },
+    "chart": {
+      "add": "Diagramm hinzufügen",
+      "newTitle": "Neues Diagramm",
+      "editTitle": "Diagramm bearbeiten",
+      "preview": "Vorschau",
+      "title": "Titel",
+      "titleHint": "Z. B. Literpreis",
+      "type": "Typ",
+      "kind": {
+        "line": "Linie",
+        "bar": "Balken"
+      },
+      "data": "Daten",
+      "addSeries": "Daten hinzufügen",
+      "removeSeries": "Diese Daten entfernen",
+      "metric": "Messwert",
+      "aggregation": "Gruppierung",
+      "movingAverage": "Gleitender Durchschnitt",
+      "movingAverageNone": "Keiner",
+      "movingAverageCount": "Über $count Tankfüllungen",
+      "style": "Stil",
+      "styles": {
+        "main": "Kräftig",
+        "light": "Dezent"
+      },
+      "color": "Farbe",
+      "options": "Optionen",
+      "averageLine": "Durchschnittslinie",
+      "yFromZero": "Vertikale Achse ab 0",
+      "trend": "Trendlinie",
+      "separateScale": "Eigene Skala (rechte Achse)",
+      "separateScaleForced": "Andere Einheit als die ersten Daten",
+      "leftAxisName": "Name der linken Achse",
+      "rightAxisName": "Name der rechten Achse",
+      "axisNameHelper": "Optional: leer = automatischer Name",
+      "trendLegend": "Trend: $value / Monat",
+      "save": "Speichern",
+      "edit": "Bearbeiten",
+      "deleteConfirm": "Diagramm „$title“ löschen?",
+      "noCharts": "Keine Kacheln",
+      "metrics": {
+        "litersPer100km": "Verbrauch",
+        "costPerKm": "Kosten pro km",
+        "pricePerLiter": "Literpreis",
+        "totalPrice": "Ausgaben",
+        "liters": "Menge",
+        "distance": "Strecke",
+        "fillUps": "Anzahl der Tankfüllungen"
+      },
+      "aggregations": {
+        "perFillUp": "Pro Tankfüllung",
+        "monthlySum": "Summe pro Monat",
+        "monthlyAverage": "Durchschnitt pro Monat"
+      },
+      "seriesLabel": {
+        "movingAverage": "$metric (Ø $count Tankfüllungen)",
+        "monthlySum": "$metric (Summe/Monat)",
+        "monthlyAverage": "$metric (Ø/Monat)"
+      }
+    }
+  }
+}

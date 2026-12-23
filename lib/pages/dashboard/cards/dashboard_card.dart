@@ -12,7 +12,7 @@ enum DashboardCardType {
   lastConsumption(Icons.receipt_long, wide: true),
   averageDistance(Icons.route, wide: true),
   totalDistance(Icons.directions_car),
-  totalCost(Icons.euro),
+  totalCost(Icons.payments_outlined),
   fillUps(Icons.local_gas_station, wide: true);
 
   final IconData icon;

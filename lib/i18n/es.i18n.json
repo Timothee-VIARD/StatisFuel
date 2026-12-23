@@ -1,0 +1,257 @@
+{
+  "app_title": "StatisFuel",
+  "global": {
+    "loading": "Cargando...",
+    "forms": {
+      "required": "Este campo es obligatorio",
+      "invalid": "Este campo no es válido",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "success": "Guardado correctamente",
+      "error": "Se ha producido un error",
+      "notSpecified": "Sin especificar"
+    },
+    "date": {
+      "noDate": "Fecha desconocida",
+      "formatReadable": "d 'de' MMMM 'de' yyyy",
+      "monthFormat": "MMMM",
+      "monthShortFormat": "MMM",
+      "monthYearFormat": "MMMM 'de' yyyy"
+    },
+    "tiles": {
+      "restoreDefaults": "Restaurar los bloques predeterminados",
+      "deleteAll": "Eliminar todos los bloques"
+    },
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "deleteAll": "Eliminar todo",
+    "updateAll": "Actualizar todo",
+    "yes": "Sí",
+    "no": "No",
+    "exportToCSV": "Exportar a CSV",
+    "importFromCSV": "Importar desde CSV",
+    "csv": {
+      "saveTitle": "Guardar el archivo CSV",
+      "exportCancelled": "Exportación cancelada",
+      "importCancelled": "Ningún archivo seleccionado"
+    }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "appearance": "Apariencia",
+    "changeTheme": "Cambiar el tema",
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "region": "Idioma y región",
+    "language": "Idioma",
+    "dateFormat": "Formato de fecha",
+    "currency": "Moneda",
+    "automatic": "Automático",
+    "automaticValue": "Automático ($value)",
+    "languageHint": "Automático: idioma del teléfono.",
+    "dateFormatHint": "Automático: sigue el idioma.",
+    "currencyHint": "Automático: sigue la región del teléfono. Los importes ya introducidos no se convierten."
+  },
+  "unit": {
+    "distance": "km",
+    "volume": "L",
+    "litersPer100km": "L/100km",
+    "fillUps": "repostajes"
+  },
+  "consumption": {
+    "warningDeleteAll": "¿Seguro que quieres eliminar todos los repostajes?",
+    "noData": "No se han encontrado repostajes",
+    "totalPrice": "Precio total",
+    "volume": "Volumen",
+    "liters": "Litros",
+    "distance": "Distancia",
+    "mileage": "Kilometraje",
+    "pricePerLiter": "Precio/Litro",
+    "modify": "Modificar",
+    "place": {
+      "label": "Lugar",
+      "utiliserMaPositionActuelle": "Usar mi ubicación actual",
+      "hint": "Dirección o ciudad",
+      "unavailable": "Ubicación no disponible, puedes escribir la dirección.",
+      "notFound": "Dirección no encontrada: se guardará tal cual."
+    },
+    "date": "Fecha",
+    "newConsumption": "Nuevo repostaje",
+    "form": {
+      "newTitle": "Nuevo repostaje",
+      "editTitle": "Modificar el repostaje",
+      "close": "Cerrar",
+      "fuel": "Combustible",
+      "trip": "Trayecto",
+      "computed": "Calculado",
+      "previousMileage": "Lectura anterior: $value",
+      "deleteConfirm": "¿Eliminar el repostaje del $date?",
+      "discardConfirm": "¿Cerrar sin guardar los cambios?",
+      "discard": "No guardar"
+    },
+    "incomplete": "Repostaje incompleto"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "averageConsumption": "Consumo medio",
+    "averageCostPerKm": "Coste medio por km",
+    "addConsumption": "Añadir un repostaje",
+    "lastConsumptionInfo": "Datos del último repostaje",
+    "averageDistanceBetweenFillUps": "Distancia media entre repostajes",
+    "estimatedDistanceBeforeNextFillUp": "Distancia estimada hasta el próximo repostaje",
+    "distanceDriven": "Distancia recorrida",
+    "expense": "Gasto",
+    "fillUps": "Número de repostajes",
+    "date": "Fecha",
+    "literPrice": "Precio por litro",
+    "volume": "Volumen",
+    "cost": "Coste",
+    "distance": "Distancia",
+    "consumption": "Consumo",
+    "quickAction": "Acción rápida",
+    "info": "Información",
+    "comparedToAverage": "respecto a la media $period",
+    "edit": {
+      "title": "Modificar el panel",
+      "period": "Período de las métricas",
+      "done": "Listo",
+      "deleteAllConfirm": "¿Eliminar todos los bloques del panel? Podrás volver a añadirlos o restaurar los predeterminados.",
+      "cards": "Tarjetas mostradas",
+      "cardsHint": "Arrastra una tarjeta para moverla.",
+      "available": "Tarjetas para añadir",
+      "allAdded": "Se muestran todas las tarjetas.",
+      "empty": "Ninguna tarjeta mostrada",
+      "add": "Añadir la tarjeta",
+      "remove": "Quitar la tarjeta",
+      "expand": "Ampliar a dos columnas",
+      "shrink": "Reducir a una columna"
+    }
+  },
+  "history": {
+    "title": "Historial",
+    "messages": {
+      "updated": "Repostaje actualizado",
+      "deleted": "Repostaje eliminado",
+      "updatedAll": "Todos los repostajes actualizados",
+      "deletedAll": "Todos los repostajes eliminados",
+      "exported": "Exportación CSV completada",
+      "imported": "Importación CSV completada"
+    },
+    "filters": {
+      "title": "Filtrar",
+      "allDates": "Todas las fechas",
+      "station": "Gasolinera",
+      "showAllStations": "Mostrar las $count gasolineras",
+      "reset": "Restablecer",
+      "apply": "Ver resultados ($count)",
+      "results": "Resultados: $count de $total",
+      "noResults": "Ningún repostaje coincide con los filtros"
+    }
+  },
+  "period": {
+    "threeMonths": "3 meses",
+    "sixMonths": "6 meses",
+    "oneYear": "1 año",
+    "all": "Todo",
+    "range": {
+      "threeMonths": "en 3 meses",
+      "sixMonths": "en 6 meses",
+      "oneYear": "en 1 año",
+      "all": "desde el principio"
+    }
+  },
+  "statistics": {
+    "title": "Estadísticas",
+    "average": "Media",
+    "noDataForPeriod": "No hay datos en este período",
+    "consumptionChart": {
+      "title": "Consumo (L/100km)",
+      "fillUp": "Repostaje",
+      "movingAverage": "Media de $count repostajes"
+    },
+    "expensesChart": {
+      "title": "Gastos mensuales"
+    },
+    "pricePerLiterChart": {
+      "title": "Precio por litro"
+    },
+    "costPerKmChart": {
+      "title": "Coste por km"
+    },
+    "edit": {
+      "title": "Modificar las estadísticas",
+      "hint": "Arrastra un bloque para moverlo.",
+      "deleteAllConfirm": "¿Eliminar todos los bloques de la página, incluidos tus gráficos? Podrás restaurar los bloques predeterminados.",
+      "done": "Listo"
+    },
+    "bestWorstFillUp": {
+      "title": "Mejor y peor repostaje",
+      "best": "Mejor",
+      "worst": "Peor",
+      "notEnoughData": "Se necesitan al menos dos repostajes en este período"
+    },
+    "chart": {
+      "add": "Añadir un gráfico",
+      "newTitle": "Nuevo gráfico",
+      "editTitle": "Modificar el gráfico",
+      "preview": "Vista previa",
+      "title": "Título",
+      "titleHint": "Ej.: Precio por litro",
+      "type": "Tipo",
+      "kind": {
+        "line": "Línea",
+        "bar": "Barras"
+      },
+      "data": "Datos",
+      "addSeries": "Añadir un dato",
+      "removeSeries": "Quitar este dato",
+      "metric": "Dato",
+      "aggregation": "Agrupación",
+      "movingAverage": "Media móvil",
+      "movingAverageNone": "Ninguna",
+      "movingAverageCount": "De $count repostajes",
+      "style": "Estilo",
+      "styles": {
+        "main": "Principal",
+        "light": "Discreto"
+      },
+      "color": "Color",
+      "options": "Opciones",
+      "averageLine": "Línea de media",
+      "yFromZero": "Eje vertical desde 0",
+      "trend": "Línea de tendencia",
+      "separateScale": "Escala separada (eje derecho)",
+      "separateScaleForced": "Unidad distinta a la del primer dato",
+      "leftAxisName": "Nombre del eje izquierdo",
+      "rightAxisName": "Nombre del eje derecho",
+      "axisNameHelper": "Opcional: nombre automático si está vacío",
+      "trendLegend": "Tendencia: $value / mes",
+      "save": "Guardar",
+      "edit": "Modificar",
+      "deleteConfirm": "¿Eliminar el gráfico «$title»?",
+      "noCharts": "Ningún bloque",
+      "metrics": {
+        "litersPer100km": "Consumo",
+        "costPerKm": "Coste por km",
+        "pricePerLiter": "Precio por litro",
+        "totalPrice": "Gasto",
+        "liters": "Volumen",
+        "distance": "Distancia",
+        "fillUps": "Número de repostajes"
+      },
+      "aggregations": {
+        "perFillUp": "Por repostaje",
+        "monthlySum": "Total mensual",
+        "monthlyAverage": "Media mensual"
+      },
+      "seriesLabel": {
+        "movingAverage": "$metric (media de $count repostajes)",
+        "monthlySum": "$metric (total/mes)",
+        "monthlyAverage": "$metric (media/mes)"
+      }
+    }
+  }
+}

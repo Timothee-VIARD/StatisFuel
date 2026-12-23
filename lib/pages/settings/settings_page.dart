@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:statisfuel/global/widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:statisfuel/global/region/cubit/region_cubit.dart';
+import 'package:statisfuel/global/region/widgets/region_settings.dart';
+import 'package:statisfuel/global/theme/widgets/theme_switcher.dart';
+import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -7,32 +11,38 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    // The texts change with the language.
+    context.watch<RegionCubit>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Paramètres'),
-      ),
+      appBar: AppBar(title: Text(t.settings.title)),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppConfig.padding * 3),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'Apparence',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.onSurface,
-                ),
-              ),
+              _sectionTitle(context, t.settings.appearance),
               const SizedBox(height: AppConfig.spacing * 2),
-              const ThemeSwitcher(),
+              // Not const: rebuilt with the language.
+              // ignore: prefer_const_constructors
+              ThemeSwitcher(),
+              const SizedBox(height: AppConfig.spacing * 4),
+              _sectionTitle(context, t.settings.region),
+              const RegionSettings(),
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _sectionTitle(BuildContext context, String text) => Text(
+        text,
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
+      );
 }

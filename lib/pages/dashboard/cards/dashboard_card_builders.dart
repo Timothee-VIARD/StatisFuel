@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/global/dashed_arrow.dart';
 import 'package:statisfuel/global/fill_up_form/fill_up_form.dart';
 import 'package:statisfuel/global/period/period.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/global/widget.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/dashboard/cards/dashboard_card.dart';
@@ -31,8 +31,8 @@ Widget buildDashboardCard(BuildContext context, DashboardCard card) {
         title: card.type.title,
         selector: (state) => state.averageCostPerKm,
         formatter: (value) => value.toFormattedString(
-          unit: t.unit.costPerKm,
-          format: NumberFormat('#,##0.000', 'fr_FR'),
+          unit: AppFormats.costPerKm,
+          format: AppFormats.number('#,##0.000'),
         ),
         icon: card.type.icon,
       ),
@@ -45,14 +45,14 @@ Widget buildDashboardCard(BuildContext context, DashboardCard card) {
         selector: (state) => state.totalDistance,
         formatter: (value) => value.toFormattedString(
           unit: t.unit.distance,
-          format: NumberFormat('#,##0', 'fr_FR'),
+          format: AppFormats.number('#,##0'),
         ),
         icon: card.type.icon,
       ),
     DashboardCardType.totalCost => StatsCardIcon<double?>(
         title: card.type.title,
         selector: (state) => state.totalCost,
-        formatter: (value) => value.toFormattedString(unit: t.unit.price),
+        formatter: (value) => value.toFormattedString(unit: AppFormats.price),
         icon: card.type.icon,
       ),
     DashboardCardType.fillUps => StatsCardIcon<int?>(
@@ -200,7 +200,7 @@ Widget buildLastConsumptionInfo({required bool wide}) {
         (
           Icons.price_change_outlined,
           t.dashboard.literPrice,
-          (value?.pricePerLiter).toFormattedString(unit: t.unit.pricePerLiter),
+          (value?.pricePerLiter).toFormattedString(unit: AppFormats.pricePerLiter),
         ),
         (
           Icons.local_gas_station,
@@ -210,7 +210,7 @@ Widget buildLastConsumptionInfo({required bool wide}) {
         (
           Icons.money,
           t.dashboard.cost,
-          (value?.totalPrice).toFormattedString(unit: t.unit.price),
+          (value?.totalPrice).toFormattedString(unit: AppFormats.price),
         ),
         (
           Icons.directions_car,

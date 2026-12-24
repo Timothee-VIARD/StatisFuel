@@ -21,7 +21,9 @@ abstract class IConsumptionRepository {
 
   Future<void> exportToCsv();
 
-  Future<void> importFromCsv();
+  /// Adds the fill-ups of a file, except the ones already saved. Adds nothing
+  /// in case of error.
+  Future<({int added, int skipped})> importFromCsv();
 
   Future<double> getAverageConsumption({
     required DateTime startDate,

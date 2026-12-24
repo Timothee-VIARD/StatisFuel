@@ -4,6 +4,10 @@ import 'package:statisfuel/pages/history/filters/history_filter.dart';
 
 class HistoryState extends Equatable {
   final bool isLoading;
+
+  /// The fill-ups could not be read.
+  final bool hasLoadError;
+
   /// Every fill-up, the most recent first.
   final List<Consumption> consumptions;
   /// As chosen, see [activeFilter].
@@ -16,6 +20,7 @@ class HistoryState extends Equatable {
 
   const HistoryState({
     this.isLoading = false,
+    this.hasLoadError = false,
     this.consumptions = const [],
     this.filter = const HistoryFilter(),
     this.isCalendar = false,
@@ -34,6 +39,7 @@ class HistoryState extends Equatable {
 
   HistoryState copyWith({
     bool? isLoading,
+    bool? hasLoadError,
     List<Consumption>? consumptions,
     HistoryFilter? filter,
     bool? isCalendar,
@@ -42,6 +48,7 @@ class HistoryState extends Equatable {
   }) {
     return HistoryState(
       isLoading: isLoading ?? this.isLoading,
+      hasLoadError: hasLoadError ?? this.hasLoadError,
       consumptions: consumptions ?? this.consumptions,
       filter: filter ?? this.filter,
       isCalendar: isCalendar ?? this.isCalendar,
@@ -53,6 +60,7 @@ class HistoryState extends Equatable {
   @override
   List<Object?> get props => [
         isLoading,
+        hasLoadError,
         consumptions,
         filter,
         isCalendar,

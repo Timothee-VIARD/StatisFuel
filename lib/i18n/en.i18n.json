@@ -31,7 +31,9 @@
       "saveTitle": "Save the CSV file",
       "exportCancelled": "Export cancelled",
       "importCancelled": "No file selected"
-    }
+    },
+    "loadError": "Your fill-ups could not be read.",
+    "retry": "Try again"
   },
   "settings": {
     "title": "Settings",
@@ -73,7 +75,15 @@
       "profileImported": "Profile imported",
       "resetDone": "App reset",
       "invalidProfile": "This file is not a valid StatisFuel profile.",
-      "newerProfile": "This profile comes from a newer version: update the app."
+      "newerProfile": "This profile comes from a newer version: update the app.",
+      "csvImport": {
+        "added": "Fill-ups imported: $added",
+        "addedAndSkipped": "Fill-ups imported: $added. Already there, skipped: $skipped.",
+        "nothingNew": "Every fill-up of this file is already in the app.",
+        "noFillUp": "This file does not contain any fill-up.",
+        "invalidFile": "This file is not a StatisFuel fill-up export, or its columns have changed. Nothing was imported.",
+        "invalidLine": "Line $line cannot be read: \"$value\". Nothing was imported."
+      }
     },
     "privacy": {
       "section": "Privacy",
@@ -161,7 +171,8 @@
       "previousMileage": "Previous reading: $value",
       "deleteConfirm": "Delete the fill-up of $date?",
       "discardConfirm": "Close without saving your changes?",
-      "discard": "Don't save"
+      "discard": "Don't save",
+      "saveError": "The fill-up could not be saved. What you typed is still here: try again."
     },
     "incomplete": "Incomplete fill-up"
   },
@@ -208,7 +219,7 @@
       "deleted": "Fill-up deleted",
       "deletedAll": "All fill-ups deleted",
       "exported": "CSV export complete",
-      "imported": "CSV import complete"
+      "deleteError": "The fill-up could not be deleted."
     },
     "filters": {
       "title": "Filter",

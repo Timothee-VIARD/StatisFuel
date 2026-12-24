@@ -28,18 +28,19 @@ class StatisticsCubit extends Cubit<StatisticsState> {
   static const String _legacyCustomChartsKey = 'statistics_custom_charts';
 
   Future<void> loadConsumptions() async {
-    emit(state.copyWith(isLoading: true, consumptions: []));
+    emit(
+      state.copyWith(isLoading: true, hasLoadError: false, consumptions: []),
+    );
     try {
       final consumptions = await consumptionRepository.getConsumptions();
-      emit(state.copyWith(isLoading: false, consumptions: consumptions));
-    } catch (e) {
-      emit(
-        state.copyWith(
-          isLoading: false,
-          consumptions: const [],
-          errorMessage: e.toString(),
-        ),
-      );
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: false, consumptions: consumptions));
+      }
+    } catch (error, stackTrace) {
+      Logger().e('Load fill-ups', error: error, stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: false, hasLoadError: true));
+      }
     }
   }
 

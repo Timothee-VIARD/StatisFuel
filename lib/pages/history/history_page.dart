@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:statisfuel/global/load_error.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/filters/filter_bar.dart';
@@ -78,6 +79,8 @@ class HistoryView extends StatelessWidget {
               },
               buildWhen: (previous, current) {
                 return previous.consumptions != current.consumptions ||
+                    previous.isLoading != current.isLoading ||
+                    previous.hasLoadError != current.hasLoadError ||
                     previous.filter != current.filter ||
                     previous.isCalendar != current.isCalendar;
               },
@@ -85,6 +88,10 @@ class HistoryView extends StatelessWidget {
                 final consumptions = state.filteredConsumptions;
                 if (state.isLoading) {
                   return const Center(child: CircularProgressIndicator());
+                } else if (state.hasLoadError) {
+                  return LoadError(
+                    onRetry: context.read<HistoryCubit>().loadConsumptions,
+                  );
                 } else if (consumptions.isEmpty) {
                   return Center(
                     child: Column(

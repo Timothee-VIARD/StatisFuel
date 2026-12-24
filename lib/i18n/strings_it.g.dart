@@ -65,6 +65,8 @@ class _TranslationsGlobalIt implements TranslationsGlobalFr {
 	@override String get yes => 'Sì';
 	@override String get no => 'No';
 	@override late final _TranslationsGlobalCsvIt csv = _TranslationsGlobalCsvIt._(_root);
+	@override String get loadError => 'Impossibile leggere i tuoi rifornimenti.';
+	@override String get retry => 'Riprova';
 }
 
 // Path: settings
@@ -297,6 +299,7 @@ class _TranslationsSettingsDataIt implements TranslationsSettingsDataFr {
 	@override String get resetDone => 'App reimpostata';
 	@override String get invalidProfile => 'Questo file non è un profilo StatisFuel valido.';
 	@override String get newerProfile => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.';
+	@override late final _TranslationsSettingsDataCsvImportIt csvImport = _TranslationsSettingsDataCsvImportIt._(_root);
 }
 
 // Path: settings.privacy
@@ -355,6 +358,7 @@ class _TranslationsConsumptionFormIt implements TranslationsConsumptionFormFr {
 	@override String deleteConfirm({required Object date}) => 'Eliminare il rifornimento del ${date}?';
 	@override String get discardConfirm => 'Chiudere senza salvare le modifiche?';
 	@override String get discard => 'Non salvare';
+	@override String get saveError => 'Impossibile salvare il rifornimento. I dati inseriti sono ancora qui: riprova.';
 }
 
 // Path: dashboard.edit
@@ -390,7 +394,7 @@ class _TranslationsHistoryMessagesIt implements TranslationsHistoryMessagesFr {
 	@override String get deleted => 'Rifornimento eliminato';
 	@override String get deletedAll => 'Tutti i rifornimenti eliminati';
 	@override String get exported => 'Esportazione CSV completata';
-	@override String get imported => 'Importazione CSV completata';
+	@override String get deleteError => 'Impossibile eliminare il rifornimento.';
 }
 
 // Path: history.filters
@@ -564,6 +568,21 @@ class _TranslationsStatisticsStationsMapIt implements TranslationsStatisticsStat
 	@override String get open => 'Apri la mappa a schermo intero';
 	@override String get averagePrice => 'Prezzo medio';
 	@override String get lastFillUp => 'Ultimo rifornimento';
+}
+
+// Path: settings.data.csvImport
+class _TranslationsSettingsDataCsvImportIt implements TranslationsSettingsDataCsvImportFr {
+	_TranslationsSettingsDataCsvImportIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String added({required Object added}) => 'Rifornimenti importati: ${added}';
+	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Rifornimenti importati: ${added}. Già presenti, ignorati: ${skipped}.';
+	@override String get nothingNew => 'Tutti i rifornimenti di questo file sono già nell\'app.';
+	@override String get noFillUp => 'Questo file non contiene alcun rifornimento.';
+	@override String get invalidFile => 'Questo file non è un\'esportazione di rifornimenti di StatisFuel, o le sue colonne sono cambiate. Non è stato importato nulla.';
+	@override String invalidLine({required Object line, required Object value}) => 'Riga ${line} illeggibile: «${value}». Non è stato importato nulla.';
 }
 
 // Path: settings.privacy.sections.0
@@ -772,6 +791,8 @@ extension on TranslationsIt {
 			'global.csv.saveTitle' => 'Salva il file CSV',
 			'global.csv.exportCancelled' => 'Esportazione annullata',
 			'global.csv.importCancelled' => 'Nessun file selezionato',
+			'global.loadError' => 'Impossibile leggere i tuoi rifornimenti.',
+			'global.retry' => 'Riprova',
 			'settings.title' => 'Impostazioni',
 			'settings.appearance' => 'Aspetto',
 			'settings.changeTheme' => 'Cambia tema',
@@ -809,6 +830,12 @@ extension on TranslationsIt {
 			'settings.data.resetDone' => 'App reimpostata',
 			'settings.data.invalidProfile' => 'Questo file non è un profilo StatisFuel valido.',
 			'settings.data.newerProfile' => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.',
+			'settings.data.csvImport.added' => ({required Object added}) => 'Rifornimenti importati: ${added}',
+			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Rifornimenti importati: ${added}. Già presenti, ignorati: ${skipped}.',
+			'settings.data.csvImport.nothingNew' => 'Tutti i rifornimenti di questo file sono già nell\'app.',
+			'settings.data.csvImport.noFillUp' => 'Questo file non contiene alcun rifornimento.',
+			'settings.data.csvImport.invalidFile' => 'Questo file non è un\'esportazione di rifornimenti di StatisFuel, o le sue colonne sono cambiate. Non è stato importato nulla.',
+			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Riga ${line} illeggibile: «${value}». Non è stato importato nulla.',
 			'settings.privacy.section' => 'Privacy',
 			'settings.privacy.title' => 'Informativa sulla privacy',
 			'settings.privacy.hint' => 'Che cosa fa l\'app con i tuoi dati.',
@@ -865,6 +892,7 @@ extension on TranslationsIt {
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Eliminare il rifornimento del ${date}?',
 			'consumption.form.discardConfirm' => 'Chiudere senza salvare le modifiche?',
 			'consumption.form.discard' => 'Non salvare',
+			'consumption.form.saveError' => 'Impossibile salvare il rifornimento. I dati inseriti sono ancora qui: riprova.',
 			'consumption.incomplete' => 'Rifornimento incompleto',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Consumo medio',
@@ -903,7 +931,7 @@ extension on TranslationsIt {
 			'history.messages.deleted' => 'Rifornimento eliminato',
 			'history.messages.deletedAll' => 'Tutti i rifornimenti eliminati',
 			'history.messages.exported' => 'Esportazione CSV completata',
-			'history.messages.imported' => 'Importazione CSV completata',
+			'history.messages.deleteError' => 'Impossibile eliminare il rifornimento.',
 			'history.filters.title' => 'Filtra',
 			'history.filters.allDates' => 'Tutte le date',
 			'history.filters.station' => 'Stazione',

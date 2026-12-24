@@ -65,6 +65,8 @@ class _TranslationsGlobalPt implements TranslationsGlobalFr {
 	@override String get yes => 'Sim';
 	@override String get no => 'Não';
 	@override late final _TranslationsGlobalCsvPt csv = _TranslationsGlobalCsvPt._(_root);
+	@override String get loadError => 'Não foi possível ler os seus abastecimentos.';
+	@override String get retry => 'Tentar novamente';
 }
 
 // Path: settings
@@ -297,6 +299,7 @@ class _TranslationsSettingsDataPt implements TranslationsSettingsDataFr {
 	@override String get resetDone => 'Aplicação reposta';
 	@override String get invalidProfile => 'Este ficheiro não é um perfil StatisFuel válido.';
 	@override String get newerProfile => 'Este perfil vem de uma versão mais recente: atualize a app.';
+	@override late final _TranslationsSettingsDataCsvImportPt csvImport = _TranslationsSettingsDataCsvImportPt._(_root);
 }
 
 // Path: settings.privacy
@@ -355,6 +358,7 @@ class _TranslationsConsumptionFormPt implements TranslationsConsumptionFormFr {
 	@override String deleteConfirm({required Object date}) => 'Eliminar o abastecimento de ${date}?';
 	@override String get discardConfirm => 'Fechar sem guardar as alterações?';
 	@override String get discard => 'Não guardar';
+	@override String get saveError => 'Não foi possível guardar o abastecimento. Os seus dados continuam aqui: tente novamente.';
 }
 
 // Path: dashboard.edit
@@ -390,7 +394,7 @@ class _TranslationsHistoryMessagesPt implements TranslationsHistoryMessagesFr {
 	@override String get deleted => 'Abastecimento eliminado';
 	@override String get deletedAll => 'Todos os abastecimentos eliminados';
 	@override String get exported => 'Exportação CSV concluída';
-	@override String get imported => 'Importação CSV concluída';
+	@override String get deleteError => 'Não foi possível eliminar o abastecimento.';
 }
 
 // Path: history.filters
@@ -564,6 +568,21 @@ class _TranslationsStatisticsStationsMapPt implements TranslationsStatisticsStat
 	@override String get open => 'Abrir o mapa em ecrã inteiro';
 	@override String get averagePrice => 'Preço médio';
 	@override String get lastFillUp => 'Último abastecimento';
+}
+
+// Path: settings.data.csvImport
+class _TranslationsSettingsDataCsvImportPt implements TranslationsSettingsDataCsvImportFr {
+	_TranslationsSettingsDataCsvImportPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String added({required Object added}) => 'Abastecimentos importados: ${added}';
+	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Abastecimentos importados: ${added}. Já presentes, ignorados: ${skipped}.';
+	@override String get nothingNew => 'Todos os abastecimentos deste ficheiro já estão na app.';
+	@override String get noFillUp => 'Este ficheiro não contém nenhum abastecimento.';
+	@override String get invalidFile => 'Este ficheiro não é uma exportação de abastecimentos do StatisFuel, ou as suas colunas mudaram. Nada foi importado.';
+	@override String invalidLine({required Object line, required Object value}) => 'Linha ${line} ilegível: «${value}». Nada foi importado.';
 }
 
 // Path: settings.privacy.sections.0
@@ -772,6 +791,8 @@ extension on TranslationsPt {
 			'global.csv.saveTitle' => 'Guardar o ficheiro CSV',
 			'global.csv.exportCancelled' => 'Exportação cancelada',
 			'global.csv.importCancelled' => 'Nenhum ficheiro selecionado',
+			'global.loadError' => 'Não foi possível ler os seus abastecimentos.',
+			'global.retry' => 'Tentar novamente',
 			'settings.title' => 'Definições',
 			'settings.appearance' => 'Aspeto',
 			'settings.changeTheme' => 'Alterar o tema',
@@ -809,6 +830,12 @@ extension on TranslationsPt {
 			'settings.data.resetDone' => 'Aplicação reposta',
 			'settings.data.invalidProfile' => 'Este ficheiro não é um perfil StatisFuel válido.',
 			'settings.data.newerProfile' => 'Este perfil vem de uma versão mais recente: atualize a app.',
+			'settings.data.csvImport.added' => ({required Object added}) => 'Abastecimentos importados: ${added}',
+			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Abastecimentos importados: ${added}. Já presentes, ignorados: ${skipped}.',
+			'settings.data.csvImport.nothingNew' => 'Todos os abastecimentos deste ficheiro já estão na app.',
+			'settings.data.csvImport.noFillUp' => 'Este ficheiro não contém nenhum abastecimento.',
+			'settings.data.csvImport.invalidFile' => 'Este ficheiro não é uma exportação de abastecimentos do StatisFuel, ou as suas colunas mudaram. Nada foi importado.',
+			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Linha ${line} ilegível: «${value}». Nada foi importado.',
 			'settings.privacy.section' => 'Privacidade',
 			'settings.privacy.title' => 'Política de privacidade',
 			'settings.privacy.hint' => 'O que a app faz com os seus dados.',
@@ -865,6 +892,7 @@ extension on TranslationsPt {
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Eliminar o abastecimento de ${date}?',
 			'consumption.form.discardConfirm' => 'Fechar sem guardar as alterações?',
 			'consumption.form.discard' => 'Não guardar',
+			'consumption.form.saveError' => 'Não foi possível guardar o abastecimento. Os seus dados continuam aqui: tente novamente.',
 			'consumption.incomplete' => 'Abastecimento incompleto',
 			'dashboard.title' => 'Painel',
 			'dashboard.averageConsumption' => 'Consumo médio',
@@ -903,7 +931,7 @@ extension on TranslationsPt {
 			'history.messages.deleted' => 'Abastecimento eliminado',
 			'history.messages.deletedAll' => 'Todos os abastecimentos eliminados',
 			'history.messages.exported' => 'Exportação CSV concluída',
-			'history.messages.imported' => 'Importação CSV concluída',
+			'history.messages.deleteError' => 'Não foi possível eliminar o abastecimento.',
 			'history.filters.title' => 'Filtrar',
 			'history.filters.allDates' => 'Todas as datas',
 			'history.filters.station' => 'Posto',

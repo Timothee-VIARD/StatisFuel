@@ -31,7 +31,9 @@
       "saveTitle": "Guardar el archivo CSV",
       "exportCancelled": "Exportación cancelada",
       "importCancelled": "Ningún archivo seleccionado"
-    }
+    },
+    "loadError": "No se han podido leer tus repostajes.",
+    "retry": "Reintentar"
   },
   "settings": {
     "title": "Ajustes",
@@ -73,7 +75,15 @@
       "profileImported": "Perfil importado",
       "resetDone": "Aplicación restablecida",
       "invalidProfile": "Este archivo no es un perfil de StatisFuel válido.",
-      "newerProfile": "Este perfil procede de una versión más reciente: actualiza la app."
+      "newerProfile": "Este perfil procede de una versión más reciente: actualiza la app.",
+      "csvImport": {
+        "added": "Repostajes importados: $added",
+        "addedAndSkipped": "Repostajes importados: $added. Ya presentes, ignorados: $skipped.",
+        "nothingNew": "Todos los repostajes de este archivo ya están en la app.",
+        "noFillUp": "Este archivo no contiene ningún repostaje.",
+        "invalidFile": "Este archivo no es una exportación de repostajes de StatisFuel, o sus columnas han cambiado. No se ha importado nada.",
+        "invalidLine": "Línea $line ilegible: «$value». No se ha importado nada."
+      }
     },
     "privacy": {
       "section": "Privacidad",
@@ -161,7 +171,8 @@
       "previousMileage": "Lectura anterior: $value",
       "deleteConfirm": "¿Eliminar el repostaje del $date?",
       "discardConfirm": "¿Cerrar sin guardar los cambios?",
-      "discard": "No guardar"
+      "discard": "No guardar",
+      "saveError": "No se ha podido guardar el repostaje. Tus datos siguen aquí: inténtalo de nuevo."
     },
     "incomplete": "Repostaje incompleto"
   },
@@ -208,7 +219,7 @@
       "deleted": "Repostaje eliminado",
       "deletedAll": "Todos los repostajes eliminados",
       "exported": "Exportación CSV completada",
-      "imported": "Importación CSV completada"
+      "deleteError": "No se ha podido eliminar el repostaje."
     },
     "filters": {
       "title": "Filtrar",

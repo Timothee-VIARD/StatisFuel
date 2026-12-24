@@ -12,7 +12,7 @@ import 'package:statisfuel/utils/date.dart';
 /// A fill-up of the history; a tap opens it in the form.
 class ConsumptionCard extends StatelessWidget {
   final Consumption consumption;
-  final void Function(Consumption consumption) onSave;
+  final Future<bool> Function(Consumption consumption) onSave;
   final void Function(int id) onDelete;
 
   const ConsumptionCard({

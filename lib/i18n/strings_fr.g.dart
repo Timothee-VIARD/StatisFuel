@@ -85,6 +85,12 @@ class TranslationsGlobalFr {
 	String get no => 'Non';
 
 	late final TranslationsGlobalCsvFr csv = TranslationsGlobalCsvFr._(_root);
+
+	/// fr: 'Impossible de lire vos pleins.'
+	String get loadError => 'Impossible de lire vos pleins.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
 }
 
 // Path: settings
@@ -519,6 +525,8 @@ class TranslationsSettingsDataFr {
 
 	/// fr: 'Ce profil vient d'une version plus récente : mettez l'app à jour.'
 	String get newerProfile => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.';
+
+	late final TranslationsSettingsDataCsvImportFr csvImport = TranslationsSettingsDataCsvImportFr._(_root);
 }
 
 // Path: settings.privacy
@@ -617,6 +625,9 @@ class TranslationsConsumptionFormFr {
 
 	/// fr: 'Ne pas enregistrer'
 	String get discard => 'Ne pas enregistrer';
+
+	/// fr: 'Le plein n'a pas pu être enregistré. Vos saisies sont toujours là : réessayez.'
+	String get saveError => 'Le plein n\'a pas pu être enregistré. Vos saisies sont toujours là : réessayez.';
 }
 
 // Path: dashboard.edit
@@ -687,8 +698,8 @@ class TranslationsHistoryMessagesFr {
 	/// fr: 'Export CSV terminé'
 	String get exported => 'Export CSV terminé';
 
-	/// fr: 'Import CSV terminé'
-	String get imported => 'Import CSV terminé';
+	/// fr: 'Le plein n'a pas pu être supprimé.'
+	String get deleteError => 'Le plein n\'a pas pu être supprimé.';
 }
 
 // Path: history.filters
@@ -1005,6 +1016,33 @@ class TranslationsStatisticsStationsMapFr {
 	String get lastFillUp => 'Dernier plein';
 }
 
+// Path: settings.data.csvImport
+class TranslationsSettingsDataCsvImportFr {
+	TranslationsSettingsDataCsvImportFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Pleins importés : $added'
+	String added({required Object added}) => 'Pleins importés : ${added}';
+
+	/// fr: 'Pleins importés : $added. Déjà présents, ignorés : $skipped.'
+	String addedAndSkipped({required Object added, required Object skipped}) => 'Pleins importés : ${added}. Déjà présents, ignorés : ${skipped}.';
+
+	/// fr: 'Tous les pleins de ce fichier sont déjà dans l'app.'
+	String get nothingNew => 'Tous les pleins de ce fichier sont déjà dans l\'app.';
+
+	/// fr: 'Ce fichier ne contient aucun plein.'
+	String get noFillUp => 'Ce fichier ne contient aucun plein.';
+
+	/// fr: 'Ce fichier n'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n'a été importé.'
+	String get invalidFile => 'Ce fichier n\'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n\'a été importé.';
+
+	/// fr: 'Ligne $line illisible : « $value ». Rien n'a été importé.'
+	String invalidLine({required Object line, required Object value}) => 'Ligne ${line} illisible : « ${value} ». Rien n\'a été importé.';
+}
+
 // Path: settings.privacy.sections.0
 class TranslationsSettingsPrivacy$sections$0i0$Fr {
 	TranslationsSettingsPrivacy$sections$0i0$Fr._(this._root);
@@ -1289,6 +1327,8 @@ extension on Translations {
 			'global.csv.saveTitle' => 'Enregistrer le fichier CSV',
 			'global.csv.exportCancelled' => 'Export annulé',
 			'global.csv.importCancelled' => 'Aucun fichier sélectionné',
+			'global.loadError' => 'Impossible de lire vos pleins.',
+			'global.retry' => 'Réessayer',
 			'settings.title' => 'Paramètres',
 			'settings.appearance' => 'Apparence',
 			'settings.changeTheme' => 'Changer le thème',
@@ -1326,6 +1366,12 @@ extension on Translations {
 			'settings.data.resetDone' => 'Application réinitialisée',
 			'settings.data.invalidProfile' => 'Ce fichier n\'est pas un profil StatisFuel valide.',
 			'settings.data.newerProfile' => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.',
+			'settings.data.csvImport.added' => ({required Object added}) => 'Pleins importés : ${added}',
+			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Pleins importés : ${added}. Déjà présents, ignorés : ${skipped}.',
+			'settings.data.csvImport.nothingNew' => 'Tous les pleins de ce fichier sont déjà dans l\'app.',
+			'settings.data.csvImport.noFillUp' => 'Ce fichier ne contient aucun plein.',
+			'settings.data.csvImport.invalidFile' => 'Ce fichier n\'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n\'a été importé.',
+			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Ligne ${line} illisible : « ${value} ». Rien n\'a été importé.',
 			'settings.privacy.section' => 'Confidentialité',
 			'settings.privacy.title' => 'Politique de confidentialité',
 			'settings.privacy.hint' => 'Ce que l\'app fait de vos données.',
@@ -1382,6 +1428,7 @@ extension on Translations {
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Supprimer le plein du ${date} ?',
 			'consumption.form.discardConfirm' => 'Fermer sans enregistrer vos modifications ?',
 			'consumption.form.discard' => 'Ne pas enregistrer',
+			'consumption.form.saveError' => 'Le plein n\'a pas pu être enregistré. Vos saisies sont toujours là : réessayez.',
 			'consumption.incomplete' => 'Consommation incomplète',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Consommation moyenne',
@@ -1420,7 +1467,7 @@ extension on Translations {
 			'history.messages.deleted' => 'Plein supprimé',
 			'history.messages.deletedAll' => 'Tous les pleins ont été supprimés',
 			'history.messages.exported' => 'Export CSV terminé',
-			'history.messages.imported' => 'Import CSV terminé',
+			'history.messages.deleteError' => 'Le plein n\'a pas pu être supprimé.',
 			'history.filters.title' => 'Filtrer',
 			'history.filters.allDates' => 'Toutes les dates',
 			'history.filters.station' => 'Station',

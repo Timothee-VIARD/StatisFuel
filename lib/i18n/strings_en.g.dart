@@ -65,6 +65,8 @@ class _TranslationsGlobalEn implements TranslationsGlobalFr {
 	@override String get yes => 'Yes';
 	@override String get no => 'No';
 	@override late final _TranslationsGlobalCsvEn csv = _TranslationsGlobalCsvEn._(_root);
+	@override String get loadError => 'Your fill-ups could not be read.';
+	@override String get retry => 'Try again';
 }
 
 // Path: settings
@@ -297,6 +299,7 @@ class _TranslationsSettingsDataEn implements TranslationsSettingsDataFr {
 	@override String get resetDone => 'App reset';
 	@override String get invalidProfile => 'This file is not a valid StatisFuel profile.';
 	@override String get newerProfile => 'This profile comes from a newer version: update the app.';
+	@override late final _TranslationsSettingsDataCsvImportEn csvImport = _TranslationsSettingsDataCsvImportEn._(_root);
 }
 
 // Path: settings.privacy
@@ -355,6 +358,7 @@ class _TranslationsConsumptionFormEn implements TranslationsConsumptionFormFr {
 	@override String deleteConfirm({required Object date}) => 'Delete the fill-up of ${date}?';
 	@override String get discardConfirm => 'Close without saving your changes?';
 	@override String get discard => 'Don\'t save';
+	@override String get saveError => 'The fill-up could not be saved. What you typed is still here: try again.';
 }
 
 // Path: dashboard.edit
@@ -390,7 +394,7 @@ class _TranslationsHistoryMessagesEn implements TranslationsHistoryMessagesFr {
 	@override String get deleted => 'Fill-up deleted';
 	@override String get deletedAll => 'All fill-ups deleted';
 	@override String get exported => 'CSV export complete';
-	@override String get imported => 'CSV import complete';
+	@override String get deleteError => 'The fill-up could not be deleted.';
 }
 
 // Path: history.filters
@@ -564,6 +568,21 @@ class _TranslationsStatisticsStationsMapEn implements TranslationsStatisticsStat
 	@override String get open => 'Open the map in full screen';
 	@override String get averagePrice => 'Average price';
 	@override String get lastFillUp => 'Last fill-up';
+}
+
+// Path: settings.data.csvImport
+class _TranslationsSettingsDataCsvImportEn implements TranslationsSettingsDataCsvImportFr {
+	_TranslationsSettingsDataCsvImportEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String added({required Object added}) => 'Fill-ups imported: ${added}';
+	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Fill-ups imported: ${added}. Already there, skipped: ${skipped}.';
+	@override String get nothingNew => 'Every fill-up of this file is already in the app.';
+	@override String get noFillUp => 'This file does not contain any fill-up.';
+	@override String get invalidFile => 'This file is not a StatisFuel fill-up export, or its columns have changed. Nothing was imported.';
+	@override String invalidLine({required Object line, required Object value}) => 'Line ${line} cannot be read: "${value}". Nothing was imported.';
 }
 
 // Path: settings.privacy.sections.0
@@ -772,6 +791,8 @@ extension on TranslationsEn {
 			'global.csv.saveTitle' => 'Save the CSV file',
 			'global.csv.exportCancelled' => 'Export cancelled',
 			'global.csv.importCancelled' => 'No file selected',
+			'global.loadError' => 'Your fill-ups could not be read.',
+			'global.retry' => 'Try again',
 			'settings.title' => 'Settings',
 			'settings.appearance' => 'Appearance',
 			'settings.changeTheme' => 'Change theme',
@@ -809,6 +830,12 @@ extension on TranslationsEn {
 			'settings.data.resetDone' => 'App reset',
 			'settings.data.invalidProfile' => 'This file is not a valid StatisFuel profile.',
 			'settings.data.newerProfile' => 'This profile comes from a newer version: update the app.',
+			'settings.data.csvImport.added' => ({required Object added}) => 'Fill-ups imported: ${added}',
+			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Fill-ups imported: ${added}. Already there, skipped: ${skipped}.',
+			'settings.data.csvImport.nothingNew' => 'Every fill-up of this file is already in the app.',
+			'settings.data.csvImport.noFillUp' => 'This file does not contain any fill-up.',
+			'settings.data.csvImport.invalidFile' => 'This file is not a StatisFuel fill-up export, or its columns have changed. Nothing was imported.',
+			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Line ${line} cannot be read: "${value}". Nothing was imported.',
 			'settings.privacy.section' => 'Privacy',
 			'settings.privacy.title' => 'Privacy policy',
 			'settings.privacy.hint' => 'What the app does with your data.',
@@ -865,6 +892,7 @@ extension on TranslationsEn {
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Delete the fill-up of ${date}?',
 			'consumption.form.discardConfirm' => 'Close without saving your changes?',
 			'consumption.form.discard' => 'Don\'t save',
+			'consumption.form.saveError' => 'The fill-up could not be saved. What you typed is still here: try again.',
 			'consumption.incomplete' => 'Incomplete fill-up',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Average consumption',
@@ -903,7 +931,7 @@ extension on TranslationsEn {
 			'history.messages.deleted' => 'Fill-up deleted',
 			'history.messages.deletedAll' => 'All fill-ups deleted',
 			'history.messages.exported' => 'CSV export complete',
-			'history.messages.imported' => 'CSV import complete',
+			'history.messages.deleteError' => 'The fill-up could not be deleted.',
 			'history.filters.title' => 'Filter',
 			'history.filters.allDates' => 'All dates',
 			'history.filters.station' => 'Station',

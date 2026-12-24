@@ -38,6 +38,9 @@ class FakeRepository implements ConsumptionRepository {
 class FormResult {
   Consumption? saved;
   bool deleted = false;
+
+  /// The fill-up cannot be saved.
+  bool isFailing = false;
 }
 
 Future<FormResult> openForm(
@@ -66,7 +69,13 @@ Future<FormResult> openForm(
               onPressed: () => showFillUpForm(
                 context,
                 initial: initial,
-                onSave: (consumption) => result.saved = consumption,
+                onSave: (consumption) async {
+                  if (result.isFailing) {
+                    return false;
+                  }
+                  result.saved = consumption;
+                  return true;
+                },
                 onDelete: initial == null ? null : () => result.deleted = true,
               ),
               child: const Text('open'),
@@ -313,6 +322,21 @@ void main() {
       await openForm(tester, initial: existing());
       final button = find.widgetWithText(FilledButton, t.statistics.chart.save);
       expect(tester.getRect(button).bottom, lessThanOrEqualTo(900 - 48));
+    });
+
+    testWidgets('stays open when the fill-up is not saved', (tester) async {
+      final result = await openForm(tester, initial: existing());
+      result.isFailing = true;
+      await tester.enterText(number(FillUpField.liters), '20');
+      await save(tester);
+      expect(result.saved, isNull);
+      expect(find.text(t.consumption.form.saveError), findsOneWidget);
+      expect(textOf(tester, FillUpField.liters), '20');
+
+      result.isFailing = false;
+      await save(tester);
+      expect(result.saved!.liters, 20);
+      expect(find.byType(FillUpForm), findsNothing);
     });
 
     testWidgets('asks before losing changes', (tester) async {

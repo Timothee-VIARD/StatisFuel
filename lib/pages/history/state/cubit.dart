@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/collections/consumption/consumption.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
@@ -33,12 +34,19 @@ class HistoryCubit extends Cubit<HistoryState> {
   }
 
   Future<void> loadConsumptions() async {
-    emit(state.copyWith(isLoading: true, consumptions: []));
+    emit(
+      state.copyWith(isLoading: true, hasLoadError: false, consumptions: []),
+    );
     try {
       final consumptions = await consumptionRepository.getConsumptions();
-      emit(state.copyWith(isLoading: false, consumptions: consumptions));
-    } catch (e) {
-      emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: false, consumptions: consumptions));
+      }
+    } catch (error, stackTrace) {
+      Logger().e('Load fill-ups', error: error, stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: false, hasLoadError: true));
+      }
     }
   }
 
@@ -54,12 +62,17 @@ class HistoryCubit extends Cubit<HistoryState> {
         ),
       );
 
-  Future<void> updateConsumption(Consumption consumption) async {
+  /// False when [consumption] could not be saved.
+  Future<bool> updateConsumption(Consumption consumption) async {
     try {
       await consumptionRepository.replaceConsumption(consumption);
+    } catch (error, stackTrace) {
+      Logger().e('Save a fill-up', error: error, stackTrace: stackTrace);
+      return false;
+    }
+    if (!isClosed) {
       emit(
         state.copyWith(
-          isLoading: false,
           consumptions: state.consumptions
               .map((c) => c.id == consumption.id ? consumption : c)
               .toList(growable: false)
@@ -69,29 +82,29 @@ class HistoryCubit extends Cubit<HistoryState> {
           successMessage: t.history.messages.updated,
         ),
       );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          errorMessage: e.toString(),
-        ),
-      );
     }
+    return true;
   }
 
   Future<void> deleteConsumption(int id) async {
-    emit(state.copyWith(isLoading: true));
+    // Also clears the previous message, to show the same one again.
+    emit(state.copyWith());
     try {
       await consumptionRepository.deleteConsumption(id);
-      final consumptions = await consumptionRepository.getConsumptions();
+    } catch (error, stackTrace) {
+      Logger().e('Delete a fill-up', error: error, stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(state.copyWith(errorMessage: t.history.messages.deleteError));
+      }
+      return;
+    }
+    if (!isClosed) {
       emit(
         state.copyWith(
-          isLoading: false,
-          consumptions: consumptions,
+          consumptions: state.consumptions.where((c) => c.id != id).toList(),
           successMessage: t.history.messages.deleted,
         ),
       );
-    } catch (e) {
-      emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
     }
   }
 }

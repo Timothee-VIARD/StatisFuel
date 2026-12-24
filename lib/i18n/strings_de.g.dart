@@ -65,6 +65,8 @@ class _TranslationsGlobalDe implements TranslationsGlobalFr {
 	@override String get yes => 'Ja';
 	@override String get no => 'Nein';
 	@override late final _TranslationsGlobalCsvDe csv = _TranslationsGlobalCsvDe._(_root);
+	@override String get loadError => 'Ihre Tankfüllungen konnten nicht gelesen werden.';
+	@override String get retry => 'Erneut versuchen';
 }
 
 // Path: settings
@@ -297,6 +299,7 @@ class _TranslationsSettingsDataDe implements TranslationsSettingsDataFr {
 	@override String get resetDone => 'App zurückgesetzt';
 	@override String get invalidProfile => 'Diese Datei ist kein gültiges StatisFuel-Profil.';
 	@override String get newerProfile => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.';
+	@override late final _TranslationsSettingsDataCsvImportDe csvImport = _TranslationsSettingsDataCsvImportDe._(_root);
 }
 
 // Path: settings.privacy
@@ -355,6 +358,7 @@ class _TranslationsConsumptionFormDe implements TranslationsConsumptionFormFr {
 	@override String deleteConfirm({required Object date}) => 'Tankfüllung vom ${date} löschen?';
 	@override String get discardConfirm => 'Schließen, ohne die Änderungen zu speichern?';
 	@override String get discard => 'Nicht speichern';
+	@override String get saveError => 'Die Tankfüllung konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut.';
 }
 
 // Path: dashboard.edit
@@ -390,7 +394,7 @@ class _TranslationsHistoryMessagesDe implements TranslationsHistoryMessagesFr {
 	@override String get deleted => 'Tankfüllung gelöscht';
 	@override String get deletedAll => 'Alle Tankfüllungen gelöscht';
 	@override String get exported => 'CSV-Export abgeschlossen';
-	@override String get imported => 'CSV-Import abgeschlossen';
+	@override String get deleteError => 'Die Tankfüllung konnte nicht gelöscht werden.';
 }
 
 // Path: history.filters
@@ -564,6 +568,21 @@ class _TranslationsStatisticsStationsMapDe implements TranslationsStatisticsStat
 	@override String get open => 'Karte im Vollbild öffnen';
 	@override String get averagePrice => 'Durchschnittspreis';
 	@override String get lastFillUp => 'Letzte Füllung';
+}
+
+// Path: settings.data.csvImport
+class _TranslationsSettingsDataCsvImportDe implements TranslationsSettingsDataCsvImportFr {
+	_TranslationsSettingsDataCsvImportDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String added({required Object added}) => 'Importierte Tankfüllungen: ${added}';
+	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Importierte Tankfüllungen: ${added}. Bereits vorhanden, übersprungen: ${skipped}.';
+	@override String get nothingNew => 'Alle Tankfüllungen dieser Datei sind bereits in der App.';
+	@override String get noFillUp => 'Diese Datei enthält keine Tankfüllung.';
+	@override String get invalidFile => 'Diese Datei ist kein StatisFuel-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.';
+	@override String invalidLine({required Object line, required Object value}) => 'Zeile ${line} nicht lesbar: „${value}“. Es wurde nichts importiert.';
 }
 
 // Path: settings.privacy.sections.0
@@ -772,6 +791,8 @@ extension on TranslationsDe {
 			'global.csv.saveTitle' => 'CSV-Datei speichern',
 			'global.csv.exportCancelled' => 'Export abgebrochen',
 			'global.csv.importCancelled' => 'Keine Datei ausgewählt',
+			'global.loadError' => 'Ihre Tankfüllungen konnten nicht gelesen werden.',
+			'global.retry' => 'Erneut versuchen',
 			'settings.title' => 'Einstellungen',
 			'settings.appearance' => 'Darstellung',
 			'settings.changeTheme' => 'Design ändern',
@@ -809,6 +830,12 @@ extension on TranslationsDe {
 			'settings.data.resetDone' => 'App zurückgesetzt',
 			'settings.data.invalidProfile' => 'Diese Datei ist kein gültiges StatisFuel-Profil.',
 			'settings.data.newerProfile' => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.',
+			'settings.data.csvImport.added' => ({required Object added}) => 'Importierte Tankfüllungen: ${added}',
+			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Importierte Tankfüllungen: ${added}. Bereits vorhanden, übersprungen: ${skipped}.',
+			'settings.data.csvImport.nothingNew' => 'Alle Tankfüllungen dieser Datei sind bereits in der App.',
+			'settings.data.csvImport.noFillUp' => 'Diese Datei enthält keine Tankfüllung.',
+			'settings.data.csvImport.invalidFile' => 'Diese Datei ist kein StatisFuel-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.',
+			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Zeile ${line} nicht lesbar: „${value}“. Es wurde nichts importiert.',
 			'settings.privacy.section' => 'Datenschutz',
 			'settings.privacy.title' => 'Datenschutzerklärung',
 			'settings.privacy.hint' => 'Was die App mit Ihren Daten macht.',
@@ -865,6 +892,7 @@ extension on TranslationsDe {
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Tankfüllung vom ${date} löschen?',
 			'consumption.form.discardConfirm' => 'Schließen, ohne die Änderungen zu speichern?',
 			'consumption.form.discard' => 'Nicht speichern',
+			'consumption.form.saveError' => 'Die Tankfüllung konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut.',
 			'consumption.incomplete' => 'Unvollständige Tankfüllung',
 			'dashboard.title' => 'Übersicht',
 			'dashboard.averageConsumption' => 'Ø-Verbrauch',
@@ -903,7 +931,7 @@ extension on TranslationsDe {
 			'history.messages.deleted' => 'Tankfüllung gelöscht',
 			'history.messages.deletedAll' => 'Alle Tankfüllungen gelöscht',
 			'history.messages.exported' => 'CSV-Export abgeschlossen',
-			'history.messages.imported' => 'CSV-Import abgeschlossen',
+			'history.messages.deleteError' => 'Die Tankfüllung konnte nicht gelöscht werden.',
 			'history.filters.title' => 'Filtern',
 			'history.filters.allDates' => 'Alle Daten',
 			'history.filters.station' => 'Tankstelle',

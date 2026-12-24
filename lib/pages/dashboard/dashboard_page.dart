@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/edit_menu.dart';
+import 'package:statisfuel/global/load_error.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/dashboard/cards/dashboard_card.dart';
 import 'package:statisfuel/pages/dashboard/cards/dashboard_card_builders.dart';
@@ -85,11 +86,12 @@ class _DashboardViewState extends State<DashboardView> {
   }
 
   Widget _buildContent(BuildContext context) {
-    final (cards, cardsLoaded, isEditing) = context.select(
+    final (cards, cardsLoaded, isEditing, hasLoadError) = context.select(
       (DashboardCubit cubit) => (
         cubit.state.cards,
         cubit.state.cardsLoaded,
         cubit.state.isEditing,
+        cubit.state.hasLoadError,
       ),
     );
     return Padding(
@@ -133,6 +135,9 @@ class _DashboardViewState extends State<DashboardView> {
             ),
             if (isEditing)
               DashboardEditGrid(cards: cards)
+            else if (hasLoadError)
+              // The metrics would be missing, or out of date.
+              LoadError(onRetry: context.read<DashboardCubit>().getStats)
             else ...[
               if (cards.isEmpty && cardsLoaded) _buildEmptyMessage(context),
               for (final row in dashboardRows(cards)) _buildRow(context, row),

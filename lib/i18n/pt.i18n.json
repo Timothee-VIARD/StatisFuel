@@ -31,7 +31,9 @@
       "saveTitle": "Guardar o ficheiro CSV",
       "exportCancelled": "Exportação cancelada",
       "importCancelled": "Nenhum ficheiro selecionado"
-    }
+    },
+    "loadError": "Não foi possível ler os seus abastecimentos.",
+    "retry": "Tentar novamente"
   },
   "settings": {
     "title": "Definições",
@@ -73,7 +75,15 @@
       "profileImported": "Perfil importado",
       "resetDone": "Aplicação reposta",
       "invalidProfile": "Este ficheiro não é um perfil StatisFuel válido.",
-      "newerProfile": "Este perfil vem de uma versão mais recente: atualize a app."
+      "newerProfile": "Este perfil vem de uma versão mais recente: atualize a app.",
+      "csvImport": {
+        "added": "Abastecimentos importados: $added",
+        "addedAndSkipped": "Abastecimentos importados: $added. Já presentes, ignorados: $skipped.",
+        "nothingNew": "Todos os abastecimentos deste ficheiro já estão na app.",
+        "noFillUp": "Este ficheiro não contém nenhum abastecimento.",
+        "invalidFile": "Este ficheiro não é uma exportação de abastecimentos do StatisFuel, ou as suas colunas mudaram. Nada foi importado.",
+        "invalidLine": "Linha $line ilegível: «$value». Nada foi importado."
+      }
     },
     "privacy": {
       "section": "Privacidade",
@@ -161,7 +171,8 @@
       "previousMileage": "Leitura anterior: $value",
       "deleteConfirm": "Eliminar o abastecimento de $date?",
       "discardConfirm": "Fechar sem guardar as alterações?",
-      "discard": "Não guardar"
+      "discard": "Não guardar",
+      "saveError": "Não foi possível guardar o abastecimento. Os seus dados continuam aqui: tente novamente."
     },
     "incomplete": "Abastecimento incompleto"
   },
@@ -208,7 +219,7 @@
       "deleted": "Abastecimento eliminado",
       "deletedAll": "Todos os abastecimentos eliminados",
       "exported": "Exportação CSV concluída",
-      "imported": "Importação CSV concluída"
+      "deleteError": "Não foi possível eliminar o abastecimento."
     },
     "filters": {
       "title": "Filtrar",

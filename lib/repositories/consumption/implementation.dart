@@ -1,9 +1,10 @@
 import 'package:isar_community/isar.dart';
-import 'package:logger/logger.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/utils/csv.dart';
 
 import '../repository_base.dart';
+import 'fill_up_csv.dart';
 import 'interface.dart';
 
 class ConsumptionRepository extends RepositoryBase
@@ -79,70 +80,22 @@ class ConsumptionRepository extends RepositoryBase
   }
 
   @override
-  Future<void> exportToCsv() async {
-    await _ensureReady();
-    final consumptions = await getConsumptions();
-
-    List<List<dynamic>> data = [
-      [
-        'Date',
-        'Total Price',
-        'Price Per Liter',
-        'Liters',
-        'Distance',
-        'Mileage',
-        'Place',
-      ]
-    ];
-
-    for (var consumption in consumptions) {
-      data.add([
-        consumption.date.toIso8601String(),
-        consumption.totalPrice ?? '',
-        consumption.pricePerLiter ?? '',
-        consumption.liters ?? '',
-        consumption.distance ?? '',
-        consumption.mileage ?? '',
-        consumption.location,
-      ]);
-    }
-    try {
-      await CsvUtils.exportToCsv(data);
-      Logger().i('Exported consumptions to CSV');
-    } catch (e) {
-      Logger().e('Error during CSV export', error: e);
-      rethrow;
-    }
-  }
+  Future<void> exportToCsv() async =>
+      CsvUtils.save(FillUpCsv.encode(await getConsumptions()));
 
   @override
-  Future<void> importFromCsv() async {
-    await _ensureReady();
-    try {
-      final fields = await CsvUtils.importFromCsv();
-
-      // Every line is read before saving: a damaged file adds nothing.
-      final consumptions = <Consumption>[];
-      for (var i = 1; i < fields.length; i++) {
-        final row = fields[i];
-        consumptions.add(Consumption(
-          date: DateTime.parse(row[0]),
-          totalPrice: row[1],
-          pricePerLiter: row[2],
-          liters: row[3],
-          distance: row[4],
-          mileage: row[5],
-          location: row[6]!= null ? Location().fromString(row[6]) : null,
-        ),);
-      }
-      await isar.writeTxn(
-        () => isar.collection<Consumption>().putAll(consumptions),
-      );
-      Logger().i('Imported consumptions from CSV');
-    } catch (e) {
-      Logger().e('Error during CSV import', error: e);
-      rethrow;
-    }
+  Future<({int added, int skipped})> importFromCsv() async {
+    // Every line is read before saving: a damaged file adds nothing.
+    final imported = FillUpCsv.decode(
+      await CsvUtils.pick(),
+      monthFirst: AppFormats.date == AppDateFormat.monthDayYear,
+    );
+    final added =
+        FillUpCsv.withoutDuplicates(imported, await getConsumptions());
+    await isar.writeTxn(
+      () => isar.collection<Consumption>().putAll(added),
+    );
+    return (added: added.length, skipped: imported.length - added.length);
   }
 
   @override

@@ -31,7 +31,9 @@
       "saveTitle": "Salva il file CSV",
       "exportCancelled": "Esportazione annullata",
       "importCancelled": "Nessun file selezionato"
-    }
+    },
+    "loadError": "Impossibile leggere i tuoi rifornimenti.",
+    "retry": "Riprova"
   },
   "settings": {
     "title": "Impostazioni",
@@ -73,7 +75,15 @@
       "profileImported": "Profilo importato",
       "resetDone": "App reimpostata",
       "invalidProfile": "Questo file non è un profilo StatisFuel valido.",
-      "newerProfile": "Questo profilo proviene da una versione più recente: aggiorna l'app."
+      "newerProfile": "Questo profilo proviene da una versione più recente: aggiorna l'app.",
+      "csvImport": {
+        "added": "Rifornimenti importati: $added",
+        "addedAndSkipped": "Rifornimenti importati: $added. Già presenti, ignorati: $skipped.",
+        "nothingNew": "Tutti i rifornimenti di questo file sono già nell'app.",
+        "noFillUp": "Questo file non contiene alcun rifornimento.",
+        "invalidFile": "Questo file non è un'esportazione di rifornimenti di StatisFuel, o le sue colonne sono cambiate. Non è stato importato nulla.",
+        "invalidLine": "Riga $line illeggibile: «$value». Non è stato importato nulla."
+      }
     },
     "privacy": {
       "section": "Privacy",
@@ -161,7 +171,8 @@
       "previousMileage": "Lettura precedente: $value",
       "deleteConfirm": "Eliminare il rifornimento del $date?",
       "discardConfirm": "Chiudere senza salvare le modifiche?",
-      "discard": "Non salvare"
+      "discard": "Non salvare",
+      "saveError": "Impossibile salvare il rifornimento. I dati inseriti sono ancora qui: riprova."
     },
     "incomplete": "Rifornimento incompleto"
   },
@@ -208,7 +219,7 @@
       "deleted": "Rifornimento eliminato",
       "deletedAll": "Tutti i rifornimenti eliminati",
       "exported": "Esportazione CSV completata",
-      "imported": "Importazione CSV completata"
+      "deleteError": "Impossibile eliminare il rifornimento."
     },
     "filters": {
       "title": "Filtra",

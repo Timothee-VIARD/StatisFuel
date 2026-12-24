@@ -6,6 +6,7 @@ import 'package:statisfuel/global/profile/profile_cubit.dart';
 import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
+import 'package:statisfuel/repositories/consumption/fill_up_csv.dart';
 import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/utils/csv.dart';
 import 'package:statisfuel/utils/date.dart';
@@ -95,6 +96,18 @@ class DataSettings extends StatelessWidget {
       }
     } on CsvCancelledException {
       // Nothing to say: the user closed the file picker.
+    } on InvalidCsvException {
+      notifications.showError(t.settings.data.csvImport.invalidFile);
+    } on InvalidCsvLineException catch (error) {
+      notifications.showError(
+        t.settings.data.csvImport.invalidLine(
+          line: error.line,
+          // A damaged value may be very long.
+          value: error.value.length > 40
+              ? '${error.value.substring(0, 40)}…'
+              : error.value,
+        ),
+      );
     } on InvalidProfileException catch (error) {
       notifications.showError(
         error.isNewer
@@ -141,8 +154,19 @@ class DataSettings extends StatelessWidget {
   }
 
   Future<String?> _importFillUps(BuildContext context) async {
-    await context.read<ProfileCubit>().importFillUps();
-    return t.history.messages.imported;
+    final notifications = context.read<NotificationCubit>();
+    final texts = t.settings.data.csvImport;
+    final (:added, :skipped) =
+        await context.read<ProfileCubit>().importFillUps();
+    if (added == 0 && skipped == 0) {
+      notifications.showError(texts.noFillUp);
+      return null;
+    }
+    return switch ((added, skipped)) {
+      (0, _) => texts.nothingNew,
+      (_, 0) => texts.added(added: added),
+      _ => texts.addedAndSkipped(added: added, skipped: skipped),
+    };
   }
 
   Future<String?> _deleteFillUps(BuildContext context) async {

@@ -31,7 +31,9 @@
       "saveTitle": "CSV-Datei speichern",
       "exportCancelled": "Export abgebrochen",
       "importCancelled": "Keine Datei ausgewählt"
-    }
+    },
+    "loadError": "Ihre Tankfüllungen konnten nicht gelesen werden.",
+    "retry": "Erneut versuchen"
   },
   "settings": {
     "title": "Einstellungen",
@@ -73,7 +75,15 @@
       "profileImported": "Profil importiert",
       "resetDone": "App zurückgesetzt",
       "invalidProfile": "Diese Datei ist kein gültiges StatisFuel-Profil.",
-      "newerProfile": "Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App."
+      "newerProfile": "Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.",
+      "csvImport": {
+        "added": "Importierte Tankfüllungen: $added",
+        "addedAndSkipped": "Importierte Tankfüllungen: $added. Bereits vorhanden, übersprungen: $skipped.",
+        "nothingNew": "Alle Tankfüllungen dieser Datei sind bereits in der App.",
+        "noFillUp": "Diese Datei enthält keine Tankfüllung.",
+        "invalidFile": "Diese Datei ist kein StatisFuel-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.",
+        "invalidLine": "Zeile $line nicht lesbar: „$value“. Es wurde nichts importiert."
+      }
     },
     "privacy": {
       "section": "Datenschutz",
@@ -161,7 +171,8 @@
       "previousMileage": "Vorheriger Stand: $value",
       "deleteConfirm": "Tankfüllung vom $date löschen?",
       "discardConfirm": "Schließen, ohne die Änderungen zu speichern?",
-      "discard": "Nicht speichern"
+      "discard": "Nicht speichern",
+      "saveError": "Die Tankfüllung konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut."
     },
     "incomplete": "Unvollständige Tankfüllung"
   },
@@ -208,7 +219,7 @@
       "deleted": "Tankfüllung gelöscht",
       "deletedAll": "Alle Tankfüllungen gelöscht",
       "exported": "CSV-Export abgeschlossen",
-      "imported": "CSV-Import abgeschlossen"
+      "deleteError": "Die Tankfüllung konnte nicht gelöscht werden."
     },
     "filters": {
       "title": "Filtern",

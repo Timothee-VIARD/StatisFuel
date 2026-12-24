@@ -56,9 +56,10 @@ class ProfileCubit extends Cubit<int> {
 
   Future<void> exportFillUps() => repository.exportToCsv();
 
-  Future<void> importFillUps() async {
-    await repository.importFromCsv();
+  Future<({int added, int skipped})> importFillUps() async {
+    final result = await repository.importFromCsv();
     emit(state + 1);
+    return result;
   }
 
   Future<void> deleteFillUps() async {

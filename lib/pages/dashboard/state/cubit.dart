@@ -110,17 +110,17 @@ class DashboardCubit extends Cubit<DashboardState> {
     }
   }
 
-  Future<void> createConsumption(Consumption consumption) async {
+  /// False when [consumption] could not be saved.
+  Future<bool> createConsumption(Consumption consumption) async {
     try {
       await _consumptionRepository.createConsumption(consumption);
-      await getStats();
-    } catch (e) {
-      emit(
-        state.copyWith(
-          errorMessage: e.toString(),
-        ),
-      );
+    } catch (error, stackTrace) {
+      Logger().e('Save a fill-up', error: error, stackTrace: stackTrace);
+      return false;
     }
+    // Apart: once saved, an error here must not ask to save again.
+    await getStats();
+    return true;
   }
 
   Future<void> setPeriod(Period period) async {
@@ -183,13 +183,11 @@ class DashboardCubit extends Cubit<DashboardState> {
           infoMessageConsumptionTrend: trend != 0 ? trend : null,
         ),
       );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          isLoading: false,
-          errorMessage: e.toString(),
-        ),
-      );
+    } catch (error, stackTrace) {
+      Logger().e('Load the metrics', error: error, stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: false, hasLoadError: true));
+      }
     }
   }
 }

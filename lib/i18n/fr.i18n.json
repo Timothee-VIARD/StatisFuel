@@ -31,7 +31,9 @@
       "saveTitle": "Enregistrer le fichier CSV",
       "exportCancelled": "Export annulé",
       "importCancelled": "Aucun fichier sélectionné"
-    }
+    },
+    "loadError": "Impossible de lire vos pleins.",
+    "retry": "Réessayer"
   },
   "settings": {
     "title": "Paramètres",
@@ -73,7 +75,15 @@
       "profileImported": "Profil importé",
       "resetDone": "Application réinitialisée",
       "invalidProfile": "Ce fichier n'est pas un profil StatisFuel valide.",
-      "newerProfile": "Ce profil vient d'une version plus récente : mettez l'app à jour."
+      "newerProfile": "Ce profil vient d'une version plus récente : mettez l'app à jour.",
+      "csvImport": {
+        "added": "Pleins importés : $added",
+        "addedAndSkipped": "Pleins importés : $added. Déjà présents, ignorés : $skipped.",
+        "nothingNew": "Tous les pleins de ce fichier sont déjà dans l'app.",
+        "noFillUp": "Ce fichier ne contient aucun plein.",
+        "invalidFile": "Ce fichier n'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n'a été importé.",
+        "invalidLine": "Ligne $line illisible : « $value ». Rien n'a été importé."
+      }
     },
     "privacy": {
       "section": "Confidentialité",
@@ -161,7 +171,8 @@
       "previousMileage": "Relevé précédent : $value",
       "deleteConfirm": "Supprimer le plein du $date ?",
       "discardConfirm": "Fermer sans enregistrer vos modifications ?",
-      "discard": "Ne pas enregistrer"
+      "discard": "Ne pas enregistrer",
+      "saveError": "Le plein n'a pas pu être enregistré. Vos saisies sont toujours là : réessayez."
     },
     "incomplete": "Consommation incomplète"
   },
@@ -208,7 +219,7 @@
       "deleted": "Plein supprimé",
       "deletedAll": "Tous les pleins ont été supprimés",
       "exported": "Export CSV terminé",
-      "imported": "Import CSV terminé"
+      "deleteError": "Le plein n'a pas pu être supprimé."
     },
     "filters": {
       "title": "Filtrer",

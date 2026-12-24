@@ -26,7 +26,9 @@ class DashboardState extends Equatable {
   final bool isLoading;
   final bool isSuccess;
   final double? infoMessageConsumptionTrend;
-  final String? errorMessage;
+
+  /// The fill-ups could not be read.
+  final bool hasLoadError;
 
   const DashboardState({
     this.period = Period.oneYear,
@@ -44,7 +46,7 @@ class DashboardState extends Equatable {
     this.isSuccess = false,
     this.isLoading = false,
     this.infoMessageConsumptionTrend,
-    this.errorMessage,
+    this.hasLoadError = false,
   });
 
   DashboardState copyWith({
@@ -63,7 +65,7 @@ class DashboardState extends Equatable {
     bool? isSuccess,
     bool? isLoading,
     double? infoMessageConsumptionTrend,
-    String? errorMessage,
+    bool? hasLoadError,
   }) {
     return DashboardState(
       period: period ?? this.period,
@@ -82,7 +84,7 @@ class DashboardState extends Equatable {
       isLoading: isLoading ?? this.isLoading,
       infoMessageConsumptionTrend:
           infoMessageConsumptionTrend ?? this.infoMessageConsumptionTrend,
-      errorMessage: errorMessage,
+      hasLoadError: hasLoadError ?? this.hasLoadError,
     );
   }
 
@@ -103,6 +105,6 @@ class DashboardState extends Equatable {
         isSuccess,
         totalFillUps,
         infoMessageConsumptionTrend,
-        errorMessage,
+        hasLoadError,
       ];
 }

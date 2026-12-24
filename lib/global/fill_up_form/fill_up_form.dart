@@ -16,11 +16,12 @@ import 'package:statisfuel/utils/insets.dart';
 
 /// Opens the form to edit [initial], or to create a fill-up (null).
 ///
-/// [onSave] and [onDelete] are called once the form is closed.
+/// The form stays open when [onSave] returns false: nothing typed is lost.
+/// [onDelete] is called once the form is closed.
 Future<void> showFillUpForm(
   BuildContext context, {
   Consumption? initial,
-  required ValueChanged<Consumption> onSave,
+  required Future<bool> Function(Consumption consumption) onSave,
   VoidCallback? onDelete,
 }) {
   return showModalBottomSheet<void>(
@@ -39,7 +40,7 @@ Future<void> showFillUpForm(
 
 class FillUpForm extends StatefulWidget {
   final Consumption? initial;
-  final ValueChanged<Consumption> onSave;
+  final Future<bool> Function(Consumption consumption) onSave;
   final VoidCallback? onDelete;
 
   const FillUpForm({
@@ -69,6 +70,7 @@ class _FillUpFormState extends State<FillUpForm> {
   /// Something was typed: closing asks for a confirmation.
   bool _hasChanges = false;
   bool _isSaving = false;
+  bool _hasSaveError = false;
 
   bool get _isNew => widget.initial == null;
 
@@ -165,7 +167,10 @@ class _FillUpFormState extends State<FillUpForm> {
   }
 
   Future<void> _save() async {
-    setState(() => _isSaving = true);
+    setState(() {
+      _isSaving = true;
+      _hasSaveError = false;
+    });
     // The typed address may still be searched: its position is worth a few
     // seconds, but never blocks the form.
     await _locationKey.currentState
@@ -187,8 +192,18 @@ class _FillUpFormState extends State<FillUpForm> {
     if (initial != null) {
       consumption.id = initial.id;
     }
-    Navigator.of(context).pop();
-    widget.onSave(consumption);
+    final isSaved = await widget.onSave(consumption);
+    if (!mounted) {
+      return;
+    }
+    if (isSaved) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() {
+        _isSaving = false;
+        _hasSaveError = true;
+      });
+    }
   }
 
   Future<void> _delete() async {
@@ -203,6 +218,10 @@ class _FillUpFormState extends State<FillUpForm> {
   }
 
   Future<void> _confirmClose() async {
+    // The form closes by itself once saved.
+    if (_isSaving) {
+      return;
+    }
     final confirmed = await _confirm(
       t.consumption.form.discardConfirm,
       t.consumption.form.discard,
@@ -237,7 +256,7 @@ class _FillUpFormState extends State<FillUpForm> {
   Widget build(BuildContext context) {
     const side = AppConfig.padding * 3;
     return PopScope(
-      canPop: !_hasChanges,
+      canPop: !_hasChanges && !_isSaving,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) {
           _confirmClose();
@@ -295,7 +314,21 @@ class _FillUpFormState extends State<FillUpForm> {
                 side,
                 bottomSpaceOf(context, AppConfig.padding * 2),
               ),
-              child: _buildActions(context),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppConfig.spacing,
+                children: [
+                  if (_hasSaveError)
+                    Text(
+                      t.consumption.form.saveError,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                    ),
+                  _buildActions(context),
+                ],
+              ),
             ),
           ],
         ),

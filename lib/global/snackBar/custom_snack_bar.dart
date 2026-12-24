@@ -14,7 +14,7 @@ enum SnackBarLevel {
       case SnackBarLevel.warning:
         return 5;
       case SnackBarLevel.success:
-        return 2;
+        return 4;
     }
   }
 }

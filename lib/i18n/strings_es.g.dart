@@ -65,6 +65,8 @@ class _TranslationsGlobalEs implements TranslationsGlobalFr {
 	@override String get yes => 'Sí';
 	@override String get no => 'No';
 	@override late final _TranslationsGlobalCsvEs csv = _TranslationsGlobalCsvEs._(_root);
+	@override String get loadError => 'No se han podido leer tus repostajes.';
+	@override String get retry => 'Reintentar';
 }
 
 // Path: settings
@@ -297,6 +299,7 @@ class _TranslationsSettingsDataEs implements TranslationsSettingsDataFr {
 	@override String get resetDone => 'Aplicación restablecida';
 	@override String get invalidProfile => 'Este archivo no es un perfil de StatisFuel válido.';
 	@override String get newerProfile => 'Este perfil procede de una versión más reciente: actualiza la app.';
+	@override late final _TranslationsSettingsDataCsvImportEs csvImport = _TranslationsSettingsDataCsvImportEs._(_root);
 }
 
 // Path: settings.privacy
@@ -355,6 +358,7 @@ class _TranslationsConsumptionFormEs implements TranslationsConsumptionFormFr {
 	@override String deleteConfirm({required Object date}) => '¿Eliminar el repostaje del ${date}?';
 	@override String get discardConfirm => '¿Cerrar sin guardar los cambios?';
 	@override String get discard => 'No guardar';
+	@override String get saveError => 'No se ha podido guardar el repostaje. Tus datos siguen aquí: inténtalo de nuevo.';
 }
 
 // Path: dashboard.edit
@@ -390,7 +394,7 @@ class _TranslationsHistoryMessagesEs implements TranslationsHistoryMessagesFr {
 	@override String get deleted => 'Repostaje eliminado';
 	@override String get deletedAll => 'Todos los repostajes eliminados';
 	@override String get exported => 'Exportación CSV completada';
-	@override String get imported => 'Importación CSV completada';
+	@override String get deleteError => 'No se ha podido eliminar el repostaje.';
 }
 
 // Path: history.filters
@@ -564,6 +568,21 @@ class _TranslationsStatisticsStationsMapEs implements TranslationsStatisticsStat
 	@override String get open => 'Abrir el mapa en pantalla completa';
 	@override String get averagePrice => 'Precio medio';
 	@override String get lastFillUp => 'Último repostaje';
+}
+
+// Path: settings.data.csvImport
+class _TranslationsSettingsDataCsvImportEs implements TranslationsSettingsDataCsvImportFr {
+	_TranslationsSettingsDataCsvImportEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String added({required Object added}) => 'Repostajes importados: ${added}';
+	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Repostajes importados: ${added}. Ya presentes, ignorados: ${skipped}.';
+	@override String get nothingNew => 'Todos los repostajes de este archivo ya están en la app.';
+	@override String get noFillUp => 'Este archivo no contiene ningún repostaje.';
+	@override String get invalidFile => 'Este archivo no es una exportación de repostajes de StatisFuel, o sus columnas han cambiado. No se ha importado nada.';
+	@override String invalidLine({required Object line, required Object value}) => 'Línea ${line} ilegible: «${value}». No se ha importado nada.';
 }
 
 // Path: settings.privacy.sections.0
@@ -772,6 +791,8 @@ extension on TranslationsEs {
 			'global.csv.saveTitle' => 'Guardar el archivo CSV',
 			'global.csv.exportCancelled' => 'Exportación cancelada',
 			'global.csv.importCancelled' => 'Ningún archivo seleccionado',
+			'global.loadError' => 'No se han podido leer tus repostajes.',
+			'global.retry' => 'Reintentar',
 			'settings.title' => 'Ajustes',
 			'settings.appearance' => 'Apariencia',
 			'settings.changeTheme' => 'Cambiar el tema',
@@ -809,6 +830,12 @@ extension on TranslationsEs {
 			'settings.data.resetDone' => 'Aplicación restablecida',
 			'settings.data.invalidProfile' => 'Este archivo no es un perfil de StatisFuel válido.',
 			'settings.data.newerProfile' => 'Este perfil procede de una versión más reciente: actualiza la app.',
+			'settings.data.csvImport.added' => ({required Object added}) => 'Repostajes importados: ${added}',
+			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Repostajes importados: ${added}. Ya presentes, ignorados: ${skipped}.',
+			'settings.data.csvImport.nothingNew' => 'Todos los repostajes de este archivo ya están en la app.',
+			'settings.data.csvImport.noFillUp' => 'Este archivo no contiene ningún repostaje.',
+			'settings.data.csvImport.invalidFile' => 'Este archivo no es una exportación de repostajes de StatisFuel, o sus columnas han cambiado. No se ha importado nada.',
+			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Línea ${line} ilegible: «${value}». No se ha importado nada.',
 			'settings.privacy.section' => 'Privacidad',
 			'settings.privacy.title' => 'Política de privacidad',
 			'settings.privacy.hint' => 'Qué hace la app con tus datos.',
@@ -865,6 +892,7 @@ extension on TranslationsEs {
 			'consumption.form.deleteConfirm' => ({required Object date}) => '¿Eliminar el repostaje del ${date}?',
 			'consumption.form.discardConfirm' => '¿Cerrar sin guardar los cambios?',
 			'consumption.form.discard' => 'No guardar',
+			'consumption.form.saveError' => 'No se ha podido guardar el repostaje. Tus datos siguen aquí: inténtalo de nuevo.',
 			'consumption.incomplete' => 'Repostaje incompleto',
 			'dashboard.title' => 'Panel',
 			'dashboard.averageConsumption' => 'Consumo medio',
@@ -903,7 +931,7 @@ extension on TranslationsEs {
 			'history.messages.deleted' => 'Repostaje eliminado',
 			'history.messages.deletedAll' => 'Todos los repostajes eliminados',
 			'history.messages.exported' => 'Exportación CSV completada',
-			'history.messages.imported' => 'Importación CSV completada',
+			'history.messages.deleteError' => 'No se ha podido eliminar el repostaje.',
 			'history.filters.title' => 'Filtrar',
 			'history.filters.allDates' => 'Todas las fechas',
 			'history.filters.station' => 'Gasolinera',

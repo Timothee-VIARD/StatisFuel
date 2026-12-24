@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/edit_menu.dart';
+import 'package:statisfuel/global/load_error.dart';
 import 'package:statisfuel/global/period/period_selector.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/statistics/cards/best_worst_fill_up_card.dart';
@@ -77,12 +78,10 @@ class StatisticsPage extends StatelessWidget {
         child: CircularProgressIndicator(),
       );
     }
-    if (state.errorMessage != null) {
-      return Center(
-        child: Text(state.errorMessage!),
-      );
-    }
     final cubit = context.read<StatisticsCubit>();
+    if (state.hasLoadError) {
+      return LoadError(onRetry: cubit.loadConsumptions);
+    }
     final now = DateTime.now();
     final from = state.period.startDate(now);
     // With a period, the axis goes up to today so that the time without any

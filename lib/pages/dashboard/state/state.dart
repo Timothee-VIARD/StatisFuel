@@ -49,6 +49,10 @@ class DashboardState extends Equatable {
     this.hasLoadError = false,
   });
 
+  /// No fill-up at all, whatever the [period].
+  bool get hasNoFillUp =>
+      !isLoading && !hasLoadError && lastConsumption == null;
+
   DashboardState copyWith({
     Period? period,
     bool? isEditing,

@@ -138,7 +138,7 @@
   },
   "consumption": {
     "warningDeleteAll": "Möchten Sie wirklich alle Tankfüllungen löschen?",
-    "noData": "Keine Tankfüllungen gefunden",
+    "noData": "Ihre Tankfüllungen erscheinen hier.",
     "totalPrice": "Gesamtpreis",
     "volume": "Menge",
     "liters": "Liter",
@@ -210,6 +210,15 @@
       "remove": "Karte entfernen",
       "expand": "Auf zwei Spalten vergrößern",
       "shrink": "Auf eine Spalte verkleinern"
+    },
+    "welcome": {
+      "title": "Willkommen!",
+      "text": "Notieren Sie jede Tankfüllung, die App berechnet den Rest.",
+      "consumption": "Ihr Verbrauch, Tankfüllung für Tankfüllung",
+      "costs": "Was Sie jeder Kilometer wirklich kostet",
+      "privacy": "Ihre Tankfüllungen bleiben auf Ihrem Telefon, ohne Konto",
+      "addFirst": "Erste Tankfüllung hinzufügen",
+      "importProfile": "Ich habe bereits ein exportiertes Profil"
     }
   },
   "history": {
@@ -349,6 +358,7 @@
       "open": "Karte im Vollbild öffnen",
       "averagePrice": "Durchschnittspreis",
       "lastFillUp": "Letzte Füllung"
-    }
+    },
+    "noFillUp": "Ihre Statistiken erscheinen hier nach der ersten Tankfüllung."
   }
 }

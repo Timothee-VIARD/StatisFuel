@@ -54,6 +54,12 @@ class _MainPageState extends State<MainPage> {
     _pageController.jumpToPage(index);
   }
 
+  void _showDashboard() {
+    if (mounted) {
+      _onIndexChanged(0);
+    }
+  }
+
   void _keyboardVisibilityListener() {
     final isKeyboardVisible = MediaQuery.of(context).viewInsets.bottom > 0;
     if (isKeyboardVisible != _isKeyboardVisible) {
@@ -88,7 +94,10 @@ class _MainPageState extends State<MainPage> {
             Padding(
               padding:
                   const EdgeInsets.symmetric(horizontal: AppConfig.padding * 3),
-              child: HeaderSection(key: ValueKey(region)),
+              child: HeaderSection(
+                key: ValueKey(region),
+                onReset: _showDashboard,
+              ),
             ),
             Expanded(
               child: PageView(

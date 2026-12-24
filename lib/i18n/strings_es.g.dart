@@ -114,7 +114,7 @@ class _TranslationsConsumptionEs implements TranslationsConsumptionFr {
 
 	// Translations
 	@override String get warningDeleteAll => '¿Seguro que quieres eliminar todos los repostajes?';
-	@override String get noData => 'No se han encontrado repostajes';
+	@override String get noData => 'Tus repostajes aparecerán aquí.';
 	@override String get totalPrice => 'Precio total';
 	@override String get volume => 'Volumen';
 	@override String get liters => 'Litros';
@@ -156,6 +156,7 @@ class _TranslationsDashboardEs implements TranslationsDashboardFr {
 	@override String get info => 'Información';
 	@override String comparedToAverage({required Object period}) => 'respecto a la media ${period}';
 	@override late final _TranslationsDashboardEditEs edit = _TranslationsDashboardEditEs._(_root);
+	@override late final _TranslationsDashboardWelcomeEs welcome = _TranslationsDashboardWelcomeEs._(_root);
 }
 
 // Path: history
@@ -203,6 +204,7 @@ class _TranslationsStatisticsEs implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsBestWorstFillUpEs bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEs._(_root);
 	@override late final _TranslationsStatisticsChartEs chart = _TranslationsStatisticsChartEs._(_root);
 	@override late final _TranslationsStatisticsStationsMapEs stationsMap = _TranslationsStatisticsStationsMapEs._(_root);
+	@override String get noFillUp => 'Tus estadísticas aparecerán aquí después del primer repostaje.';
 }
 
 // Path: global.forms
@@ -381,6 +383,22 @@ class _TranslationsDashboardEditEs implements TranslationsDashboardEditFr {
 	@override String get remove => 'Quitar la tarjeta';
 	@override String get expand => 'Ampliar a dos columnas';
 	@override String get shrink => 'Reducir a una columna';
+}
+
+// Path: dashboard.welcome
+class _TranslationsDashboardWelcomeEs implements TranslationsDashboardWelcomeFr {
+	_TranslationsDashboardWelcomeEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '¡Te damos la bienvenida!';
+	@override String get text => 'Anota cada repostaje, la app calcula el resto.';
+	@override String get consumption => 'Tu consumo, repostaje tras repostaje';
+	@override String get costs => 'Lo que te cuesta de verdad cada kilómetro';
+	@override String get privacy => 'Tus repostajes se quedan en tu teléfono, sin cuenta';
+	@override String get addFirst => 'Añadir mi primer repostaje';
+	@override String get importProfile => 'Ya tengo un perfil exportado';
 }
 
 // Path: history.messages
@@ -863,7 +881,7 @@ extension on TranslationsEs {
 			'unit.litersPer100km' => 'L/100km',
 			'unit.fillUps' => 'repostajes',
 			'consumption.warningDeleteAll' => '¿Seguro que quieres eliminar todos los repostajes?',
-			'consumption.noData' => 'No se han encontrado repostajes',
+			'consumption.noData' => 'Tus repostajes aparecerán aquí.',
 			'consumption.totalPrice' => 'Precio total',
 			'consumption.volume' => 'Volumen',
 			'consumption.liters' => 'Litros',
@@ -926,6 +944,13 @@ extension on TranslationsEs {
 			'dashboard.edit.remove' => 'Quitar la tarjeta',
 			'dashboard.edit.expand' => 'Ampliar a dos columnas',
 			'dashboard.edit.shrink' => 'Reducir a una columna',
+			'dashboard.welcome.title' => '¡Te damos la bienvenida!',
+			'dashboard.welcome.text' => 'Anota cada repostaje, la app calcula el resto.',
+			'dashboard.welcome.consumption' => 'Tu consumo, repostaje tras repostaje',
+			'dashboard.welcome.costs' => 'Lo que te cuesta de verdad cada kilómetro',
+			'dashboard.welcome.privacy' => 'Tus repostajes se quedan en tu teléfono, sin cuenta',
+			'dashboard.welcome.addFirst' => 'Añadir mi primer repostaje',
+			'dashboard.welcome.importProfile' => 'Ya tengo un perfil exportado',
 			'history.title' => 'Historial',
 			'history.messages.updated' => 'Repostaje actualizado',
 			'history.messages.deleted' => 'Repostaje eliminado',
@@ -1025,6 +1050,7 @@ extension on TranslationsEs {
 			'statistics.stationsMap.open' => 'Abrir el mapa en pantalla completa',
 			'statistics.stationsMap.averagePrice' => 'Precio medio',
 			'statistics.stationsMap.lastFillUp' => 'Último repostaje',
+			'statistics.noFillUp' => 'Tus estadísticas aparecerán aquí después del primer repostaje.',
 			_ => null,
 		};
 	}

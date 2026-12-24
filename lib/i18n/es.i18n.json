@@ -138,7 +138,7 @@
   },
   "consumption": {
     "warningDeleteAll": "¿Seguro que quieres eliminar todos los repostajes?",
-    "noData": "No se han encontrado repostajes",
+    "noData": "Tus repostajes aparecerán aquí.",
     "totalPrice": "Precio total",
     "volume": "Volumen",
     "liters": "Litros",
@@ -210,6 +210,15 @@
       "remove": "Quitar la tarjeta",
       "expand": "Ampliar a dos columnas",
       "shrink": "Reducir a una columna"
+    },
+    "welcome": {
+      "title": "¡Te damos la bienvenida!",
+      "text": "Anota cada repostaje, la app calcula el resto.",
+      "consumption": "Tu consumo, repostaje tras repostaje",
+      "costs": "Lo que te cuesta de verdad cada kilómetro",
+      "privacy": "Tus repostajes se quedan en tu teléfono, sin cuenta",
+      "addFirst": "Añadir mi primer repostaje",
+      "importProfile": "Ya tengo un perfil exportado"
     }
   },
   "history": {
@@ -349,6 +358,7 @@
       "open": "Abrir el mapa en pantalla completa",
       "averagePrice": "Precio medio",
       "lastFillUp": "Último repostaje"
-    }
+    },
+    "noFillUp": "Tus estadísticas aparecerán aquí después del primer repostaje."
   }
 }

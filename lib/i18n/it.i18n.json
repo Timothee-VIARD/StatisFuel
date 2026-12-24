@@ -138,7 +138,7 @@
   },
   "consumption": {
     "warningDeleteAll": "Vuoi davvero eliminare tutti i rifornimenti?",
-    "noData": "Nessun rifornimento trovato",
+    "noData": "I tuoi rifornimenti appariranno qui.",
     "totalPrice": "Prezzo totale",
     "volume": "Volume",
     "liters": "Litri",
@@ -210,6 +210,15 @@
       "remove": "Rimuovi la scheda",
       "expand": "Espandi a due colonne",
       "shrink": "Riduci a una colonna"
+    },
+    "welcome": {
+      "title": "Ti diamo il benvenuto!",
+      "text": "Annota ogni rifornimento, l'app calcola il resto.",
+      "consumption": "I tuoi consumi, rifornimento dopo rifornimento",
+      "costs": "Quanto ti costa davvero ogni chilometro",
+      "privacy": "I tuoi rifornimenti restano sul tuo telefono, senza account",
+      "addFirst": "Aggiungi il mio primo rifornimento",
+      "importProfile": "Ho già un profilo esportato"
     }
   },
   "history": {
@@ -349,6 +358,7 @@
       "open": "Apri la mappa a schermo intero",
       "averagePrice": "Prezzo medio",
       "lastFillUp": "Ultimo rifornimento"
-    }
+    },
+    "noFillUp": "Le tue statistiche appariranno qui dopo il primo rifornimento."
   }
 }

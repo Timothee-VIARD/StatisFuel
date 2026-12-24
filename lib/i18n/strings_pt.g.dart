@@ -114,7 +114,7 @@ class _TranslationsConsumptionPt implements TranslationsConsumptionFr {
 
 	// Translations
 	@override String get warningDeleteAll => 'Tem a certeza de que quer eliminar todos os abastecimentos?';
-	@override String get noData => 'Nenhum abastecimento encontrado';
+	@override String get noData => 'Os seus abastecimentos aparecerão aqui.';
 	@override String get totalPrice => 'Preço total';
 	@override String get volume => 'Volume';
 	@override String get liters => 'Litros';
@@ -156,6 +156,7 @@ class _TranslationsDashboardPt implements TranslationsDashboardFr {
 	@override String get info => 'Informação';
 	@override String comparedToAverage({required Object period}) => 'em relação à média ${period}';
 	@override late final _TranslationsDashboardEditPt edit = _TranslationsDashboardEditPt._(_root);
+	@override late final _TranslationsDashboardWelcomePt welcome = _TranslationsDashboardWelcomePt._(_root);
 }
 
 // Path: history
@@ -203,6 +204,7 @@ class _TranslationsStatisticsPt implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsBestWorstFillUpPt bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpPt._(_root);
 	@override late final _TranslationsStatisticsChartPt chart = _TranslationsStatisticsChartPt._(_root);
 	@override late final _TranslationsStatisticsStationsMapPt stationsMap = _TranslationsStatisticsStationsMapPt._(_root);
+	@override String get noFillUp => 'As suas estatísticas aparecerão aqui após o primeiro abastecimento.';
 }
 
 // Path: global.forms
@@ -381,6 +383,22 @@ class _TranslationsDashboardEditPt implements TranslationsDashboardEditFr {
 	@override String get remove => 'Remover o cartão';
 	@override String get expand => 'Expandir para duas colunas';
 	@override String get shrink => 'Reduzir para uma coluna';
+}
+
+// Path: dashboard.welcome
+class _TranslationsDashboardWelcomePt implements TranslationsDashboardWelcomeFr {
+	_TranslationsDashboardWelcomePt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Boas-vindas!';
+	@override String get text => 'Registe cada abastecimento, a app calcula o resto.';
+	@override String get consumption => 'O seu consumo, abastecimento após abastecimento';
+	@override String get costs => 'Quanto lhe custa realmente cada quilómetro';
+	@override String get privacy => 'Os seus abastecimentos ficam no seu telemóvel, sem conta';
+	@override String get addFirst => 'Adicionar o meu primeiro abastecimento';
+	@override String get importProfile => 'Já tenho um perfil exportado';
 }
 
 // Path: history.messages
@@ -863,7 +881,7 @@ extension on TranslationsPt {
 			'unit.litersPer100km' => 'L/100km',
 			'unit.fillUps' => 'abastecimentos',
 			'consumption.warningDeleteAll' => 'Tem a certeza de que quer eliminar todos os abastecimentos?',
-			'consumption.noData' => 'Nenhum abastecimento encontrado',
+			'consumption.noData' => 'Os seus abastecimentos aparecerão aqui.',
 			'consumption.totalPrice' => 'Preço total',
 			'consumption.volume' => 'Volume',
 			'consumption.liters' => 'Litros',
@@ -926,6 +944,13 @@ extension on TranslationsPt {
 			'dashboard.edit.remove' => 'Remover o cartão',
 			'dashboard.edit.expand' => 'Expandir para duas colunas',
 			'dashboard.edit.shrink' => 'Reduzir para uma coluna',
+			'dashboard.welcome.title' => 'Boas-vindas!',
+			'dashboard.welcome.text' => 'Registe cada abastecimento, a app calcula o resto.',
+			'dashboard.welcome.consumption' => 'O seu consumo, abastecimento após abastecimento',
+			'dashboard.welcome.costs' => 'Quanto lhe custa realmente cada quilómetro',
+			'dashboard.welcome.privacy' => 'Os seus abastecimentos ficam no seu telemóvel, sem conta',
+			'dashboard.welcome.addFirst' => 'Adicionar o meu primeiro abastecimento',
+			'dashboard.welcome.importProfile' => 'Já tenho um perfil exportado',
 			'history.title' => 'Histórico',
 			'history.messages.updated' => 'Abastecimento atualizado',
 			'history.messages.deleted' => 'Abastecimento eliminado',
@@ -1025,6 +1050,7 @@ extension on TranslationsPt {
 			'statistics.stationsMap.open' => 'Abrir o mapa em ecrã inteiro',
 			'statistics.stationsMap.averagePrice' => 'Preço médio',
 			'statistics.stationsMap.lastFillUp' => 'Último abastecimento',
+			'statistics.noFillUp' => 'As suas estatísticas aparecerão aqui após o primeiro abastecimento.',
 			_ => null,
 		};
 	}

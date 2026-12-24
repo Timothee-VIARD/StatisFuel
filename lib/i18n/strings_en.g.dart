@@ -114,7 +114,7 @@ class _TranslationsConsumptionEn implements TranslationsConsumptionFr {
 
 	// Translations
 	@override String get warningDeleteAll => 'Are you sure you want to delete all fill-ups?';
-	@override String get noData => 'No fill-ups found';
+	@override String get noData => 'Your fill-ups will appear here.';
 	@override String get totalPrice => 'Total price';
 	@override String get volume => 'Volume';
 	@override String get liters => 'Liters';
@@ -156,6 +156,7 @@ class _TranslationsDashboardEn implements TranslationsDashboardFr {
 	@override String get info => 'Information';
 	@override String comparedToAverage({required Object period}) => 'compared to the average ${period}';
 	@override late final _TranslationsDashboardEditEn edit = _TranslationsDashboardEditEn._(_root);
+	@override late final _TranslationsDashboardWelcomeEn welcome = _TranslationsDashboardWelcomeEn._(_root);
 }
 
 // Path: history
@@ -203,6 +204,7 @@ class _TranslationsStatisticsEn implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsBestWorstFillUpEn bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEn._(_root);
 	@override late final _TranslationsStatisticsChartEn chart = _TranslationsStatisticsChartEn._(_root);
 	@override late final _TranslationsStatisticsStationsMapEn stationsMap = _TranslationsStatisticsStationsMapEn._(_root);
+	@override String get noFillUp => 'Your statistics will appear here after your first fill-up.';
 }
 
 // Path: global.forms
@@ -381,6 +383,22 @@ class _TranslationsDashboardEditEn implements TranslationsDashboardEditFr {
 	@override String get remove => 'Remove the card';
 	@override String get expand => 'Expand to two columns';
 	@override String get shrink => 'Shrink to one column';
+}
+
+// Path: dashboard.welcome
+class _TranslationsDashboardWelcomeEn implements TranslationsDashboardWelcomeFr {
+	_TranslationsDashboardWelcomeEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Welcome!';
+	@override String get text => 'Log each fill-up, the app works out the rest.';
+	@override String get consumption => 'Your fuel consumption, fill-up after fill-up';
+	@override String get costs => 'What each kilometre really costs you';
+	@override String get privacy => 'Your fill-ups stay on your phone, no account needed';
+	@override String get addFirst => 'Add my first fill-up';
+	@override String get importProfile => 'I already have an exported profile';
 }
 
 // Path: history.messages
@@ -863,7 +881,7 @@ extension on TranslationsEn {
 			'unit.litersPer100km' => 'L/100km',
 			'unit.fillUps' => 'fill-ups',
 			'consumption.warningDeleteAll' => 'Are you sure you want to delete all fill-ups?',
-			'consumption.noData' => 'No fill-ups found',
+			'consumption.noData' => 'Your fill-ups will appear here.',
 			'consumption.totalPrice' => 'Total price',
 			'consumption.volume' => 'Volume',
 			'consumption.liters' => 'Liters',
@@ -926,6 +944,13 @@ extension on TranslationsEn {
 			'dashboard.edit.remove' => 'Remove the card',
 			'dashboard.edit.expand' => 'Expand to two columns',
 			'dashboard.edit.shrink' => 'Shrink to one column',
+			'dashboard.welcome.title' => 'Welcome!',
+			'dashboard.welcome.text' => 'Log each fill-up, the app works out the rest.',
+			'dashboard.welcome.consumption' => 'Your fuel consumption, fill-up after fill-up',
+			'dashboard.welcome.costs' => 'What each kilometre really costs you',
+			'dashboard.welcome.privacy' => 'Your fill-ups stay on your phone, no account needed',
+			'dashboard.welcome.addFirst' => 'Add my first fill-up',
+			'dashboard.welcome.importProfile' => 'I already have an exported profile',
 			'history.title' => 'History',
 			'history.messages.updated' => 'Fill-up updated',
 			'history.messages.deleted' => 'Fill-up deleted',
@@ -1025,6 +1050,7 @@ extension on TranslationsEn {
 			'statistics.stationsMap.open' => 'Open the map in full screen',
 			'statistics.stationsMap.averagePrice' => 'Average price',
 			'statistics.stationsMap.lastFillUp' => 'Last fill-up',
+			'statistics.noFillUp' => 'Your statistics will appear here after your first fill-up.',
 			_ => null,
 		};
 	}

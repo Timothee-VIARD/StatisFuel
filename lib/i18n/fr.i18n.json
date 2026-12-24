@@ -138,7 +138,7 @@
   },
   "consumption": {
     "warningDeleteAll": "Êtes-vous sûr de vouloir supprimer toutes les consommations ?",
-    "noData": "Aucune consommation trouvée",
+    "noData": "Vos pleins apparaîtront ici.",
     "totalPrice": "Prix total",
     "volume": "Volume",
     "liters": "Litres",
@@ -210,6 +210,15 @@
       "remove": "Retirer la carte",
       "expand": "Étendre à deux colonnes",
       "shrink": "Réduire à une colonne"
+    },
+    "welcome": {
+      "title": "Bienvenue !",
+      "text": "Notez chaque plein, l'app calcule le reste.",
+      "consumption": "Votre consommation, plein après plein",
+      "costs": "Ce que vous coûte vraiment chaque kilomètre",
+      "privacy": "Vos pleins restent sur votre téléphone, sans compte",
+      "addFirst": "Ajouter mon premier plein",
+      "importProfile": "J'ai déjà un profil exporté"
     }
   },
   "history": {
@@ -349,6 +358,7 @@
       "open": "Ouvrir la carte en plein écran",
       "averagePrice": "Prix moyen",
       "lastFillUp": "Dernier plein"
-    }
+    },
+    "noFillUp": "Vos statistiques apparaîtront ici dès votre premier plein."
   }
 }

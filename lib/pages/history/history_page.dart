@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/load_error.dart';
+import 'package:statisfuel/global/no_fill_up.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/filters/filter_bar.dart';
@@ -93,32 +94,18 @@ class HistoryView extends StatelessWidget {
                     onRetry: context.read<HistoryCubit>().loadConsumptions,
                   );
                 } else if (consumptions.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      spacing: AppConfig.spacing * 2,
-                      children: [
-                        Icon(
-                          Icons.local_gas_station,
-                          size: 64,
-                          color: Colors.grey[400],
-                        ),
-                        Text(
-                          state.consumptions.isEmpty
-                              ? t.consumption.noData
-                              : t.history.filters.noResults,
-                          style:
-                              const TextStyle(fontSize: 18, color: Colors.grey),
-                        ),
-                        if (state.consumptions.isNotEmpty)
-                          OutlinedButton(
+                  return NoFillUp(
+                    message: state.consumptions.isEmpty
+                        ? t.consumption.noData
+                        : t.history.filters.noResults,
+                    action: state.consumptions.isEmpty
+                        ? null
+                        : OutlinedButton(
                             onPressed: () => context
                                 .read<HistoryCubit>()
                                 .setFilter(const HistoryFilter()),
                             child: Text(t.history.filters.reset),
                           ),
-                      ],
-                    ),
                   );
                 } else {
                   return state.isCalendar

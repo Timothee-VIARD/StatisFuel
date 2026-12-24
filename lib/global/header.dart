@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:statisfuel/global/profile/data_settings.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
 import '../pages/settings/settings_page.dart';
 
 class HeaderSection extends StatelessWidget {
-  const HeaderSection({super.key});
+  /// The data was erased from the settings.
+  final VoidCallback onReset;
+
+  const HeaderSection({super.key, required this.onReset});
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +32,15 @@ class HeaderSection extends StatelessWidget {
         ),
         IconButton(
           tooltip: t.settings.title,
-          onPressed: () {
-            Navigator.of(context).push(
-              MaterialPageRoute(
+          onPressed: () async {
+            final result = await Navigator.of(context).push(
+              MaterialPageRoute<SettingsResult>(
                 builder: (context) => const SettingsPage(),
               ),
             );
+            if (result == SettingsResult.reset) {
+              onReset();
+            }
           },
           icon: const Icon(Icons.settings_outlined),
         ),

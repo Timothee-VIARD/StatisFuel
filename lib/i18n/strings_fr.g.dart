@@ -175,8 +175,8 @@ class TranslationsConsumptionFr {
 	/// fr: 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?'
 	String get warningDeleteAll => 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?';
 
-	/// fr: 'Aucune consommation trouvée'
-	String get noData => 'Aucune consommation trouvée';
+	/// fr: 'Vos pleins apparaîtront ici.'
+	String get noData => 'Vos pleins apparaîtront ici.';
 
 	/// fr: 'Prix total'
 	String get totalPrice => 'Prix total';
@@ -279,6 +279,7 @@ class TranslationsDashboardFr {
 	String comparedToAverage({required Object period}) => 'par rapport à la moyenne ${period}';
 
 	late final TranslationsDashboardEditFr edit = TranslationsDashboardEditFr._(_root);
+	late final TranslationsDashboardWelcomeFr welcome = TranslationsDashboardWelcomeFr._(_root);
 }
 
 // Path: history
@@ -345,6 +346,9 @@ class TranslationsStatisticsFr {
 	late final TranslationsStatisticsBestWorstFillUpFr bestWorstFillUp = TranslationsStatisticsBestWorstFillUpFr._(_root);
 	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
 	late final TranslationsStatisticsStationsMapFr stationsMap = TranslationsStatisticsStationsMapFr._(_root);
+
+	/// fr: 'Vos statistiques apparaîtront ici dès votre premier plein.'
+	String get noFillUp => 'Vos statistiques apparaîtront ici dès votre premier plein.';
 }
 
 // Path: global.forms
@@ -676,6 +680,36 @@ class TranslationsDashboardEditFr {
 
 	/// fr: 'Réduire à une colonne'
 	String get shrink => 'Réduire à une colonne';
+}
+
+// Path: dashboard.welcome
+class TranslationsDashboardWelcomeFr {
+	TranslationsDashboardWelcomeFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bienvenue !'
+	String get title => 'Bienvenue !';
+
+	/// fr: 'Notez chaque plein, l'app calcule le reste.'
+	String get text => 'Notez chaque plein, l\'app calcule le reste.';
+
+	/// fr: 'Votre consommation, plein après plein'
+	String get consumption => 'Votre consommation, plein après plein';
+
+	/// fr: 'Ce que vous coûte vraiment chaque kilomètre'
+	String get costs => 'Ce que vous coûte vraiment chaque kilomètre';
+
+	/// fr: 'Vos pleins restent sur votre téléphone, sans compte'
+	String get privacy => 'Vos pleins restent sur votre téléphone, sans compte';
+
+	/// fr: 'Ajouter mon premier plein'
+	String get addFirst => 'Ajouter mon premier plein';
+
+	/// fr: 'J'ai déjà un profil exporté'
+	String get importProfile => 'J\'ai déjà un profil exporté';
 }
 
 // Path: history.messages
@@ -1399,7 +1433,7 @@ extension on Translations {
 			'unit.litersPer100km' => 'L/100km',
 			'unit.fillUps' => 'pleins',
 			'consumption.warningDeleteAll' => 'Êtes-vous sûr de vouloir supprimer toutes les consommations ?',
-			'consumption.noData' => 'Aucune consommation trouvée',
+			'consumption.noData' => 'Vos pleins apparaîtront ici.',
 			'consumption.totalPrice' => 'Prix total',
 			'consumption.volume' => 'Volume',
 			'consumption.liters' => 'Litres',
@@ -1462,6 +1496,13 @@ extension on Translations {
 			'dashboard.edit.remove' => 'Retirer la carte',
 			'dashboard.edit.expand' => 'Étendre à deux colonnes',
 			'dashboard.edit.shrink' => 'Réduire à une colonne',
+			'dashboard.welcome.title' => 'Bienvenue !',
+			'dashboard.welcome.text' => 'Notez chaque plein, l\'app calcule le reste.',
+			'dashboard.welcome.consumption' => 'Votre consommation, plein après plein',
+			'dashboard.welcome.costs' => 'Ce que vous coûte vraiment chaque kilomètre',
+			'dashboard.welcome.privacy' => 'Vos pleins restent sur votre téléphone, sans compte',
+			'dashboard.welcome.addFirst' => 'Ajouter mon premier plein',
+			'dashboard.welcome.importProfile' => 'J\'ai déjà un profil exporté',
 			'history.title' => 'Historique',
 			'history.messages.updated' => 'Plein modifié',
 			'history.messages.deleted' => 'Plein supprimé',
@@ -1561,6 +1602,7 @@ extension on Translations {
 			'statistics.stationsMap.open' => 'Ouvrir la carte en plein écran',
 			'statistics.stationsMap.averagePrice' => 'Prix moyen',
 			'statistics.stationsMap.lastFillUp' => 'Dernier plein',
+			'statistics.noFillUp' => 'Vos statistiques apparaîtront ici dès votre premier plein.',
 			_ => null,
 		};
 	}

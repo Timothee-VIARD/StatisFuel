@@ -11,6 +11,7 @@ import 'package:statisfuel/pages/dashboard/edit_panel.dart';
 import 'package:statisfuel/pages/dashboard/state/cubit.dart';
 import 'package:statisfuel/pages/dashboard/state/state.dart';
 import 'package:statisfuel/pages/dashboard/stats_card.dart';
+import 'package:statisfuel/pages/dashboard/welcome_view.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
@@ -94,6 +95,16 @@ class _DashboardViewState extends State<DashboardView> {
         cubit.state.hasLoadError,
       ),
     );
+    final (isLoading, hasNoFillUp) = context.select(
+      (DashboardCubit cubit) =>
+          (cubit.state.isLoading, cubit.state.hasNoFillUp),
+    );
+    if (hasNoFillUp) {
+      return const SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: AppConfig.padding * 3),
+        child: WelcomeView(),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppConfig.padding * 3),
       child: SingleChildScrollView(
@@ -138,7 +149,8 @@ class _DashboardViewState extends State<DashboardView> {
             else if (hasLoadError)
               // The metrics would be missing, or out of date.
               LoadError(onRetry: context.read<DashboardCubit>().getStats)
-            else ...[
+            // Not before knowing if the welcome message replaces them.
+            else if (!isLoading) ...[
               if (cards.isEmpty && cardsLoaded) _buildEmptyMessage(context),
               for (final row in dashboardRows(cards)) _buildRow(context, row),
             ],

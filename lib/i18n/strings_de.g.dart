@@ -114,7 +114,7 @@ class _TranslationsConsumptionDe implements TranslationsConsumptionFr {
 
 	// Translations
 	@override String get warningDeleteAll => 'Möchten Sie wirklich alle Tankfüllungen löschen?';
-	@override String get noData => 'Keine Tankfüllungen gefunden';
+	@override String get noData => 'Ihre Tankfüllungen erscheinen hier.';
 	@override String get totalPrice => 'Gesamtpreis';
 	@override String get volume => 'Menge';
 	@override String get liters => 'Liter';
@@ -156,6 +156,7 @@ class _TranslationsDashboardDe implements TranslationsDashboardFr {
 	@override String get info => 'Information';
 	@override String comparedToAverage({required Object period}) => 'im Vergleich zum Durchschnitt ${period}';
 	@override late final _TranslationsDashboardEditDe edit = _TranslationsDashboardEditDe._(_root);
+	@override late final _TranslationsDashboardWelcomeDe welcome = _TranslationsDashboardWelcomeDe._(_root);
 }
 
 // Path: history
@@ -203,6 +204,7 @@ class _TranslationsStatisticsDe implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsBestWorstFillUpDe bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpDe._(_root);
 	@override late final _TranslationsStatisticsChartDe chart = _TranslationsStatisticsChartDe._(_root);
 	@override late final _TranslationsStatisticsStationsMapDe stationsMap = _TranslationsStatisticsStationsMapDe._(_root);
+	@override String get noFillUp => 'Ihre Statistiken erscheinen hier nach der ersten Tankfüllung.';
 }
 
 // Path: global.forms
@@ -381,6 +383,22 @@ class _TranslationsDashboardEditDe implements TranslationsDashboardEditFr {
 	@override String get remove => 'Karte entfernen';
 	@override String get expand => 'Auf zwei Spalten vergrößern';
 	@override String get shrink => 'Auf eine Spalte verkleinern';
+}
+
+// Path: dashboard.welcome
+class _TranslationsDashboardWelcomeDe implements TranslationsDashboardWelcomeFr {
+	_TranslationsDashboardWelcomeDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Willkommen!';
+	@override String get text => 'Notieren Sie jede Tankfüllung, die App berechnet den Rest.';
+	@override String get consumption => 'Ihr Verbrauch, Tankfüllung für Tankfüllung';
+	@override String get costs => 'Was Sie jeder Kilometer wirklich kostet';
+	@override String get privacy => 'Ihre Tankfüllungen bleiben auf Ihrem Telefon, ohne Konto';
+	@override String get addFirst => 'Erste Tankfüllung hinzufügen';
+	@override String get importProfile => 'Ich habe bereits ein exportiertes Profil';
 }
 
 // Path: history.messages
@@ -863,7 +881,7 @@ extension on TranslationsDe {
 			'unit.litersPer100km' => 'L/100km',
 			'unit.fillUps' => 'Tankfüllungen',
 			'consumption.warningDeleteAll' => 'Möchten Sie wirklich alle Tankfüllungen löschen?',
-			'consumption.noData' => 'Keine Tankfüllungen gefunden',
+			'consumption.noData' => 'Ihre Tankfüllungen erscheinen hier.',
 			'consumption.totalPrice' => 'Gesamtpreis',
 			'consumption.volume' => 'Menge',
 			'consumption.liters' => 'Liter',
@@ -926,6 +944,13 @@ extension on TranslationsDe {
 			'dashboard.edit.remove' => 'Karte entfernen',
 			'dashboard.edit.expand' => 'Auf zwei Spalten vergrößern',
 			'dashboard.edit.shrink' => 'Auf eine Spalte verkleinern',
+			'dashboard.welcome.title' => 'Willkommen!',
+			'dashboard.welcome.text' => 'Notieren Sie jede Tankfüllung, die App berechnet den Rest.',
+			'dashboard.welcome.consumption' => 'Ihr Verbrauch, Tankfüllung für Tankfüllung',
+			'dashboard.welcome.costs' => 'Was Sie jeder Kilometer wirklich kostet',
+			'dashboard.welcome.privacy' => 'Ihre Tankfüllungen bleiben auf Ihrem Telefon, ohne Konto',
+			'dashboard.welcome.addFirst' => 'Erste Tankfüllung hinzufügen',
+			'dashboard.welcome.importProfile' => 'Ich habe bereits ein exportiertes Profil',
 			'history.title' => 'Verlauf',
 			'history.messages.updated' => 'Tankfüllung aktualisiert',
 			'history.messages.deleted' => 'Tankfüllung gelöscht',
@@ -1025,6 +1050,7 @@ extension on TranslationsDe {
 			'statistics.stationsMap.open' => 'Karte im Vollbild öffnen',
 			'statistics.stationsMap.averagePrice' => 'Durchschnittspreis',
 			'statistics.stationsMap.lastFillUp' => 'Letzte Füllung',
+			'statistics.noFillUp' => 'Ihre Statistiken erscheinen hier nach der ersten Tankfüllung.',
 			_ => null,
 		};
 	}

@@ -138,7 +138,7 @@
   },
   "consumption": {
     "warningDeleteAll": "Are you sure you want to delete all fill-ups?",
-    "noData": "No fill-ups found",
+    "noData": "Your fill-ups will appear here.",
     "totalPrice": "Total price",
     "volume": "Volume",
     "liters": "Liters",
@@ -210,6 +210,15 @@
       "remove": "Remove the card",
       "expand": "Expand to two columns",
       "shrink": "Shrink to one column"
+    },
+    "welcome": {
+      "title": "Welcome!",
+      "text": "Log each fill-up, the app works out the rest.",
+      "consumption": "Your fuel consumption, fill-up after fill-up",
+      "costs": "What each kilometre really costs you",
+      "privacy": "Your fill-ups stay on your phone, no account needed",
+      "addFirst": "Add my first fill-up",
+      "importProfile": "I already have an exported profile"
     }
   },
   "history": {
@@ -349,6 +358,7 @@
       "open": "Open the map in full screen",
       "averagePrice": "Average price",
       "lastFillUp": "Last fill-up"
-    }
+    },
+    "noFillUp": "Your statistics will appear here after your first fill-up."
   }
 }

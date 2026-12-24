@@ -138,7 +138,7 @@
   },
   "consumption": {
     "warningDeleteAll": "Tem a certeza de que quer eliminar todos os abastecimentos?",
-    "noData": "Nenhum abastecimento encontrado",
+    "noData": "Os seus abastecimentos aparecerão aqui.",
     "totalPrice": "Preço total",
     "volume": "Volume",
     "liters": "Litros",
@@ -210,6 +210,15 @@
       "remove": "Remover o cartão",
       "expand": "Expandir para duas colunas",
       "shrink": "Reduzir para uma coluna"
+    },
+    "welcome": {
+      "title": "Boas-vindas!",
+      "text": "Registe cada abastecimento, a app calcula o resto.",
+      "consumption": "O seu consumo, abastecimento após abastecimento",
+      "costs": "Quanto lhe custa realmente cada quilómetro",
+      "privacy": "Os seus abastecimentos ficam no seu telemóvel, sem conta",
+      "addFirst": "Adicionar o meu primeiro abastecimento",
+      "importProfile": "Já tenho um perfil exportado"
     }
   },
   "history": {
@@ -349,6 +358,7 @@
       "open": "Abrir o mapa em ecrã inteiro",
       "averagePrice": "Preço médio",
       "lastFillUp": "Último abastecimento"
-    }
+    },
+    "noFillUp": "As suas estatísticas aparecerão aqui após o primeiro abastecimento."
   }
 }

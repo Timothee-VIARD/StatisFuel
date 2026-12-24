@@ -6,13 +6,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/fill_up_form/fill_up_calculator.dart';
 import 'package:statisfuel/global/profile/profile.dart';
 import 'package:statisfuel/global/profile/profile_files.dart';
 import 'package:statisfuel/global/theme/cubit/theme_cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
+import 'package:statisfuel/pages/dashboard/welcome_view.dart';
+import 'package:statisfuel/pages/settings/settings_page.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 import 'package:statisfuel/theme/app_theme_config.dart';
 
+import 'fill_up_form_test.dart' show mockGeolocator;
 import 'widget_test.dart' show prepareApp, pumpApp;
 
 class MemoryRepository implements ConsumptionRepository {
@@ -36,6 +40,10 @@ class MemoryRepository implements ConsumptionRepository {
   @override
   Future<void> replaceAllConsumptions(List<Consumption> consumptions) async =>
       data = consumptions;
+
+  @override
+  Future<void> createConsumption(Consumption consumption) async =>
+      data = [consumption, ...data];
 
   @override
   Future<void> deleteAllConsumptions() async => data = [];
@@ -207,7 +215,12 @@ void main() {
       expect(theme.state.mode, AppThemeMode.system);
       // The phone of the tests is in English.
       expect(t.settings.title, 'Settings');
+      // As at the first launch.
+      expect(find.byType(SettingsPage), findsNothing);
+      expect(find.byType(WelcomeView), findsOneWidget);
       await finish(tester);
+      await tester.tap(find.byTooltip(t.settings.title));
+      await tester.pumpAndSettle();
 
       await tapTile(tester, t.settings.data.importProfile);
       await tester.tap(find.text(t.settings.data.replace));
@@ -217,6 +230,78 @@ void main() {
       expect(theme.state.mode, AppThemeMode.dark);
       expect(t.settings.title, 'Paramètres');
       await finish(tester);
+    });
+
+    testWidgets('a reset from another page shows the welcome message',
+        (tester) async {
+      await pumpApp(tester);
+      await tester.tap(find.text(t.history.title));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(t.settings.title));
+      await tester.pumpAndSettle();
+      await tapTile(tester, t.settings.data.reset);
+      await tester.tap(find.text(t.settings.data.resetAction));
+      await tester.pumpAndSettle();
+      expect(find.byType(WelcomeView), findsOneWidget);
+      await finish(tester);
+
+      // The other pages say what will be there.
+      await tester.tap(find.text(t.statistics.title));
+      await tester.pumpAndSettle();
+      expect(find.text(t.statistics.noFillUp), findsOneWidget);
+      await tester.tap(find.text(t.history.title));
+      await tester.pumpAndSettle();
+      expect(find.text(t.consumption.noData), findsOneWidget);
+    });
+
+    testWidgets('the welcome message imports a profile', (tester) async {
+      repository.data.clear();
+      files.content = profile(preferences: {'language': 'fr'}).encode();
+      await pumpApp(tester);
+      final button = find.text(t.dashboard.welcome.importProfile);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(repository.data, isNotEmpty);
+      expect(find.byType(WelcomeView), findsNothing);
+      await finish(tester);
+    });
+
+    testWidgets('the first fill-up replaces the welcome message',
+        (tester) async {
+      mockGeolocator((_) async => 0);
+      repository.data.clear();
+      await pumpApp(tester);
+      final button = find.text(t.dashboard.welcome.addFirst);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey(FillUpField.liters)),
+        '40',
+      );
+      await tester.pump();
+      await tester.tap(find.text(t.statistics.chart.save));
+      await tester.pumpAndSettle();
+      expect(repository.data, hasLength(1));
+      expect(find.byType(WelcomeView), findsNothing);
+      expect(find.text(t.dashboard.title), findsWidgets);
+    });
+
+    testWidgets('the welcome message fits a phone in every language',
+        (tester) async {
+      repository.data.clear();
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final region = await pumpApp(tester);
+      for (final language in AppLocale.values) {
+        await region.setLanguage(language);
+        await tester.pumpAndSettle();
+        expect(find.byType(WelcomeView), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: language.name);
+      }
     });
 
     testWidgets('the pages show the imported fill-ups', (tester) async {

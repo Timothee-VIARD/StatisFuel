@@ -114,7 +114,7 @@ class _TranslationsConsumptionIt implements TranslationsConsumptionFr {
 
 	// Translations
 	@override String get warningDeleteAll => 'Vuoi davvero eliminare tutti i rifornimenti?';
-	@override String get noData => 'Nessun rifornimento trovato';
+	@override String get noData => 'I tuoi rifornimenti appariranno qui.';
 	@override String get totalPrice => 'Prezzo totale';
 	@override String get volume => 'Volume';
 	@override String get liters => 'Litri';
@@ -156,6 +156,7 @@ class _TranslationsDashboardIt implements TranslationsDashboardFr {
 	@override String get info => 'Informazioni';
 	@override String comparedToAverage({required Object period}) => 'rispetto alla media ${period}';
 	@override late final _TranslationsDashboardEditIt edit = _TranslationsDashboardEditIt._(_root);
+	@override late final _TranslationsDashboardWelcomeIt welcome = _TranslationsDashboardWelcomeIt._(_root);
 }
 
 // Path: history
@@ -203,6 +204,7 @@ class _TranslationsStatisticsIt implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsBestWorstFillUpIt bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpIt._(_root);
 	@override late final _TranslationsStatisticsChartIt chart = _TranslationsStatisticsChartIt._(_root);
 	@override late final _TranslationsStatisticsStationsMapIt stationsMap = _TranslationsStatisticsStationsMapIt._(_root);
+	@override String get noFillUp => 'Le tue statistiche appariranno qui dopo il primo rifornimento.';
 }
 
 // Path: global.forms
@@ -381,6 +383,22 @@ class _TranslationsDashboardEditIt implements TranslationsDashboardEditFr {
 	@override String get remove => 'Rimuovi la scheda';
 	@override String get expand => 'Espandi a due colonne';
 	@override String get shrink => 'Riduci a una colonna';
+}
+
+// Path: dashboard.welcome
+class _TranslationsDashboardWelcomeIt implements TranslationsDashboardWelcomeFr {
+	_TranslationsDashboardWelcomeIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ti diamo il benvenuto!';
+	@override String get text => 'Annota ogni rifornimento, l\'app calcola il resto.';
+	@override String get consumption => 'I tuoi consumi, rifornimento dopo rifornimento';
+	@override String get costs => 'Quanto ti costa davvero ogni chilometro';
+	@override String get privacy => 'I tuoi rifornimenti restano sul tuo telefono, senza account';
+	@override String get addFirst => 'Aggiungi il mio primo rifornimento';
+	@override String get importProfile => 'Ho già un profilo esportato';
 }
 
 // Path: history.messages
@@ -863,7 +881,7 @@ extension on TranslationsIt {
 			'unit.litersPer100km' => 'L/100km',
 			'unit.fillUps' => 'rifornimenti',
 			'consumption.warningDeleteAll' => 'Vuoi davvero eliminare tutti i rifornimenti?',
-			'consumption.noData' => 'Nessun rifornimento trovato',
+			'consumption.noData' => 'I tuoi rifornimenti appariranno qui.',
 			'consumption.totalPrice' => 'Prezzo totale',
 			'consumption.volume' => 'Volume',
 			'consumption.liters' => 'Litri',
@@ -926,6 +944,13 @@ extension on TranslationsIt {
 			'dashboard.edit.remove' => 'Rimuovi la scheda',
 			'dashboard.edit.expand' => 'Espandi a due colonne',
 			'dashboard.edit.shrink' => 'Riduci a una colonna',
+			'dashboard.welcome.title' => 'Ti diamo il benvenuto!',
+			'dashboard.welcome.text' => 'Annota ogni rifornimento, l\'app calcola il resto.',
+			'dashboard.welcome.consumption' => 'I tuoi consumi, rifornimento dopo rifornimento',
+			'dashboard.welcome.costs' => 'Quanto ti costa davvero ogni chilometro',
+			'dashboard.welcome.privacy' => 'I tuoi rifornimenti restano sul tuo telefono, senza account',
+			'dashboard.welcome.addFirst' => 'Aggiungi il mio primo rifornimento',
+			'dashboard.welcome.importProfile' => 'Ho già un profilo esportato',
 			'history.title' => 'Cronologia',
 			'history.messages.updated' => 'Rifornimento aggiornato',
 			'history.messages.deleted' => 'Rifornimento eliminato',
@@ -1025,6 +1050,7 @@ extension on TranslationsIt {
 			'statistics.stationsMap.open' => 'Apri la mappa a schermo intero',
 			'statistics.stationsMap.averagePrice' => 'Prezzo medio',
 			'statistics.stationsMap.lastFillUp' => 'Ultimo rifornimento',
+			'statistics.noFillUp' => 'Le tue statistiche appariranno qui dopo il primo rifornimento.',
 			_ => null,
 		};
 	}

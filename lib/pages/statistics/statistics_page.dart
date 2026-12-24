@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/edit_menu.dart';
 import 'package:statisfuel/global/load_error.dart';
+import 'package:statisfuel/global/no_fill_up.dart';
 import 'package:statisfuel/global/period/period_selector.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/statistics/cards/best_worst_fill_up_card.dart';
@@ -81,6 +82,12 @@ class StatisticsPage extends StatelessWidget {
     final cubit = context.read<StatisticsCubit>();
     if (state.hasLoadError) {
       return LoadError(onRetry: cubit.loadConsumptions);
+    }
+    if (state.consumptions.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: AppConfig.padding * 15),
+        child: NoFillUp(message: t.statistics.noFillUp),
+      );
     }
     final now = DateTime.now();
     final from = state.period.startDate(now);

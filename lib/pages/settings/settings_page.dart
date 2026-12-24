@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:statisfuel/global/profile/data_settings.dart';
 import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/global/region/widgets/region_settings.dart';
 import 'package:statisfuel/global/theme/widgets/theme_switcher.dart';
@@ -30,6 +31,9 @@ class SettingsPage extends StatelessWidget {
               const SizedBox(height: AppConfig.spacing * 4),
               _sectionTitle(context, t.settings.region),
               const RegionSettings(),
+              const SizedBox(height: AppConfig.spacing * 4),
+              _sectionTitle(context, t.settings.data.title),
+              const DataSettings(),
             ],
           ),
         ),

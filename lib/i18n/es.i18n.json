@@ -25,11 +25,8 @@
     "confirm": "Confirmar",
     "delete": "Eliminar",
     "deleteAll": "Eliminar todo",
-    "updateAll": "Actualizar todo",
     "yes": "Sí",
     "no": "No",
-    "exportToCSV": "Exportar a CSV",
-    "importFromCSV": "Importar desde CSV",
     "csv": {
       "saveTitle": "Guardar el archivo CSV",
       "exportCancelled": "Exportación cancelada",
@@ -53,7 +50,31 @@
     "automaticValue": "Automático ($value)",
     "languageHint": "Automático: idioma del teléfono.",
     "dateFormatHint": "Automático: sigue el idioma.",
-    "currencyHint": "Automático: sigue la región del teléfono. Los importes ya introducidos no se convierten."
+    "currencyHint": "Automático: sigue la región del teléfono. Los importes ya introducidos no se convierten.",
+    "data": {
+      "title": "Datos",
+      "exportProfile": "Exportar el perfil completo",
+      "exportProfileHint": "Repostajes, bloques y ajustes, para recuperarlo todo tras una reinstalación.",
+      "importProfile": "Importar un perfil",
+      "importProfileHint": "Sustituye todos los datos actuales.",
+      "exportFillUps": "Exportar los repostajes",
+      "exportFillUpsHint": "Archivo CSV, legible en una hoja de cálculo.",
+      "importFillUps": "Importar repostajes",
+      "importFillUpsHint": "Añade los repostajes de un archivo CSV a los de la app.",
+      "deleteFillUps": "Eliminar todos los repostajes",
+      "deleteFillUpsHint": "Conserva los bloques y los ajustes.",
+      "reset": "Restablecer la aplicación",
+      "resetHint": "Borra los repostajes, los bloques y los ajustes.",
+      "importConfirm": "Perfil del $date, con $count repostajes. Sustituirá tus datos actuales: $current repostajes, bloques y ajustes.",
+      "replace": "Sustituir",
+      "resetConfirm": "¿Borrar definitivamente todos tus repostajes, bloques y ajustes? Recuerda exportar antes tu perfil.",
+      "resetAction": "Restablecer",
+      "profileExported": "Perfil exportado",
+      "profileImported": "Perfil importado",
+      "resetDone": "Aplicación restablecida",
+      "invalidProfile": "Este archivo no es un perfil de StatisFuel válido.",
+      "newerProfile": "Este perfil procede de una versión más reciente: actualiza la app."
+    }
   },
   "unit": {
     "distance": "km",
@@ -135,7 +156,6 @@
     "messages": {
       "updated": "Repostaje actualizado",
       "deleted": "Repostaje eliminado",
-      "updatedAll": "Todos los repostajes actualizados",
       "deletedAll": "Todos los repostajes eliminados",
       "exported": "Exportación CSV completada",
       "imported": "Importación CSV completada"

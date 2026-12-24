@@ -62,11 +62,8 @@ class _TranslationsGlobalDe implements TranslationsGlobalFr {
 	@override String get confirm => 'Bestätigen';
 	@override String get delete => 'Löschen';
 	@override String get deleteAll => 'Alles löschen';
-	@override String get updateAll => 'Alles aktualisieren';
 	@override String get yes => 'Ja';
 	@override String get no => 'Nein';
-	@override String get exportToCSV => 'Als CSV exportieren';
-	@override String get importFromCSV => 'Aus CSV importieren';
 	@override late final _TranslationsGlobalCsvDe csv = _TranslationsGlobalCsvDe._(_root);
 }
 
@@ -90,6 +87,7 @@ class _TranslationsSettingsDe implements TranslationsSettingsFr {
 	@override String get languageHint => 'Automatisch: Sprache des Telefons.';
 	@override String get dateFormatHint => 'Automatisch: folgt der Sprache.';
 	@override String get currencyHint => 'Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet.';
+	@override late final _TranslationsSettingsDataDe data = _TranslationsSettingsDataDe._(_root);
 }
 
 // Path: unit
@@ -267,6 +265,37 @@ class _TranslationsSettingsThemesDe implements TranslationsSettingsThemesFr {
 	@override String get dark => 'Dunkel';
 }
 
+// Path: settings.data
+class _TranslationsSettingsDataDe implements TranslationsSettingsDataFr {
+	_TranslationsSettingsDataDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Daten';
+	@override String get exportProfile => 'Vollständiges Profil exportieren';
+	@override String get exportProfileHint => 'Tankfüllungen, Kacheln und Einstellungen, um nach einer Neuinstallation alles wiederzufinden.';
+	@override String get importProfile => 'Profil importieren';
+	@override String get importProfileHint => 'Ersetzt alle aktuellen Daten.';
+	@override String get exportFillUps => 'Tankfüllungen exportieren';
+	@override String get exportFillUpsHint => 'CSV-Datei, lesbar in einer Tabellenkalkulation.';
+	@override String get importFillUps => 'Tankfüllungen importieren';
+	@override String get importFillUpsHint => 'Fügt die Tankfüllungen einer CSV-Datei zu denen der App hinzu.';
+	@override String get deleteFillUps => 'Alle Tankfüllungen löschen';
+	@override String get deleteFillUpsHint => 'Kacheln und Einstellungen bleiben erhalten.';
+	@override String get reset => 'App zurücksetzen';
+	@override String get resetHint => 'Löscht Tankfüllungen, Kacheln und Einstellungen.';
+	@override String importConfirm({required Object date, required Object count, required Object current}) => 'Profil vom ${date} mit ${count} Tankfüllungen. Es ersetzt Ihre aktuellen Daten: ${current} Tankfüllungen, Kacheln und Einstellungen.';
+	@override String get replace => 'Ersetzen';
+	@override String get resetConfirm => 'Alle Tankfüllungen, Kacheln und Einstellungen endgültig löschen? Exportieren Sie am besten vorher Ihr Profil.';
+	@override String get resetAction => 'Zurücksetzen';
+	@override String get profileExported => 'Profil exportiert';
+	@override String get profileImported => 'Profil importiert';
+	@override String get resetDone => 'App zurückgesetzt';
+	@override String get invalidProfile => 'Diese Datei ist kein gültiges StatisFuel-Profil.';
+	@override String get newerProfile => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.';
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlaceDe implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlaceDe._(this._root);
@@ -331,7 +360,6 @@ class _TranslationsHistoryMessagesDe implements TranslationsHistoryMessagesFr {
 	// Translations
 	@override String get updated => 'Tankfüllung aktualisiert';
 	@override String get deleted => 'Tankfüllung gelöscht';
-	@override String get updatedAll => 'Alle Tankfüllungen aktualisiert';
 	@override String get deletedAll => 'Alle Tankfüllungen gelöscht';
 	@override String get exported => 'CSV-Export abgeschlossen';
 	@override String get imported => 'CSV-Import abgeschlossen';
@@ -569,11 +597,8 @@ extension on TranslationsDe {
 			'global.confirm' => 'Bestätigen',
 			'global.delete' => 'Löschen',
 			'global.deleteAll' => 'Alles löschen',
-			'global.updateAll' => 'Alles aktualisieren',
 			'global.yes' => 'Ja',
 			'global.no' => 'Nein',
-			'global.exportToCSV' => 'Als CSV exportieren',
-			'global.importFromCSV' => 'Aus CSV importieren',
 			'global.csv.saveTitle' => 'CSV-Datei speichern',
 			'global.csv.exportCancelled' => 'Export abgebrochen',
 			'global.csv.importCancelled' => 'Keine Datei ausgewählt',
@@ -592,6 +617,28 @@ extension on TranslationsDe {
 			'settings.languageHint' => 'Automatisch: Sprache des Telefons.',
 			'settings.dateFormatHint' => 'Automatisch: folgt der Sprache.',
 			'settings.currencyHint' => 'Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet.',
+			'settings.data.title' => 'Daten',
+			'settings.data.exportProfile' => 'Vollständiges Profil exportieren',
+			'settings.data.exportProfileHint' => 'Tankfüllungen, Kacheln und Einstellungen, um nach einer Neuinstallation alles wiederzufinden.',
+			'settings.data.importProfile' => 'Profil importieren',
+			'settings.data.importProfileHint' => 'Ersetzt alle aktuellen Daten.',
+			'settings.data.exportFillUps' => 'Tankfüllungen exportieren',
+			'settings.data.exportFillUpsHint' => 'CSV-Datei, lesbar in einer Tabellenkalkulation.',
+			'settings.data.importFillUps' => 'Tankfüllungen importieren',
+			'settings.data.importFillUpsHint' => 'Fügt die Tankfüllungen einer CSV-Datei zu denen der App hinzu.',
+			'settings.data.deleteFillUps' => 'Alle Tankfüllungen löschen',
+			'settings.data.deleteFillUpsHint' => 'Kacheln und Einstellungen bleiben erhalten.',
+			'settings.data.reset' => 'App zurücksetzen',
+			'settings.data.resetHint' => 'Löscht Tankfüllungen, Kacheln und Einstellungen.',
+			'settings.data.importConfirm' => ({required Object date, required Object count, required Object current}) => 'Profil vom ${date} mit ${count} Tankfüllungen. Es ersetzt Ihre aktuellen Daten: ${current} Tankfüllungen, Kacheln und Einstellungen.',
+			'settings.data.replace' => 'Ersetzen',
+			'settings.data.resetConfirm' => 'Alle Tankfüllungen, Kacheln und Einstellungen endgültig löschen? Exportieren Sie am besten vorher Ihr Profil.',
+			'settings.data.resetAction' => 'Zurücksetzen',
+			'settings.data.profileExported' => 'Profil exportiert',
+			'settings.data.profileImported' => 'Profil importiert',
+			'settings.data.resetDone' => 'App zurückgesetzt',
+			'settings.data.invalidProfile' => 'Diese Datei ist kein gültiges StatisFuel-Profil.',
+			'settings.data.newerProfile' => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -658,7 +705,6 @@ extension on TranslationsDe {
 			'history.title' => 'Verlauf',
 			'history.messages.updated' => 'Tankfüllung aktualisiert',
 			'history.messages.deleted' => 'Tankfüllung gelöscht',
-			'history.messages.updatedAll' => 'Alle Tankfüllungen aktualisiert',
 			'history.messages.deletedAll' => 'Alle Tankfüllungen gelöscht',
 			'history.messages.exported' => 'CSV-Export abgeschlossen',
 			'history.messages.imported' => 'CSV-Import abgeschlossen',

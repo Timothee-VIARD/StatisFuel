@@ -25,11 +25,8 @@
     "confirm": "Confirmer",
     "delete": "Supprimer",
     "deleteAll": "Tout supprimer",
-    "updateAll": "Tout mettre à jour",
     "yes": "Oui",
     "no": "Non",
-    "exportToCSV": "Exporter en CSV",
-    "importFromCSV": "Importer depuis CSV",
     "csv": {
       "saveTitle": "Enregistrer le fichier CSV",
       "exportCancelled": "Export annulé",
@@ -53,7 +50,31 @@
     "automaticValue": "Automatique ($value)",
     "languageHint": "Automatique : langue du téléphone.",
     "dateFormatHint": "Automatique : suit la langue.",
-    "currencyHint": "Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis."
+    "currencyHint": "Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.",
+    "data": {
+      "title": "Données",
+      "exportProfile": "Exporter le profil complet",
+      "exportProfileHint": "Pleins, tuiles et réglages, pour tout retrouver après une réinstallation.",
+      "importProfile": "Importer un profil",
+      "importProfileHint": "Remplace toutes les données actuelles.",
+      "exportFillUps": "Exporter les pleins",
+      "exportFillUpsHint": "Fichier CSV, lisible dans un tableur.",
+      "importFillUps": "Importer des pleins",
+      "importFillUpsHint": "Ajoute les pleins d'un fichier CSV à ceux de l'app.",
+      "deleteFillUps": "Supprimer tous les pleins",
+      "deleteFillUpsHint": "Garde les tuiles et les réglages.",
+      "reset": "Réinitialiser l'application",
+      "resetHint": "Efface les pleins, les tuiles et les réglages.",
+      "importConfirm": "Profil du $date, avec $count pleins. Il remplacera vos données actuelles : $current pleins, tuiles et réglages.",
+      "replace": "Remplacer",
+      "resetConfirm": "Effacer définitivement tous vos pleins, vos tuiles et vos réglages ? Pensez à exporter votre profil avant.",
+      "resetAction": "Réinitialiser",
+      "profileExported": "Profil exporté",
+      "profileImported": "Profil importé",
+      "resetDone": "Application réinitialisée",
+      "invalidProfile": "Ce fichier n'est pas un profil StatisFuel valide.",
+      "newerProfile": "Ce profil vient d'une version plus récente : mettez l'app à jour."
+    }
   },
   "unit": {
     "distance": "km",
@@ -135,7 +156,6 @@
     "messages": {
       "updated": "Plein modifié",
       "deleted": "Plein supprimé",
-      "updatedAll": "Tous les pleins ont été mis à jour",
       "deletedAll": "Tous les pleins ont été supprimés",
       "exported": "Export CSV terminé",
       "imported": "Import CSV terminé"

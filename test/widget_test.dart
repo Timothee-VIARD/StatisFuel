@@ -7,6 +7,7 @@ import 'package:get_it/get_it.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/profile/profile_files.dart';
 import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
@@ -58,25 +59,28 @@ Future<RegionCubit> pumpApp(WidgetTester tester) async {
   return region;
 }
 
+/// Fonts and dates of the app: the default test font is much wider.
+Future<void> prepareApp() async {
+  await initializeDateFormatting();
+  final font = ByteData.sublistView(
+    File('assets/fonts/Roboto-Bold.ttf').readAsBytesSync(),
+  );
+  for (final family in [
+    'Roboto',
+    'Roboto Medium',
+    'MPLUSRounded1c',
+    'Roboto Slab',
+  ]) {
+    await (FontLoader(family)..addFont(Future.value(font))).load();
+  }
+}
+
 void main() {
-  // The default test font is much wider than the font of the app.
-  setUpAll(() async {
-    await initializeDateFormatting();
-    final font = ByteData.sublistView(
-      File('assets/fonts/Roboto-Bold.ttf').readAsBytesSync(),
-    );
-    for (final family in [
-      'Roboto',
-      'Roboto Medium',
-      'MPLUSRounded1c',
-      'Roboto Slab',
-    ]) {
-      await (FontLoader(family)..addFont(Future.value(font))).load();
-    }
-  });
+  setUpAll(prepareApp);
   setUp(() {
     SharedPreferences.setMockInitialValues({'language': 'fr'});
     GetIt.I.registerSingleton<ConsumptionRepository>(FakeRepository());
+    GetIt.I.registerSingleton<ProfileFiles>(ProfileFiles());
   });
   tearDown(() {
     LocaleSettings.setLocaleSync(AppLocale.fr);

@@ -62,11 +62,8 @@ class _TranslationsGlobalEs implements TranslationsGlobalFr {
 	@override String get confirm => 'Confirmar';
 	@override String get delete => 'Eliminar';
 	@override String get deleteAll => 'Eliminar todo';
-	@override String get updateAll => 'Actualizar todo';
 	@override String get yes => 'Sí';
 	@override String get no => 'No';
-	@override String get exportToCSV => 'Exportar a CSV';
-	@override String get importFromCSV => 'Importar desde CSV';
 	@override late final _TranslationsGlobalCsvEs csv = _TranslationsGlobalCsvEs._(_root);
 }
 
@@ -90,6 +87,7 @@ class _TranslationsSettingsEs implements TranslationsSettingsFr {
 	@override String get languageHint => 'Automático: idioma del teléfono.';
 	@override String get dateFormatHint => 'Automático: sigue el idioma.';
 	@override String get currencyHint => 'Automático: sigue la región del teléfono. Los importes ya introducidos no se convierten.';
+	@override late final _TranslationsSettingsDataEs data = _TranslationsSettingsDataEs._(_root);
 }
 
 // Path: unit
@@ -267,6 +265,37 @@ class _TranslationsSettingsThemesEs implements TranslationsSettingsThemesFr {
 	@override String get dark => 'Oscuro';
 }
 
+// Path: settings.data
+class _TranslationsSettingsDataEs implements TranslationsSettingsDataFr {
+	_TranslationsSettingsDataEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Datos';
+	@override String get exportProfile => 'Exportar el perfil completo';
+	@override String get exportProfileHint => 'Repostajes, bloques y ajustes, para recuperarlo todo tras una reinstalación.';
+	@override String get importProfile => 'Importar un perfil';
+	@override String get importProfileHint => 'Sustituye todos los datos actuales.';
+	@override String get exportFillUps => 'Exportar los repostajes';
+	@override String get exportFillUpsHint => 'Archivo CSV, legible en una hoja de cálculo.';
+	@override String get importFillUps => 'Importar repostajes';
+	@override String get importFillUpsHint => 'Añade los repostajes de un archivo CSV a los de la app.';
+	@override String get deleteFillUps => 'Eliminar todos los repostajes';
+	@override String get deleteFillUpsHint => 'Conserva los bloques y los ajustes.';
+	@override String get reset => 'Restablecer la aplicación';
+	@override String get resetHint => 'Borra los repostajes, los bloques y los ajustes.';
+	@override String importConfirm({required Object date, required Object count, required Object current}) => 'Perfil del ${date}, con ${count} repostajes. Sustituirá tus datos actuales: ${current} repostajes, bloques y ajustes.';
+	@override String get replace => 'Sustituir';
+	@override String get resetConfirm => '¿Borrar definitivamente todos tus repostajes, bloques y ajustes? Recuerda exportar antes tu perfil.';
+	@override String get resetAction => 'Restablecer';
+	@override String get profileExported => 'Perfil exportado';
+	@override String get profileImported => 'Perfil importado';
+	@override String get resetDone => 'Aplicación restablecida';
+	@override String get invalidProfile => 'Este archivo no es un perfil de StatisFuel válido.';
+	@override String get newerProfile => 'Este perfil procede de una versión más reciente: actualiza la app.';
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlaceEs implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlaceEs._(this._root);
@@ -331,7 +360,6 @@ class _TranslationsHistoryMessagesEs implements TranslationsHistoryMessagesFr {
 	// Translations
 	@override String get updated => 'Repostaje actualizado';
 	@override String get deleted => 'Repostaje eliminado';
-	@override String get updatedAll => 'Todos los repostajes actualizados';
 	@override String get deletedAll => 'Todos los repostajes eliminados';
 	@override String get exported => 'Exportación CSV completada';
 	@override String get imported => 'Importación CSV completada';
@@ -569,11 +597,8 @@ extension on TranslationsEs {
 			'global.confirm' => 'Confirmar',
 			'global.delete' => 'Eliminar',
 			'global.deleteAll' => 'Eliminar todo',
-			'global.updateAll' => 'Actualizar todo',
 			'global.yes' => 'Sí',
 			'global.no' => 'No',
-			'global.exportToCSV' => 'Exportar a CSV',
-			'global.importFromCSV' => 'Importar desde CSV',
 			'global.csv.saveTitle' => 'Guardar el archivo CSV',
 			'global.csv.exportCancelled' => 'Exportación cancelada',
 			'global.csv.importCancelled' => 'Ningún archivo seleccionado',
@@ -592,6 +617,28 @@ extension on TranslationsEs {
 			'settings.languageHint' => 'Automático: idioma del teléfono.',
 			'settings.dateFormatHint' => 'Automático: sigue el idioma.',
 			'settings.currencyHint' => 'Automático: sigue la región del teléfono. Los importes ya introducidos no se convierten.',
+			'settings.data.title' => 'Datos',
+			'settings.data.exportProfile' => 'Exportar el perfil completo',
+			'settings.data.exportProfileHint' => 'Repostajes, bloques y ajustes, para recuperarlo todo tras una reinstalación.',
+			'settings.data.importProfile' => 'Importar un perfil',
+			'settings.data.importProfileHint' => 'Sustituye todos los datos actuales.',
+			'settings.data.exportFillUps' => 'Exportar los repostajes',
+			'settings.data.exportFillUpsHint' => 'Archivo CSV, legible en una hoja de cálculo.',
+			'settings.data.importFillUps' => 'Importar repostajes',
+			'settings.data.importFillUpsHint' => 'Añade los repostajes de un archivo CSV a los de la app.',
+			'settings.data.deleteFillUps' => 'Eliminar todos los repostajes',
+			'settings.data.deleteFillUpsHint' => 'Conserva los bloques y los ajustes.',
+			'settings.data.reset' => 'Restablecer la aplicación',
+			'settings.data.resetHint' => 'Borra los repostajes, los bloques y los ajustes.',
+			'settings.data.importConfirm' => ({required Object date, required Object count, required Object current}) => 'Perfil del ${date}, con ${count} repostajes. Sustituirá tus datos actuales: ${current} repostajes, bloques y ajustes.',
+			'settings.data.replace' => 'Sustituir',
+			'settings.data.resetConfirm' => '¿Borrar definitivamente todos tus repostajes, bloques y ajustes? Recuerda exportar antes tu perfil.',
+			'settings.data.resetAction' => 'Restablecer',
+			'settings.data.profileExported' => 'Perfil exportado',
+			'settings.data.profileImported' => 'Perfil importado',
+			'settings.data.resetDone' => 'Aplicación restablecida',
+			'settings.data.invalidProfile' => 'Este archivo no es un perfil de StatisFuel válido.',
+			'settings.data.newerProfile' => 'Este perfil procede de una versión más reciente: actualiza la app.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -658,7 +705,6 @@ extension on TranslationsEs {
 			'history.title' => 'Historial',
 			'history.messages.updated' => 'Repostaje actualizado',
 			'history.messages.deleted' => 'Repostaje eliminado',
-			'history.messages.updatedAll' => 'Todos los repostajes actualizados',
 			'history.messages.deletedAll' => 'Todos los repostajes eliminados',
 			'history.messages.exported' => 'Exportación CSV completada',
 			'history.messages.imported' => 'Importación CSV completada',

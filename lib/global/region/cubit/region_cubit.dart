@@ -15,21 +15,23 @@ class RegionCubit extends Cubit<RegionState> with WidgetsBindingObserver {
   static const String _dateFormatKey = 'date_format';
   static const String _currencyKey = 'currency';
 
-  RegionCubit(this._preferences)
-      : super(
-          RegionState(
-            chosenLanguage: AppLocale.values
-                .asNameMap()[_preferences.getString(_languageKey)],
-            chosenDateFormat: AppDateFormat.values
-                .asNameMap()[_preferences.getString(_dateFormatKey)],
-            chosenCurrency: AppCurrency.values
-                .asNameMap()[_preferences.getString(_currencyKey)],
-            deviceLocales: WidgetsBinding.instance.platformDispatcher.locales,
-          ),
-        ) {
+  RegionCubit(this._preferences) : super(_read(_preferences)) {
     _apply(state);
     WidgetsBinding.instance.addObserver(this);
   }
+
+  static RegionState _read(SharedPreferences preferences) => RegionState(
+        chosenLanguage:
+            AppLocale.values.asNameMap()[preferences.getString(_languageKey)],
+        chosenDateFormat: AppDateFormat.values
+            .asNameMap()[preferences.getString(_dateFormatKey)],
+        chosenCurrency:
+            AppCurrency.values.asNameMap()[preferences.getString(_currencyKey)],
+        deviceLocales: WidgetsBinding.instance.platformDispatcher.locales,
+      );
+
+  /// Reads the saved settings again.
+  void reload() => _update(_read(_preferences));
 
   Future<void> setLanguage(AppLocale? language) {
     _update(state.copyWith(chosenLanguage: () => language));

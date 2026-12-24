@@ -62,11 +62,8 @@ class _TranslationsGlobalPt implements TranslationsGlobalFr {
 	@override String get confirm => 'Confirmar';
 	@override String get delete => 'Eliminar';
 	@override String get deleteAll => 'Eliminar tudo';
-	@override String get updateAll => 'Atualizar tudo';
 	@override String get yes => 'Sim';
 	@override String get no => 'Não';
-	@override String get exportToCSV => 'Exportar para CSV';
-	@override String get importFromCSV => 'Importar de CSV';
 	@override late final _TranslationsGlobalCsvPt csv = _TranslationsGlobalCsvPt._(_root);
 }
 
@@ -90,6 +87,7 @@ class _TranslationsSettingsPt implements TranslationsSettingsFr {
 	@override String get languageHint => 'Automático: idioma do telemóvel.';
 	@override String get dateFormatHint => 'Automático: segue o idioma.';
 	@override String get currencyHint => 'Automático: segue a região do telemóvel. Os montantes já introduzidos não são convertidos.';
+	@override late final _TranslationsSettingsDataPt data = _TranslationsSettingsDataPt._(_root);
 }
 
 // Path: unit
@@ -267,6 +265,37 @@ class _TranslationsSettingsThemesPt implements TranslationsSettingsThemesFr {
 	@override String get dark => 'Escuro';
 }
 
+// Path: settings.data
+class _TranslationsSettingsDataPt implements TranslationsSettingsDataFr {
+	_TranslationsSettingsDataPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dados';
+	@override String get exportProfile => 'Exportar o perfil completo';
+	@override String get exportProfileHint => 'Abastecimentos, blocos e definições, para recuperar tudo após uma reinstalação.';
+	@override String get importProfile => 'Importar um perfil';
+	@override String get importProfileHint => 'Substitui todos os dados atuais.';
+	@override String get exportFillUps => 'Exportar os abastecimentos';
+	@override String get exportFillUpsHint => 'Ficheiro CSV, legível numa folha de cálculo.';
+	@override String get importFillUps => 'Importar abastecimentos';
+	@override String get importFillUpsHint => 'Adiciona os abastecimentos de um ficheiro CSV aos da app.';
+	@override String get deleteFillUps => 'Eliminar todos os abastecimentos';
+	@override String get deleteFillUpsHint => 'Mantém os blocos e as definições.';
+	@override String get reset => 'Repor a aplicação';
+	@override String get resetHint => 'Apaga os abastecimentos, os blocos e as definições.';
+	@override String importConfirm({required Object date, required Object count, required Object current}) => 'Perfil de ${date}, com ${count} abastecimentos. Substituirá os seus dados atuais: ${current} abastecimentos, blocos e definições.';
+	@override String get replace => 'Substituir';
+	@override String get resetConfirm => 'Apagar definitivamente todos os seus abastecimentos, blocos e definições? Lembre-se de exportar antes o seu perfil.';
+	@override String get resetAction => 'Repor';
+	@override String get profileExported => 'Perfil exportado';
+	@override String get profileImported => 'Perfil importado';
+	@override String get resetDone => 'Aplicação reposta';
+	@override String get invalidProfile => 'Este ficheiro não é um perfil StatisFuel válido.';
+	@override String get newerProfile => 'Este perfil vem de uma versão mais recente: atualize a app.';
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlacePt implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlacePt._(this._root);
@@ -331,7 +360,6 @@ class _TranslationsHistoryMessagesPt implements TranslationsHistoryMessagesFr {
 	// Translations
 	@override String get updated => 'Abastecimento atualizado';
 	@override String get deleted => 'Abastecimento eliminado';
-	@override String get updatedAll => 'Todos os abastecimentos atualizados';
 	@override String get deletedAll => 'Todos os abastecimentos eliminados';
 	@override String get exported => 'Exportação CSV concluída';
 	@override String get imported => 'Importação CSV concluída';
@@ -569,11 +597,8 @@ extension on TranslationsPt {
 			'global.confirm' => 'Confirmar',
 			'global.delete' => 'Eliminar',
 			'global.deleteAll' => 'Eliminar tudo',
-			'global.updateAll' => 'Atualizar tudo',
 			'global.yes' => 'Sim',
 			'global.no' => 'Não',
-			'global.exportToCSV' => 'Exportar para CSV',
-			'global.importFromCSV' => 'Importar de CSV',
 			'global.csv.saveTitle' => 'Guardar o ficheiro CSV',
 			'global.csv.exportCancelled' => 'Exportação cancelada',
 			'global.csv.importCancelled' => 'Nenhum ficheiro selecionado',
@@ -592,6 +617,28 @@ extension on TranslationsPt {
 			'settings.languageHint' => 'Automático: idioma do telemóvel.',
 			'settings.dateFormatHint' => 'Automático: segue o idioma.',
 			'settings.currencyHint' => 'Automático: segue a região do telemóvel. Os montantes já introduzidos não são convertidos.',
+			'settings.data.title' => 'Dados',
+			'settings.data.exportProfile' => 'Exportar o perfil completo',
+			'settings.data.exportProfileHint' => 'Abastecimentos, blocos e definições, para recuperar tudo após uma reinstalação.',
+			'settings.data.importProfile' => 'Importar um perfil',
+			'settings.data.importProfileHint' => 'Substitui todos os dados atuais.',
+			'settings.data.exportFillUps' => 'Exportar os abastecimentos',
+			'settings.data.exportFillUpsHint' => 'Ficheiro CSV, legível numa folha de cálculo.',
+			'settings.data.importFillUps' => 'Importar abastecimentos',
+			'settings.data.importFillUpsHint' => 'Adiciona os abastecimentos de um ficheiro CSV aos da app.',
+			'settings.data.deleteFillUps' => 'Eliminar todos os abastecimentos',
+			'settings.data.deleteFillUpsHint' => 'Mantém os blocos e as definições.',
+			'settings.data.reset' => 'Repor a aplicação',
+			'settings.data.resetHint' => 'Apaga os abastecimentos, os blocos e as definições.',
+			'settings.data.importConfirm' => ({required Object date, required Object count, required Object current}) => 'Perfil de ${date}, com ${count} abastecimentos. Substituirá os seus dados atuais: ${current} abastecimentos, blocos e definições.',
+			'settings.data.replace' => 'Substituir',
+			'settings.data.resetConfirm' => 'Apagar definitivamente todos os seus abastecimentos, blocos e definições? Lembre-se de exportar antes o seu perfil.',
+			'settings.data.resetAction' => 'Repor',
+			'settings.data.profileExported' => 'Perfil exportado',
+			'settings.data.profileImported' => 'Perfil importado',
+			'settings.data.resetDone' => 'Aplicação reposta',
+			'settings.data.invalidProfile' => 'Este ficheiro não é um perfil StatisFuel válido.',
+			'settings.data.newerProfile' => 'Este perfil vem de uma versão mais recente: atualize a app.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -658,7 +705,6 @@ extension on TranslationsPt {
 			'history.title' => 'Histórico',
 			'history.messages.updated' => 'Abastecimento atualizado',
 			'history.messages.deleted' => 'Abastecimento eliminado',
-			'history.messages.updatedAll' => 'Todos os abastecimentos atualizados',
 			'history.messages.deletedAll' => 'Todos os abastecimentos eliminados',
 			'history.messages.exported' => 'Exportação CSV concluída',
 			'history.messages.imported' => 'Importação CSV concluída',

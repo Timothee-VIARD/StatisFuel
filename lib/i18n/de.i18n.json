@@ -25,11 +25,8 @@
     "confirm": "Bestätigen",
     "delete": "Löschen",
     "deleteAll": "Alles löschen",
-    "updateAll": "Alles aktualisieren",
     "yes": "Ja",
     "no": "Nein",
-    "exportToCSV": "Als CSV exportieren",
-    "importFromCSV": "Aus CSV importieren",
     "csv": {
       "saveTitle": "CSV-Datei speichern",
       "exportCancelled": "Export abgebrochen",
@@ -53,7 +50,31 @@
     "automaticValue": "Automatisch ($value)",
     "languageHint": "Automatisch: Sprache des Telefons.",
     "dateFormatHint": "Automatisch: folgt der Sprache.",
-    "currencyHint": "Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet."
+    "currencyHint": "Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet.",
+    "data": {
+      "title": "Daten",
+      "exportProfile": "Vollständiges Profil exportieren",
+      "exportProfileHint": "Tankfüllungen, Kacheln und Einstellungen, um nach einer Neuinstallation alles wiederzufinden.",
+      "importProfile": "Profil importieren",
+      "importProfileHint": "Ersetzt alle aktuellen Daten.",
+      "exportFillUps": "Tankfüllungen exportieren",
+      "exportFillUpsHint": "CSV-Datei, lesbar in einer Tabellenkalkulation.",
+      "importFillUps": "Tankfüllungen importieren",
+      "importFillUpsHint": "Fügt die Tankfüllungen einer CSV-Datei zu denen der App hinzu.",
+      "deleteFillUps": "Alle Tankfüllungen löschen",
+      "deleteFillUpsHint": "Kacheln und Einstellungen bleiben erhalten.",
+      "reset": "App zurücksetzen",
+      "resetHint": "Löscht Tankfüllungen, Kacheln und Einstellungen.",
+      "importConfirm": "Profil vom $date mit $count Tankfüllungen. Es ersetzt Ihre aktuellen Daten: $current Tankfüllungen, Kacheln und Einstellungen.",
+      "replace": "Ersetzen",
+      "resetConfirm": "Alle Tankfüllungen, Kacheln und Einstellungen endgültig löschen? Exportieren Sie am besten vorher Ihr Profil.",
+      "resetAction": "Zurücksetzen",
+      "profileExported": "Profil exportiert",
+      "profileImported": "Profil importiert",
+      "resetDone": "App zurückgesetzt",
+      "invalidProfile": "Diese Datei ist kein gültiges StatisFuel-Profil.",
+      "newerProfile": "Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App."
+    }
   },
   "unit": {
     "distance": "km",
@@ -135,7 +156,6 @@
     "messages": {
       "updated": "Tankfüllung aktualisiert",
       "deleted": "Tankfüllung gelöscht",
-      "updatedAll": "Alle Tankfüllungen aktualisiert",
       "deletedAll": "Alle Tankfüllungen gelöscht",
       "exported": "CSV-Export abgeschlossen",
       "imported": "CSV-Import abgeschlossen"

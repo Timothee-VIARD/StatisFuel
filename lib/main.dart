@@ -6,6 +6,8 @@ import 'package:get_it/get_it.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/global/bloc_observer.dart';
+import 'package:statisfuel/global/profile/profile_cubit.dart';
+import 'package:statisfuel/global/profile/profile_files.dart';
 import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 // theme.dart not required here; ThemeBuilder provides light/dark themes
@@ -30,6 +32,7 @@ Future<void> main() async {
 
 void setupRegisteries() {
   GetIt.I.registerSingleton<ConsumptionRepository>(ConsumptionRepository());
+  GetIt.I.registerSingleton<ProfileFiles>(ProfileFiles());
 }
 
 final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
@@ -52,6 +55,14 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => NotificationCubit()),
         BlocProvider(create: (context) => ThemeCubit()),
         BlocProvider.value(value: regionCubit),
+        BlocProvider(
+          create: (context) => ProfileCubit(
+            repository: GetIt.I<ConsumptionRepository>(),
+            files: GetIt.I<ProfileFiles>(),
+            regionCubit: regionCubit,
+            themeCubit: context.read<ThemeCubit>(),
+          ),
+        ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, state) {

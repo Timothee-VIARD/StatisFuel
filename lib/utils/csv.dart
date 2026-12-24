@@ -6,6 +6,16 @@ import 'package:csv/csv.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 
+/// The user closed the file picker.
+class CsvCancelledException implements Exception {
+  final String message;
+
+  const CsvCancelledException(this.message);
+
+  @override
+  String toString() => message;
+}
+
 class CsvUtils {
   static Future<void> exportToCsv(List<List<dynamic>> data) async {
     try {
@@ -22,7 +32,7 @@ class CsvUtils {
       );
 
       if (outputFile == null) {
-        throw Exception(t.global.csv.exportCancelled);
+        throw CsvCancelledException(t.global.csv.exportCancelled);
       }
     } catch (e) {
       rethrow;
@@ -57,7 +67,7 @@ class CsvUtils {
             );
         return fields;
       } else {
-        throw Exception(t.global.csv.importCancelled);
+        throw CsvCancelledException(t.global.csv.importCancelled);
       }
     } catch (e) {
       rethrow;

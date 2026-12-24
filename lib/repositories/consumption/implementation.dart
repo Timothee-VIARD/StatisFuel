@@ -54,47 +54,6 @@ class ConsumptionRepository extends RepositoryBase
       createConsumption(consumption);
 
   @override
-  Future<void> updateConsumption(
-    Id id, {
-    DateTime? date,
-    double? totalPrice,
-    double? pricePerLiter,
-    double? liters,
-    double? distance,
-    double? mileage,
-    Location? location,
-  }) async {
-    await _ensureReady();
-    await isar.writeTxn(() async {
-      final consumption = await isar.collection<Consumption>().get(id);
-      if (consumption == null) return;
-
-      consumption.date = date ?? consumption.date;
-      consumption.totalPrice = totalPrice ?? consumption.totalPrice;
-      consumption.pricePerLiter = pricePerLiter ?? consumption.pricePerLiter;
-      consumption.liters = liters ?? consumption.liters;
-      consumption.distance = distance ?? consumption.distance;
-      consumption.mileage = mileage ?? consumption.mileage;
-      consumption.location = location ?? consumption.location;
-      consumption.setLitersPer100km();
-      consumption.setCostPerKm();
-      await isar.collection<Consumption>().put(consumption);
-    });
-  }
-
-  @override
-  Future<void> updateAllConsumptions() async {
-    await _ensureReady();
-    final consumptions = await getConsumptions();
-
-    for (final consumption in consumptions) {
-      await updateConsumption(
-        consumption.id,
-      );
-    }
-  }
-
-  @override
   Future<void> deleteConsumption(int id) async {
     await _ensureReady();
     await isar.writeTxn(() async {
@@ -107,6 +66,15 @@ class ConsumptionRepository extends RepositoryBase
     await _ensureReady();
     await isar.writeTxn(() async {
       await isar.collection<Consumption>().clear();
+    });
+  }
+
+  @override
+  Future<void> replaceAllConsumptions(List<Consumption> consumptions) async {
+    await _ensureReady();
+    await isar.writeTxn(() async {
+      await isar.collection<Consumption>().clear();
+      await isar.collection<Consumption>().putAll(consumptions);
     });
   }
 
@@ -153,9 +121,11 @@ class ConsumptionRepository extends RepositoryBase
     try {
       final fields = await CsvUtils.importFromCsv();
 
+      // Every line is read before saving: a damaged file adds nothing.
+      final consumptions = <Consumption>[];
       for (var i = 1; i < fields.length; i++) {
         final row = fields[i];
-        final consumption = Consumption(
+        consumptions.add(Consumption(
           date: DateTime.parse(row[0]),
           totalPrice: row[1],
           pricePerLiter: row[2],
@@ -163,14 +133,11 @@ class ConsumptionRepository extends RepositoryBase
           distance: row[4],
           mileage: row[5],
           location: row[6]!= null ? Location().fromString(row[6]) : null,
-        );
-
-        await isar.writeTxn(() async {
-          consumption.setLitersPer100km();
-          consumption.setCostPerKm();
-          await isar.collection<Consumption>().put(consumption);
-        });
+        ),);
       }
+      await isar.writeTxn(
+        () => isar.collection<Consumption>().putAll(consumptions),
+      );
       Logger().i('Imported consumptions from CSV');
     } catch (e) {
       Logger().e('Error during CSV import', error: e);

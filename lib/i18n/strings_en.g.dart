@@ -62,11 +62,8 @@ class _TranslationsGlobalEn implements TranslationsGlobalFr {
 	@override String get confirm => 'Confirm';
 	@override String get delete => 'Delete';
 	@override String get deleteAll => 'Delete all';
-	@override String get updateAll => 'Update all';
 	@override String get yes => 'Yes';
 	@override String get no => 'No';
-	@override String get exportToCSV => 'Export to CSV';
-	@override String get importFromCSV => 'Import from CSV';
 	@override late final _TranslationsGlobalCsvEn csv = _TranslationsGlobalCsvEn._(_root);
 }
 
@@ -90,6 +87,7 @@ class _TranslationsSettingsEn implements TranslationsSettingsFr {
 	@override String get languageHint => 'Automatic: language of the phone.';
 	@override String get dateFormatHint => 'Automatic: follows the language.';
 	@override String get currencyHint => 'Automatic: follows the region of the phone. Amounts already entered are not converted.';
+	@override late final _TranslationsSettingsDataEn data = _TranslationsSettingsDataEn._(_root);
 }
 
 // Path: unit
@@ -267,6 +265,37 @@ class _TranslationsSettingsThemesEn implements TranslationsSettingsThemesFr {
 	@override String get dark => 'Dark';
 }
 
+// Path: settings.data
+class _TranslationsSettingsDataEn implements TranslationsSettingsDataFr {
+	_TranslationsSettingsDataEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Data';
+	@override String get exportProfile => 'Export full profile';
+	@override String get exportProfileHint => 'Fill-ups, tiles and settings, to get everything back after reinstalling.';
+	@override String get importProfile => 'Import a profile';
+	@override String get importProfileHint => 'Replaces all current data.';
+	@override String get exportFillUps => 'Export fill-ups';
+	@override String get exportFillUpsHint => 'CSV file, readable in a spreadsheet.';
+	@override String get importFillUps => 'Import fill-ups';
+	@override String get importFillUpsHint => 'Adds the fill-ups of a CSV file to those of the app.';
+	@override String get deleteFillUps => 'Delete all fill-ups';
+	@override String get deleteFillUpsHint => 'Keeps the tiles and the settings.';
+	@override String get reset => 'Reset the app';
+	@override String get resetHint => 'Erases the fill-ups, tiles and settings.';
+	@override String importConfirm({required Object date, required Object count, required Object current}) => 'Profile of ${date}, with ${count} fill-ups. It will replace your current data: ${current} fill-ups, tiles and settings.';
+	@override String get replace => 'Replace';
+	@override String get resetConfirm => 'Permanently erase all your fill-ups, tiles and settings? Consider exporting your profile first.';
+	@override String get resetAction => 'Reset';
+	@override String get profileExported => 'Profile exported';
+	@override String get profileImported => 'Profile imported';
+	@override String get resetDone => 'App reset';
+	@override String get invalidProfile => 'This file is not a valid StatisFuel profile.';
+	@override String get newerProfile => 'This profile comes from a newer version: update the app.';
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlaceEn implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlaceEn._(this._root);
@@ -331,7 +360,6 @@ class _TranslationsHistoryMessagesEn implements TranslationsHistoryMessagesFr {
 	// Translations
 	@override String get updated => 'Fill-up updated';
 	@override String get deleted => 'Fill-up deleted';
-	@override String get updatedAll => 'All fill-ups updated';
 	@override String get deletedAll => 'All fill-ups deleted';
 	@override String get exported => 'CSV export complete';
 	@override String get imported => 'CSV import complete';
@@ -569,11 +597,8 @@ extension on TranslationsEn {
 			'global.confirm' => 'Confirm',
 			'global.delete' => 'Delete',
 			'global.deleteAll' => 'Delete all',
-			'global.updateAll' => 'Update all',
 			'global.yes' => 'Yes',
 			'global.no' => 'No',
-			'global.exportToCSV' => 'Export to CSV',
-			'global.importFromCSV' => 'Import from CSV',
 			'global.csv.saveTitle' => 'Save the CSV file',
 			'global.csv.exportCancelled' => 'Export cancelled',
 			'global.csv.importCancelled' => 'No file selected',
@@ -592,6 +617,28 @@ extension on TranslationsEn {
 			'settings.languageHint' => 'Automatic: language of the phone.',
 			'settings.dateFormatHint' => 'Automatic: follows the language.',
 			'settings.currencyHint' => 'Automatic: follows the region of the phone. Amounts already entered are not converted.',
+			'settings.data.title' => 'Data',
+			'settings.data.exportProfile' => 'Export full profile',
+			'settings.data.exportProfileHint' => 'Fill-ups, tiles and settings, to get everything back after reinstalling.',
+			'settings.data.importProfile' => 'Import a profile',
+			'settings.data.importProfileHint' => 'Replaces all current data.',
+			'settings.data.exportFillUps' => 'Export fill-ups',
+			'settings.data.exportFillUpsHint' => 'CSV file, readable in a spreadsheet.',
+			'settings.data.importFillUps' => 'Import fill-ups',
+			'settings.data.importFillUpsHint' => 'Adds the fill-ups of a CSV file to those of the app.',
+			'settings.data.deleteFillUps' => 'Delete all fill-ups',
+			'settings.data.deleteFillUpsHint' => 'Keeps the tiles and the settings.',
+			'settings.data.reset' => 'Reset the app',
+			'settings.data.resetHint' => 'Erases the fill-ups, tiles and settings.',
+			'settings.data.importConfirm' => ({required Object date, required Object count, required Object current}) => 'Profile of ${date}, with ${count} fill-ups. It will replace your current data: ${current} fill-ups, tiles and settings.',
+			'settings.data.replace' => 'Replace',
+			'settings.data.resetConfirm' => 'Permanently erase all your fill-ups, tiles and settings? Consider exporting your profile first.',
+			'settings.data.resetAction' => 'Reset',
+			'settings.data.profileExported' => 'Profile exported',
+			'settings.data.profileImported' => 'Profile imported',
+			'settings.data.resetDone' => 'App reset',
+			'settings.data.invalidProfile' => 'This file is not a valid StatisFuel profile.',
+			'settings.data.newerProfile' => 'This profile comes from a newer version: update the app.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -658,7 +705,6 @@ extension on TranslationsEn {
 			'history.title' => 'History',
 			'history.messages.updated' => 'Fill-up updated',
 			'history.messages.deleted' => 'Fill-up deleted',
-			'history.messages.updatedAll' => 'All fill-ups updated',
 			'history.messages.deletedAll' => 'All fill-ups deleted',
 			'history.messages.exported' => 'CSV export complete',
 			'history.messages.imported' => 'CSV import complete',

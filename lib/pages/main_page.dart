@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:statisfuel/global/profile/profile_cubit.dart';
 import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/pages/history/history_page.dart';
 import 'package:statisfuel/theme/app_config.dart';
@@ -64,9 +65,10 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     _keyboardVisibilityListener();
-    // New keys rebuild the pages with the new language and formats; the
+    // New keys rebuild the pages with the new language, formats and data; the
     // current page stays selected.
     final region = context.watch<RegionCubit>().state;
+    final revision = context.watch<ProfileCubit>().state;
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -91,9 +93,9 @@ class _MainPageState extends State<MainPage> {
                     ? const NeverScrollableScrollPhysics()
                     : const ClampingScrollPhysics(),
                 children: [
-                  DashboardPage(key: ValueKey((0, region))),
-                  StatisticsPage(key: ValueKey((1, region))),
-                  HistoryPage(key: ValueKey((2, region))),
+                  DashboardPage(key: ValueKey((0, region, revision))),
+                  StatisticsPage(key: ValueKey((1, region, revision))),
+                  HistoryPage(key: ValueKey((2, region, revision))),
                 ],
               ),
             ),

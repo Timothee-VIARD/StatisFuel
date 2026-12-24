@@ -25,11 +25,8 @@
     "confirm": "Confirm",
     "delete": "Delete",
     "deleteAll": "Delete all",
-    "updateAll": "Update all",
     "yes": "Yes",
     "no": "No",
-    "exportToCSV": "Export to CSV",
-    "importFromCSV": "Import from CSV",
     "csv": {
       "saveTitle": "Save the CSV file",
       "exportCancelled": "Export cancelled",
@@ -53,7 +50,31 @@
     "automaticValue": "Automatic ($value)",
     "languageHint": "Automatic: language of the phone.",
     "dateFormatHint": "Automatic: follows the language.",
-    "currencyHint": "Automatic: follows the region of the phone. Amounts already entered are not converted."
+    "currencyHint": "Automatic: follows the region of the phone. Amounts already entered are not converted.",
+    "data": {
+      "title": "Data",
+      "exportProfile": "Export full profile",
+      "exportProfileHint": "Fill-ups, tiles and settings, to get everything back after reinstalling.",
+      "importProfile": "Import a profile",
+      "importProfileHint": "Replaces all current data.",
+      "exportFillUps": "Export fill-ups",
+      "exportFillUpsHint": "CSV file, readable in a spreadsheet.",
+      "importFillUps": "Import fill-ups",
+      "importFillUpsHint": "Adds the fill-ups of a CSV file to those of the app.",
+      "deleteFillUps": "Delete all fill-ups",
+      "deleteFillUpsHint": "Keeps the tiles and the settings.",
+      "reset": "Reset the app",
+      "resetHint": "Erases the fill-ups, tiles and settings.",
+      "importConfirm": "Profile of $date, with $count fill-ups. It will replace your current data: $current fill-ups, tiles and settings.",
+      "replace": "Replace",
+      "resetConfirm": "Permanently erase all your fill-ups, tiles and settings? Consider exporting your profile first.",
+      "resetAction": "Reset",
+      "profileExported": "Profile exported",
+      "profileImported": "Profile imported",
+      "resetDone": "App reset",
+      "invalidProfile": "This file is not a valid StatisFuel profile.",
+      "newerProfile": "This profile comes from a newer version: update the app."
+    }
   },
   "unit": {
     "distance": "km",
@@ -135,7 +156,6 @@
     "messages": {
       "updated": "Fill-up updated",
       "deleted": "Fill-up deleted",
-      "updatedAll": "All fill-ups updated",
       "deletedAll": "All fill-ups deleted",
       "exported": "CSV export complete",
       "imported": "CSV import complete"

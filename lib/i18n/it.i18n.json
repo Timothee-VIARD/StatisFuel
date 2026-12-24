@@ -25,11 +25,8 @@
     "confirm": "Conferma",
     "delete": "Elimina",
     "deleteAll": "Elimina tutto",
-    "updateAll": "Aggiorna tutto",
     "yes": "Sì",
     "no": "No",
-    "exportToCSV": "Esporta in CSV",
-    "importFromCSV": "Importa da CSV",
     "csv": {
       "saveTitle": "Salva il file CSV",
       "exportCancelled": "Esportazione annullata",
@@ -53,7 +50,31 @@
     "automaticValue": "Automatico ($value)",
     "languageHint": "Automatico: lingua del telefono.",
     "dateFormatHint": "Automatico: segue la lingua.",
-    "currencyHint": "Automatico: segue la regione del telefono. Gli importi già inseriti non vengono convertiti."
+    "currencyHint": "Automatico: segue la regione del telefono. Gli importi già inseriti non vengono convertiti.",
+    "data": {
+      "title": "Dati",
+      "exportProfile": "Esporta il profilo completo",
+      "exportProfileHint": "Rifornimenti, riquadri e impostazioni, per ritrovare tutto dopo una reinstallazione.",
+      "importProfile": "Importa un profilo",
+      "importProfileHint": "Sostituisce tutti i dati attuali.",
+      "exportFillUps": "Esporta i rifornimenti",
+      "exportFillUpsHint": "File CSV, leggibile in un foglio di calcolo.",
+      "importFillUps": "Importa rifornimenti",
+      "importFillUpsHint": "Aggiunge i rifornimenti di un file CSV a quelli dell'app.",
+      "deleteFillUps": "Elimina tutti i rifornimenti",
+      "deleteFillUpsHint": "Mantiene i riquadri e le impostazioni.",
+      "reset": "Reimposta l'app",
+      "resetHint": "Cancella i rifornimenti, i riquadri e le impostazioni.",
+      "importConfirm": "Profilo del $date, con $count rifornimenti. Sostituirà i tuoi dati attuali: $current rifornimenti, riquadri e impostazioni.",
+      "replace": "Sostituisci",
+      "resetConfirm": "Cancellare definitivamente tutti i rifornimenti, i riquadri e le impostazioni? Ricordati di esportare prima il profilo.",
+      "resetAction": "Reimposta",
+      "profileExported": "Profilo esportato",
+      "profileImported": "Profilo importato",
+      "resetDone": "App reimpostata",
+      "invalidProfile": "Questo file non è un profilo StatisFuel valido.",
+      "newerProfile": "Questo profilo proviene da una versione più recente: aggiorna l'app."
+    }
   },
   "unit": {
     "distance": "km",
@@ -135,7 +156,6 @@
     "messages": {
       "updated": "Rifornimento aggiornato",
       "deleted": "Rifornimento eliminato",
-      "updatedAll": "Tutti i rifornimenti aggiornati",
       "deletedAll": "Tutti i rifornimenti eliminati",
       "exported": "Esportazione CSV completata",
       "imported": "Importazione CSV completata"

@@ -78,20 +78,11 @@ class TranslationsGlobalFr {
 	/// fr: 'Tout supprimer'
 	String get deleteAll => 'Tout supprimer';
 
-	/// fr: 'Tout mettre à jour'
-	String get updateAll => 'Tout mettre à jour';
-
 	/// fr: 'Oui'
 	String get yes => 'Oui';
 
 	/// fr: 'Non'
 	String get no => 'Non';
-
-	/// fr: 'Exporter en CSV'
-	String get exportToCSV => 'Exporter en CSV';
-
-	/// fr: 'Importer depuis CSV'
-	String get importFromCSV => 'Importer depuis CSV';
 
 	late final TranslationsGlobalCsvFr csv = TranslationsGlobalCsvFr._(_root);
 }
@@ -141,6 +132,8 @@ class TranslationsSettingsFr {
 
 	/// fr: 'Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.'
 	String get currencyHint => 'Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.';
+
+	late final TranslationsSettingsDataFr data = TranslationsSettingsDataFr._(_root);
 }
 
 // Path: unit
@@ -450,6 +443,81 @@ class TranslationsSettingsThemesFr {
 	String get dark => 'Sombre';
 }
 
+// Path: settings.data
+class TranslationsSettingsDataFr {
+	TranslationsSettingsDataFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Données'
+	String get title => 'Données';
+
+	/// fr: 'Exporter le profil complet'
+	String get exportProfile => 'Exporter le profil complet';
+
+	/// fr: 'Pleins, tuiles et réglages, pour tout retrouver après une réinstallation.'
+	String get exportProfileHint => 'Pleins, tuiles et réglages, pour tout retrouver après une réinstallation.';
+
+	/// fr: 'Importer un profil'
+	String get importProfile => 'Importer un profil';
+
+	/// fr: 'Remplace toutes les données actuelles.'
+	String get importProfileHint => 'Remplace toutes les données actuelles.';
+
+	/// fr: 'Exporter les pleins'
+	String get exportFillUps => 'Exporter les pleins';
+
+	/// fr: 'Fichier CSV, lisible dans un tableur.'
+	String get exportFillUpsHint => 'Fichier CSV, lisible dans un tableur.';
+
+	/// fr: 'Importer des pleins'
+	String get importFillUps => 'Importer des pleins';
+
+	/// fr: 'Ajoute les pleins d'un fichier CSV à ceux de l'app.'
+	String get importFillUpsHint => 'Ajoute les pleins d\'un fichier CSV à ceux de l\'app.';
+
+	/// fr: 'Supprimer tous les pleins'
+	String get deleteFillUps => 'Supprimer tous les pleins';
+
+	/// fr: 'Garde les tuiles et les réglages.'
+	String get deleteFillUpsHint => 'Garde les tuiles et les réglages.';
+
+	/// fr: 'Réinitialiser l'application'
+	String get reset => 'Réinitialiser l\'application';
+
+	/// fr: 'Efface les pleins, les tuiles et les réglages.'
+	String get resetHint => 'Efface les pleins, les tuiles et les réglages.';
+
+	/// fr: 'Profil du $date, avec $count pleins. Il remplacera vos données actuelles : $current pleins, tuiles et réglages.'
+	String importConfirm({required Object date, required Object count, required Object current}) => 'Profil du ${date}, avec ${count} pleins. Il remplacera vos données actuelles : ${current} pleins, tuiles et réglages.';
+
+	/// fr: 'Remplacer'
+	String get replace => 'Remplacer';
+
+	/// fr: 'Effacer définitivement tous vos pleins, vos tuiles et vos réglages ? Pensez à exporter votre profil avant.'
+	String get resetConfirm => 'Effacer définitivement tous vos pleins, vos tuiles et vos réglages ? Pensez à exporter votre profil avant.';
+
+	/// fr: 'Réinitialiser'
+	String get resetAction => 'Réinitialiser';
+
+	/// fr: 'Profil exporté'
+	String get profileExported => 'Profil exporté';
+
+	/// fr: 'Profil importé'
+	String get profileImported => 'Profil importé';
+
+	/// fr: 'Application réinitialisée'
+	String get resetDone => 'Application réinitialisée';
+
+	/// fr: 'Ce fichier n'est pas un profil StatisFuel valide.'
+	String get invalidProfile => 'Ce fichier n\'est pas un profil StatisFuel valide.';
+
+	/// fr: 'Ce profil vient d'une version plus récente : mettez l'app à jour.'
+	String get newerProfile => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.';
+}
+
 // Path: consumption.place
 class TranslationsConsumptionPlaceFr {
 	TranslationsConsumptionPlaceFr._(this._root);
@@ -574,9 +642,6 @@ class TranslationsHistoryMessagesFr {
 
 	/// fr: 'Plein supprimé'
 	String get deleted => 'Plein supprimé';
-
-	/// fr: 'Tous les pleins ont été mis à jour'
-	String get updatedAll => 'Tous les pleins ont été mis à jour';
 
 	/// fr: 'Tous les pleins ont été supprimés'
 	String get deletedAll => 'Tous les pleins ont été supprimés';
@@ -971,11 +1036,8 @@ extension on Translations {
 			'global.confirm' => 'Confirmer',
 			'global.delete' => 'Supprimer',
 			'global.deleteAll' => 'Tout supprimer',
-			'global.updateAll' => 'Tout mettre à jour',
 			'global.yes' => 'Oui',
 			'global.no' => 'Non',
-			'global.exportToCSV' => 'Exporter en CSV',
-			'global.importFromCSV' => 'Importer depuis CSV',
 			'global.csv.saveTitle' => 'Enregistrer le fichier CSV',
 			'global.csv.exportCancelled' => 'Export annulé',
 			'global.csv.importCancelled' => 'Aucun fichier sélectionné',
@@ -994,6 +1056,28 @@ extension on Translations {
 			'settings.languageHint' => 'Automatique : langue du téléphone.',
 			'settings.dateFormatHint' => 'Automatique : suit la langue.',
 			'settings.currencyHint' => 'Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.',
+			'settings.data.title' => 'Données',
+			'settings.data.exportProfile' => 'Exporter le profil complet',
+			'settings.data.exportProfileHint' => 'Pleins, tuiles et réglages, pour tout retrouver après une réinstallation.',
+			'settings.data.importProfile' => 'Importer un profil',
+			'settings.data.importProfileHint' => 'Remplace toutes les données actuelles.',
+			'settings.data.exportFillUps' => 'Exporter les pleins',
+			'settings.data.exportFillUpsHint' => 'Fichier CSV, lisible dans un tableur.',
+			'settings.data.importFillUps' => 'Importer des pleins',
+			'settings.data.importFillUpsHint' => 'Ajoute les pleins d\'un fichier CSV à ceux de l\'app.',
+			'settings.data.deleteFillUps' => 'Supprimer tous les pleins',
+			'settings.data.deleteFillUpsHint' => 'Garde les tuiles et les réglages.',
+			'settings.data.reset' => 'Réinitialiser l\'application',
+			'settings.data.resetHint' => 'Efface les pleins, les tuiles et les réglages.',
+			'settings.data.importConfirm' => ({required Object date, required Object count, required Object current}) => 'Profil du ${date}, avec ${count} pleins. Il remplacera vos données actuelles : ${current} pleins, tuiles et réglages.',
+			'settings.data.replace' => 'Remplacer',
+			'settings.data.resetConfirm' => 'Effacer définitivement tous vos pleins, vos tuiles et vos réglages ? Pensez à exporter votre profil avant.',
+			'settings.data.resetAction' => 'Réinitialiser',
+			'settings.data.profileExported' => 'Profil exporté',
+			'settings.data.profileImported' => 'Profil importé',
+			'settings.data.resetDone' => 'Application réinitialisée',
+			'settings.data.invalidProfile' => 'Ce fichier n\'est pas un profil StatisFuel valide.',
+			'settings.data.newerProfile' => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -1060,7 +1144,6 @@ extension on Translations {
 			'history.title' => 'Historique',
 			'history.messages.updated' => 'Plein modifié',
 			'history.messages.deleted' => 'Plein supprimé',
-			'history.messages.updatedAll' => 'Tous les pleins ont été mis à jour',
 			'history.messages.deletedAll' => 'Tous les pleins ont été supprimés',
 			'history.messages.exported' => 'Export CSV terminé',
 			'history.messages.imported' => 'Import CSV terminé',

@@ -7,12 +7,13 @@ import 'theme_state.dart';
 
 class ThemeCubit extends Cubit<ThemeState> {
   ThemeCubit() : super(ThemeState.initial()) {
-    _loadThemeMode();
+    reload();
   }
 
   static const String _themeModeKey = 'theme_mode';
 
-  Future<void> _loadThemeMode() async {
+  /// Reads the saved theme.
+  Future<void> reload() async {
     final preferences = await SharedPreferences.getInstance();
     final storedValue = preferences.getString(_themeModeKey);
     final selectedMode = ThemeBuilder.stringToThemeMode(storedValue);

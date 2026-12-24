@@ -1,4 +1,3 @@
-import 'package:isar_community/isar.dart';
 import 'package:statisfuel/collections/collections.dart';
 
 abstract class IConsumptionRepository {
@@ -13,23 +12,12 @@ abstract class IConsumptionRepository {
   /// Saves every value of [consumption], also the ones that were cleared.
   Future<void> replaceConsumption(Consumption consumption);
 
-  /// Only changes the given values.
-  Future<void> updateConsumption(
-    Id id, {
-    DateTime? date,
-    double? totalPrice,
-    double? pricePerLiter,
-    double? liters,
-    double? distance,
-    double? mileage,
-    required Location location,
-  });
-
-  Future<void> updateAllConsumptions();
-
   Future<void> deleteConsumption(int id);
 
   Future<void> deleteAllConsumptions();
+
+  /// Replaces every fill-up, or changes nothing in case of error.
+  Future<void> replaceAllConsumptions(List<Consumption> consumptions);
 
   Future<void> exportToCsv();
 

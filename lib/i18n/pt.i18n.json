@@ -25,11 +25,8 @@
     "confirm": "Confirmar",
     "delete": "Eliminar",
     "deleteAll": "Eliminar tudo",
-    "updateAll": "Atualizar tudo",
     "yes": "Sim",
     "no": "Não",
-    "exportToCSV": "Exportar para CSV",
-    "importFromCSV": "Importar de CSV",
     "csv": {
       "saveTitle": "Guardar o ficheiro CSV",
       "exportCancelled": "Exportação cancelada",
@@ -53,7 +50,31 @@
     "automaticValue": "Automático ($value)",
     "languageHint": "Automático: idioma do telemóvel.",
     "dateFormatHint": "Automático: segue o idioma.",
-    "currencyHint": "Automático: segue a região do telemóvel. Os montantes já introduzidos não são convertidos."
+    "currencyHint": "Automático: segue a região do telemóvel. Os montantes já introduzidos não são convertidos.",
+    "data": {
+      "title": "Dados",
+      "exportProfile": "Exportar o perfil completo",
+      "exportProfileHint": "Abastecimentos, blocos e definições, para recuperar tudo após uma reinstalação.",
+      "importProfile": "Importar um perfil",
+      "importProfileHint": "Substitui todos os dados atuais.",
+      "exportFillUps": "Exportar os abastecimentos",
+      "exportFillUpsHint": "Ficheiro CSV, legível numa folha de cálculo.",
+      "importFillUps": "Importar abastecimentos",
+      "importFillUpsHint": "Adiciona os abastecimentos de um ficheiro CSV aos da app.",
+      "deleteFillUps": "Eliminar todos os abastecimentos",
+      "deleteFillUpsHint": "Mantém os blocos e as definições.",
+      "reset": "Repor a aplicação",
+      "resetHint": "Apaga os abastecimentos, os blocos e as definições.",
+      "importConfirm": "Perfil de $date, com $count abastecimentos. Substituirá os seus dados atuais: $current abastecimentos, blocos e definições.",
+      "replace": "Substituir",
+      "resetConfirm": "Apagar definitivamente todos os seus abastecimentos, blocos e definições? Lembre-se de exportar antes o seu perfil.",
+      "resetAction": "Repor",
+      "profileExported": "Perfil exportado",
+      "profileImported": "Perfil importado",
+      "resetDone": "Aplicação reposta",
+      "invalidProfile": "Este ficheiro não é um perfil StatisFuel válido.",
+      "newerProfile": "Este perfil vem de uma versão mais recente: atualize a app."
+    }
   },
   "unit": {
     "distance": "km",
@@ -135,7 +156,6 @@
     "messages": {
       "updated": "Abastecimento atualizado",
       "deleted": "Abastecimento eliminado",
-      "updatedAll": "Todos os abastecimentos atualizados",
       "deletedAll": "Todos os abastecimentos eliminados",
       "exported": "Exportação CSV concluída",
       "imported": "Importação CSV concluída"

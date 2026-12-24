@@ -62,11 +62,8 @@ class _TranslationsGlobalIt implements TranslationsGlobalFr {
 	@override String get confirm => 'Conferma';
 	@override String get delete => 'Elimina';
 	@override String get deleteAll => 'Elimina tutto';
-	@override String get updateAll => 'Aggiorna tutto';
 	@override String get yes => 'Sì';
 	@override String get no => 'No';
-	@override String get exportToCSV => 'Esporta in CSV';
-	@override String get importFromCSV => 'Importa da CSV';
 	@override late final _TranslationsGlobalCsvIt csv = _TranslationsGlobalCsvIt._(_root);
 }
 
@@ -90,6 +87,7 @@ class _TranslationsSettingsIt implements TranslationsSettingsFr {
 	@override String get languageHint => 'Automatico: lingua del telefono.';
 	@override String get dateFormatHint => 'Automatico: segue la lingua.';
 	@override String get currencyHint => 'Automatico: segue la regione del telefono. Gli importi già inseriti non vengono convertiti.';
+	@override late final _TranslationsSettingsDataIt data = _TranslationsSettingsDataIt._(_root);
 }
 
 // Path: unit
@@ -267,6 +265,37 @@ class _TranslationsSettingsThemesIt implements TranslationsSettingsThemesFr {
 	@override String get dark => 'Scuro';
 }
 
+// Path: settings.data
+class _TranslationsSettingsDataIt implements TranslationsSettingsDataFr {
+	_TranslationsSettingsDataIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dati';
+	@override String get exportProfile => 'Esporta il profilo completo';
+	@override String get exportProfileHint => 'Rifornimenti, riquadri e impostazioni, per ritrovare tutto dopo una reinstallazione.';
+	@override String get importProfile => 'Importa un profilo';
+	@override String get importProfileHint => 'Sostituisce tutti i dati attuali.';
+	@override String get exportFillUps => 'Esporta i rifornimenti';
+	@override String get exportFillUpsHint => 'File CSV, leggibile in un foglio di calcolo.';
+	@override String get importFillUps => 'Importa rifornimenti';
+	@override String get importFillUpsHint => 'Aggiunge i rifornimenti di un file CSV a quelli dell\'app.';
+	@override String get deleteFillUps => 'Elimina tutti i rifornimenti';
+	@override String get deleteFillUpsHint => 'Mantiene i riquadri e le impostazioni.';
+	@override String get reset => 'Reimposta l\'app';
+	@override String get resetHint => 'Cancella i rifornimenti, i riquadri e le impostazioni.';
+	@override String importConfirm({required Object date, required Object count, required Object current}) => 'Profilo del ${date}, con ${count} rifornimenti. Sostituirà i tuoi dati attuali: ${current} rifornimenti, riquadri e impostazioni.';
+	@override String get replace => 'Sostituisci';
+	@override String get resetConfirm => 'Cancellare definitivamente tutti i rifornimenti, i riquadri e le impostazioni? Ricordati di esportare prima il profilo.';
+	@override String get resetAction => 'Reimposta';
+	@override String get profileExported => 'Profilo esportato';
+	@override String get profileImported => 'Profilo importato';
+	@override String get resetDone => 'App reimpostata';
+	@override String get invalidProfile => 'Questo file non è un profilo StatisFuel valido.';
+	@override String get newerProfile => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.';
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlaceIt implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlaceIt._(this._root);
@@ -331,7 +360,6 @@ class _TranslationsHistoryMessagesIt implements TranslationsHistoryMessagesFr {
 	// Translations
 	@override String get updated => 'Rifornimento aggiornato';
 	@override String get deleted => 'Rifornimento eliminato';
-	@override String get updatedAll => 'Tutti i rifornimenti aggiornati';
 	@override String get deletedAll => 'Tutti i rifornimenti eliminati';
 	@override String get exported => 'Esportazione CSV completata';
 	@override String get imported => 'Importazione CSV completata';
@@ -569,11 +597,8 @@ extension on TranslationsIt {
 			'global.confirm' => 'Conferma',
 			'global.delete' => 'Elimina',
 			'global.deleteAll' => 'Elimina tutto',
-			'global.updateAll' => 'Aggiorna tutto',
 			'global.yes' => 'Sì',
 			'global.no' => 'No',
-			'global.exportToCSV' => 'Esporta in CSV',
-			'global.importFromCSV' => 'Importa da CSV',
 			'global.csv.saveTitle' => 'Salva il file CSV',
 			'global.csv.exportCancelled' => 'Esportazione annullata',
 			'global.csv.importCancelled' => 'Nessun file selezionato',
@@ -592,6 +617,28 @@ extension on TranslationsIt {
 			'settings.languageHint' => 'Automatico: lingua del telefono.',
 			'settings.dateFormatHint' => 'Automatico: segue la lingua.',
 			'settings.currencyHint' => 'Automatico: segue la regione del telefono. Gli importi già inseriti non vengono convertiti.',
+			'settings.data.title' => 'Dati',
+			'settings.data.exportProfile' => 'Esporta il profilo completo',
+			'settings.data.exportProfileHint' => 'Rifornimenti, riquadri e impostazioni, per ritrovare tutto dopo una reinstallazione.',
+			'settings.data.importProfile' => 'Importa un profilo',
+			'settings.data.importProfileHint' => 'Sostituisce tutti i dati attuali.',
+			'settings.data.exportFillUps' => 'Esporta i rifornimenti',
+			'settings.data.exportFillUpsHint' => 'File CSV, leggibile in un foglio di calcolo.',
+			'settings.data.importFillUps' => 'Importa rifornimenti',
+			'settings.data.importFillUpsHint' => 'Aggiunge i rifornimenti di un file CSV a quelli dell\'app.',
+			'settings.data.deleteFillUps' => 'Elimina tutti i rifornimenti',
+			'settings.data.deleteFillUpsHint' => 'Mantiene i riquadri e le impostazioni.',
+			'settings.data.reset' => 'Reimposta l\'app',
+			'settings.data.resetHint' => 'Cancella i rifornimenti, i riquadri e le impostazioni.',
+			'settings.data.importConfirm' => ({required Object date, required Object count, required Object current}) => 'Profilo del ${date}, con ${count} rifornimenti. Sostituirà i tuoi dati attuali: ${current} rifornimenti, riquadri e impostazioni.',
+			'settings.data.replace' => 'Sostituisci',
+			'settings.data.resetConfirm' => 'Cancellare definitivamente tutti i rifornimenti, i riquadri e le impostazioni? Ricordati di esportare prima il profilo.',
+			'settings.data.resetAction' => 'Reimposta',
+			'settings.data.profileExported' => 'Profilo esportato',
+			'settings.data.profileImported' => 'Profilo importato',
+			'settings.data.resetDone' => 'App reimpostata',
+			'settings.data.invalidProfile' => 'Questo file non è un profilo StatisFuel valido.',
+			'settings.data.newerProfile' => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -658,7 +705,6 @@ extension on TranslationsIt {
 			'history.title' => 'Cronologia',
 			'history.messages.updated' => 'Rifornimento aggiornato',
 			'history.messages.deleted' => 'Rifornimento eliminato',
-			'history.messages.updatedAll' => 'Tutti i rifornimenti aggiornati',
 			'history.messages.deletedAll' => 'Tutti i rifornimenti eliminati',
 			'history.messages.exported' => 'Esportazione CSV completata',
 			'history.messages.imported' => 'Importazione CSV completata',

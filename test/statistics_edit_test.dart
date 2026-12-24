@@ -11,6 +11,7 @@ import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/statistics/cards/best_worst_fill_up_card.dart';
 import 'package:statisfuel/pages/statistics/charts/default_charts.dart';
 import 'package:statisfuel/pages/statistics/charts/stat_chart.dart';
+import 'package:statisfuel/pages/statistics/stations/station_map.dart';
 import 'package:statisfuel/pages/statistics/statistics_edit_list.dart';
 import 'package:statisfuel/pages/statistics/statistics_page.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
@@ -26,6 +27,7 @@ class _FakeRepository implements ConsumptionRepository {
             pricePerLiter: 1.7,
             liters: 35.0 + i,
             distance: 600,
+            location: Location(latitude: 48.8 + i / 100, longitude: 2.35),
           ),
       ];
 
@@ -35,6 +37,7 @@ class _FakeRepository implements ConsumptionRepository {
 }
 
 const _card = 'bestWorstFillUp';
+const _map = 'stationsMap';
 const _consumption = 'default_consumption';
 const _expenses = 'default_expenses';
 const _price = 'default_price_per_liter';
@@ -108,13 +111,13 @@ void main() {
     expect(find.byType(StatChart), findsNothing);
 
     await dragHandle(tester, 0, 130);
-    expect(await saved(), [_consumption, _expenses, _card, _price, _cost]);
+    expect(await saved(), [_map, _consumption, _card, _expenses, _price, _cost]);
 
-    await dragHandle(tester, 4, -300);
+    await dragHandle(tester, 5, -400);
     const expected = [_cost, _consumption, _expenses, _price];
     expect(
       await saved(),
-      [_cost, _consumption, _expenses, _card, _price],
+      [_cost, _map, _consumption, _card, _expenses, _price],
     );
 
     await tester.tap(find.text(t.statistics.edit.done));
@@ -151,11 +154,16 @@ void main() {
     await tester.tap(find.text(t.statistics.chart.save));
     await tester.pumpAndSettle();
     expect(find.text('Nouveau nom'), findsOneWidget);
-    expect(await saved(), [_card, _consumption, _expenses, _price, _cost]);
+    expect(
+      await saved(),
+      [_card, _map, _consumption, _expenses, _price, _cost],
+    );
 
-    // The card is deleted without confirmation.
-    await tester.tap(find.byIcon(Icons.delete_outline).first);
-    await tester.pumpAndSettle();
+    // The cards are deleted without confirmation.
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byIcon(Icons.delete_outline).first);
+      await tester.pumpAndSettle();
+    }
     expect(await saved(), [_consumption, _expenses, _price, _cost]);
 
     for (final remaining in [3, 2, 1, 0]) {
@@ -208,7 +216,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(t.global.tiles.restoreDefaults));
     await tester.pumpAndSettle();
-    expect(await saved(), [_card, _consumption, _expenses, _price, _cost]);
+    expect(
+      await saved(),
+      [_card, _map, _consumption, _expenses, _price, _cost],
+    );
   });
 
   testWidgets('keeps the charts saved by the previous version',
@@ -220,7 +231,7 @@ void main() {
     });
     await pumpPage(tester);
     expect(displayed(tester), [_price, _consumption]);
-    expect(await saved(), [_card, _price, _consumption]);
+    expect(await saved(), [_card, _map, _price, _consumption]);
   });
 
   // Plots: lines (0) and bars (1).
@@ -247,11 +258,12 @@ void main() {
     });
   }
 
-  testWidgets('a long press on the best and worst card opens the edit mode',
-      (tester) async {
-    await pumpPage(tester);
-    await tester.longPress(find.byType(BestWorstFillUpCard));
-    await tester.pumpAndSettle();
-    expect(find.byType(StatisticsEditList), findsOneWidget);
-  });
+  for (final card in [BestWorstFillUpCard, StationMap]) {
+    testWidgets('a long press on $card opens the edit mode', (tester) async {
+      await pumpPage(tester);
+      await tester.longPress(find.byType(card));
+      await tester.pumpAndSettle();
+      expect(find.byType(StatisticsEditList), findsOneWidget);
+    });
+  }
 }

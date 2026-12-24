@@ -199,6 +199,7 @@ class _TranslationsStatisticsPt implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsEditPt edit = _TranslationsStatisticsEditPt._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpPt bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpPt._(_root);
 	@override late final _TranslationsStatisticsChartPt chart = _TranslationsStatisticsChartPt._(_root);
+	@override late final _TranslationsStatisticsStationsMapPt stationsMap = _TranslationsStatisticsStationsMapPt._(_root);
 }
 
 // Path: global.forms
@@ -521,6 +522,24 @@ class _TranslationsStatisticsChartPt implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartSeriesLabelPt seriesLabel = _TranslationsStatisticsChartSeriesLabelPt._(_root);
 }
 
+// Path: statistics.stationsMap
+class _TranslationsStatisticsStationsMapPt implements TranslationsStatisticsStationsMapFr {
+	_TranslationsStatisticsStationsMapPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mapa dos abastecimentos';
+	@override String get empty => 'Nenhum abastecimento com localização neste período';
+	@override String get offline => 'Não é possível carregar o mapa sem ligação';
+	@override String get partiallyOffline => 'Sem ligação: mapa incompleto';
+	@override String get unavailable => 'O mapa está indisponível de momento';
+	@override String get retry => 'Tentar novamente';
+	@override String get open => 'Abrir o mapa em ecrã inteiro';
+	@override String get averagePrice => 'Preço médio';
+	@override String get lastFillUp => 'Último abastecimento';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindPt implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindPt._(this._root);
@@ -805,6 +824,15 @@ extension on TranslationsPt {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (média de ${count} abastecimentos)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/mês)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (média/mês)',
+			'statistics.stationsMap.title' => 'Mapa dos abastecimentos',
+			'statistics.stationsMap.empty' => 'Nenhum abastecimento com localização neste período',
+			'statistics.stationsMap.offline' => 'Não é possível carregar o mapa sem ligação',
+			'statistics.stationsMap.partiallyOffline' => 'Sem ligação: mapa incompleto',
+			'statistics.stationsMap.unavailable' => 'O mapa está indisponível de momento',
+			'statistics.stationsMap.retry' => 'Tentar novamente',
+			'statistics.stationsMap.open' => 'Abrir o mapa em ecrã inteiro',
+			'statistics.stationsMap.averagePrice' => 'Preço médio',
+			'statistics.stationsMap.lastFillUp' => 'Último abastecimento',
 			_ => null,
 		};
 	}

@@ -277,6 +277,17 @@
         "monthlySum": "$metric (total/month)",
         "monthlyAverage": "$metric (avg./month)"
       }
+    },
+    "stationsMap": {
+      "title": "Map of fill-up locations",
+      "empty": "No fill-up with a location in this period",
+      "offline": "The map cannot be loaded offline",
+      "partiallyOffline": "Offline: incomplete map",
+      "unavailable": "The map is currently unavailable",
+      "retry": "Try again",
+      "open": "Open the map in full screen",
+      "averagePrice": "Average price",
+      "lastFillUp": "Last fill-up"
     }
   }
 }

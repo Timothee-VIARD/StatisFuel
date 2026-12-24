@@ -6,6 +6,7 @@ import 'package:statisfuel/global/edit_menu.dart';
 import 'package:statisfuel/global/period/period_selector.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/statistics/cards/best_worst_fill_up_card.dart';
+import 'package:statisfuel/pages/statistics/cards/stations_map_card.dart';
 import 'package:statisfuel/pages/statistics/charts/stat_chart.dart';
 import 'package:statisfuel/pages/statistics/state/cubit.dart';
 import 'package:statisfuel/pages/statistics/state/state.dart';
@@ -108,6 +109,8 @@ class StatisticsPage extends StatelessWidget {
                 ),
               CardTile(type: StatisticsCardType.bestWorstFillUp) =>
                 BestWorstFillUpCard(data: state.consumptions, from: from),
+              CardTile(type: StatisticsCardType.stationsMap) =>
+                StationsMapCard(data: state.consumptions, from: from),
             },
           ),
       ],

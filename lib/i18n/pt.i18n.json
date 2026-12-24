@@ -277,6 +277,17 @@
         "monthlySum": "$metric (total/mês)",
         "monthlyAverage": "$metric (média/mês)"
       }
+    },
+    "stationsMap": {
+      "title": "Mapa dos abastecimentos",
+      "empty": "Nenhum abastecimento com localização neste período",
+      "offline": "Não é possível carregar o mapa sem ligação",
+      "partiallyOffline": "Sem ligação: mapa incompleto",
+      "unavailable": "O mapa está indisponível de momento",
+      "retry": "Tentar novamente",
+      "open": "Abrir o mapa em ecrã inteiro",
+      "averagePrice": "Preço médio",
+      "lastFillUp": "Último abastecimento"
     }
   }
 }

@@ -199,6 +199,7 @@ class _TranslationsStatisticsEs implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsEditEs edit = _TranslationsStatisticsEditEs._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpEs bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEs._(_root);
 	@override late final _TranslationsStatisticsChartEs chart = _TranslationsStatisticsChartEs._(_root);
+	@override late final _TranslationsStatisticsStationsMapEs stationsMap = _TranslationsStatisticsStationsMapEs._(_root);
 }
 
 // Path: global.forms
@@ -521,6 +522,24 @@ class _TranslationsStatisticsChartEs implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartSeriesLabelEs seriesLabel = _TranslationsStatisticsChartSeriesLabelEs._(_root);
 }
 
+// Path: statistics.stationsMap
+class _TranslationsStatisticsStationsMapEs implements TranslationsStatisticsStationsMapFr {
+	_TranslationsStatisticsStationsMapEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mapa de los repostajes';
+	@override String get empty => 'Ningún repostaje con ubicación en este período';
+	@override String get offline => 'No se puede cargar el mapa sin conexión';
+	@override String get partiallyOffline => 'Sin conexión: mapa incompleto';
+	@override String get unavailable => 'El mapa no está disponible en este momento';
+	@override String get retry => 'Reintentar';
+	@override String get open => 'Abrir el mapa en pantalla completa';
+	@override String get averagePrice => 'Precio medio';
+	@override String get lastFillUp => 'Último repostaje';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindEs implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindEs._(this._root);
@@ -805,6 +824,15 @@ extension on TranslationsEs {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (media de ${count} repostajes)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/mes)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (media/mes)',
+			'statistics.stationsMap.title' => 'Mapa de los repostajes',
+			'statistics.stationsMap.empty' => 'Ningún repostaje con ubicación en este período',
+			'statistics.stationsMap.offline' => 'No se puede cargar el mapa sin conexión',
+			'statistics.stationsMap.partiallyOffline' => 'Sin conexión: mapa incompleto',
+			'statistics.stationsMap.unavailable' => 'El mapa no está disponible en este momento',
+			'statistics.stationsMap.retry' => 'Reintentar',
+			'statistics.stationsMap.open' => 'Abrir el mapa en pantalla completa',
+			'statistics.stationsMap.averagePrice' => 'Precio medio',
+			'statistics.stationsMap.lastFillUp' => 'Último repostaje',
 			_ => null,
 		};
 	}

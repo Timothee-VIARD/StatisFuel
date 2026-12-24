@@ -277,6 +277,17 @@
         "monthlySum": "$metric (Summe/Monat)",
         "monthlyAverage": "$metric (Ø/Monat)"
       }
+    },
+    "stationsMap": {
+      "title": "Karte der Tankorte",
+      "empty": "Keine Tankfüllung mit Standort in diesem Zeitraum",
+      "offline": "Die Karte kann offline nicht geladen werden",
+      "partiallyOffline": "Offline: unvollständige Karte",
+      "unavailable": "Die Karte ist derzeit nicht verfügbar",
+      "retry": "Erneut versuchen",
+      "open": "Karte im Vollbild öffnen",
+      "averagePrice": "Durchschnittspreis",
+      "lastFillUp": "Letzte Füllung"
     }
   }
 }

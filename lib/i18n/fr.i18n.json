@@ -277,6 +277,17 @@
         "monthlySum": "$metric (total/mois)",
         "monthlyAverage": "$metric (moy./mois)"
       }
+    },
+    "stationsMap": {
+      "title": "Carte des lieux de pleins",
+      "empty": "Aucun plein localisé sur cette période",
+      "offline": "Impossible de charger la carte hors connexion",
+      "partiallyOffline": "Hors connexion : carte incomplète",
+      "unavailable": "La carte est indisponible pour le moment",
+      "retry": "Réessayer",
+      "open": "Ouvrir la carte en plein écran",
+      "averagePrice": "Prix moyen",
+      "lastFillUp": "Dernier plein"
     }
   }
 }

@@ -337,6 +337,7 @@ class TranslationsStatisticsFr {
 	late final TranslationsStatisticsEditFr edit = TranslationsStatisticsEditFr._(_root);
 	late final TranslationsStatisticsBestWorstFillUpFr bestWorstFillUp = TranslationsStatisticsBestWorstFillUpFr._(_root);
 	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
+	late final TranslationsStatisticsStationsMapFr stationsMap = TranslationsStatisticsStationsMapFr._(_root);
 }
 
 // Path: global.forms
@@ -932,6 +933,42 @@ class TranslationsStatisticsChartFr {
 	late final TranslationsStatisticsChartSeriesLabelFr seriesLabel = TranslationsStatisticsChartSeriesLabelFr._(_root);
 }
 
+// Path: statistics.stationsMap
+class TranslationsStatisticsStationsMapFr {
+	TranslationsStatisticsStationsMapFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Carte des lieux de pleins'
+	String get title => 'Carte des lieux de pleins';
+
+	/// fr: 'Aucun plein localisé sur cette période'
+	String get empty => 'Aucun plein localisé sur cette période';
+
+	/// fr: 'Impossible de charger la carte hors connexion'
+	String get offline => 'Impossible de charger la carte hors connexion';
+
+	/// fr: 'Hors connexion : carte incomplète'
+	String get partiallyOffline => 'Hors connexion : carte incomplète';
+
+	/// fr: 'La carte est indisponible pour le moment'
+	String get unavailable => 'La carte est indisponible pour le moment';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
+
+	/// fr: 'Ouvrir la carte en plein écran'
+	String get open => 'Ouvrir la carte en plein écran';
+
+	/// fr: 'Prix moyen'
+	String get averagePrice => 'Prix moyen';
+
+	/// fr: 'Dernier plein'
+	String get lastFillUp => 'Dernier plein';
+}
+
 // Path: statistics.chart.kind
 class TranslationsStatisticsChartKindFr {
 	TranslationsStatisticsChartKindFr._(this._root);
@@ -1250,6 +1287,15 @@ extension on Translations {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (moy. ${count} pleins)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/mois)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (moy./mois)',
+			'statistics.stationsMap.title' => 'Carte des lieux de pleins',
+			'statistics.stationsMap.empty' => 'Aucun plein localisé sur cette période',
+			'statistics.stationsMap.offline' => 'Impossible de charger la carte hors connexion',
+			'statistics.stationsMap.partiallyOffline' => 'Hors connexion : carte incomplète',
+			'statistics.stationsMap.unavailable' => 'La carte est indisponible pour le moment',
+			'statistics.stationsMap.retry' => 'Réessayer',
+			'statistics.stationsMap.open' => 'Ouvrir la carte en plein écran',
+			'statistics.stationsMap.averagePrice' => 'Prix moyen',
+			'statistics.stationsMap.lastFillUp' => 'Dernier plein',
 			_ => null,
 		};
 	}

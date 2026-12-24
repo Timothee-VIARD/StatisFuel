@@ -277,6 +277,17 @@
         "monthlySum": "$metric (totale/mese)",
         "monthlyAverage": "$metric (media/mese)"
       }
+    },
+    "stationsMap": {
+      "title": "Mappa dei rifornimenti",
+      "empty": "Nessun rifornimento con posizione in questo periodo",
+      "offline": "Impossibile caricare la mappa offline",
+      "partiallyOffline": "Offline: mappa incompleta",
+      "unavailable": "La mappa non è al momento disponibile",
+      "retry": "Riprova",
+      "open": "Apri la mappa a schermo intero",
+      "averagePrice": "Prezzo medio",
+      "lastFillUp": "Ultimo rifornimento"
     }
   }
 }

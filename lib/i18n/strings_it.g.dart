@@ -199,6 +199,7 @@ class _TranslationsStatisticsIt implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsEditIt edit = _TranslationsStatisticsEditIt._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpIt bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpIt._(_root);
 	@override late final _TranslationsStatisticsChartIt chart = _TranslationsStatisticsChartIt._(_root);
+	@override late final _TranslationsStatisticsStationsMapIt stationsMap = _TranslationsStatisticsStationsMapIt._(_root);
 }
 
 // Path: global.forms
@@ -521,6 +522,24 @@ class _TranslationsStatisticsChartIt implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartSeriesLabelIt seriesLabel = _TranslationsStatisticsChartSeriesLabelIt._(_root);
 }
 
+// Path: statistics.stationsMap
+class _TranslationsStatisticsStationsMapIt implements TranslationsStatisticsStationsMapFr {
+	_TranslationsStatisticsStationsMapIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mappa dei rifornimenti';
+	@override String get empty => 'Nessun rifornimento con posizione in questo periodo';
+	@override String get offline => 'Impossibile caricare la mappa offline';
+	@override String get partiallyOffline => 'Offline: mappa incompleta';
+	@override String get unavailable => 'La mappa non è al momento disponibile';
+	@override String get retry => 'Riprova';
+	@override String get open => 'Apri la mappa a schermo intero';
+	@override String get averagePrice => 'Prezzo medio';
+	@override String get lastFillUp => 'Ultimo rifornimento';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindIt implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindIt._(this._root);
@@ -805,6 +824,15 @@ extension on TranslationsIt {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (media di ${count} rifornimenti)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (totale/mese)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (media/mese)',
+			'statistics.stationsMap.title' => 'Mappa dei rifornimenti',
+			'statistics.stationsMap.empty' => 'Nessun rifornimento con posizione in questo periodo',
+			'statistics.stationsMap.offline' => 'Impossibile caricare la mappa offline',
+			'statistics.stationsMap.partiallyOffline' => 'Offline: mappa incompleta',
+			'statistics.stationsMap.unavailable' => 'La mappa non è al momento disponibile',
+			'statistics.stationsMap.retry' => 'Riprova',
+			'statistics.stationsMap.open' => 'Apri la mappa a schermo intero',
+			'statistics.stationsMap.averagePrice' => 'Prezzo medio',
+			'statistics.stationsMap.lastFillUp' => 'Ultimo rifornimento',
 			_ => null,
 		};
 	}

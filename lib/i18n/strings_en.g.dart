@@ -199,6 +199,7 @@ class _TranslationsStatisticsEn implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsEditEn edit = _TranslationsStatisticsEditEn._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpEn bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEn._(_root);
 	@override late final _TranslationsStatisticsChartEn chart = _TranslationsStatisticsChartEn._(_root);
+	@override late final _TranslationsStatisticsStationsMapEn stationsMap = _TranslationsStatisticsStationsMapEn._(_root);
 }
 
 // Path: global.forms
@@ -521,6 +522,24 @@ class _TranslationsStatisticsChartEn implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartSeriesLabelEn seriesLabel = _TranslationsStatisticsChartSeriesLabelEn._(_root);
 }
 
+// Path: statistics.stationsMap
+class _TranslationsStatisticsStationsMapEn implements TranslationsStatisticsStationsMapFr {
+	_TranslationsStatisticsStationsMapEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Map of fill-up locations';
+	@override String get empty => 'No fill-up with a location in this period';
+	@override String get offline => 'The map cannot be loaded offline';
+	@override String get partiallyOffline => 'Offline: incomplete map';
+	@override String get unavailable => 'The map is currently unavailable';
+	@override String get retry => 'Try again';
+	@override String get open => 'Open the map in full screen';
+	@override String get averagePrice => 'Average price';
+	@override String get lastFillUp => 'Last fill-up';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindEn implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindEn._(this._root);
@@ -805,6 +824,15 @@ extension on TranslationsEn {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (avg. of ${count} fill-ups)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/month)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (avg./month)',
+			'statistics.stationsMap.title' => 'Map of fill-up locations',
+			'statistics.stationsMap.empty' => 'No fill-up with a location in this period',
+			'statistics.stationsMap.offline' => 'The map cannot be loaded offline',
+			'statistics.stationsMap.partiallyOffline' => 'Offline: incomplete map',
+			'statistics.stationsMap.unavailable' => 'The map is currently unavailable',
+			'statistics.stationsMap.retry' => 'Try again',
+			'statistics.stationsMap.open' => 'Open the map in full screen',
+			'statistics.stationsMap.averagePrice' => 'Average price',
+			'statistics.stationsMap.lastFillUp' => 'Last fill-up',
 			_ => null,
 		};
 	}

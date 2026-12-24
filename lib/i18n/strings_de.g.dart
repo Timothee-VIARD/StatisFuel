@@ -199,6 +199,7 @@ class _TranslationsStatisticsDe implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsEditDe edit = _TranslationsStatisticsEditDe._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpDe bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpDe._(_root);
 	@override late final _TranslationsStatisticsChartDe chart = _TranslationsStatisticsChartDe._(_root);
+	@override late final _TranslationsStatisticsStationsMapDe stationsMap = _TranslationsStatisticsStationsMapDe._(_root);
 }
 
 // Path: global.forms
@@ -521,6 +522,24 @@ class _TranslationsStatisticsChartDe implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartSeriesLabelDe seriesLabel = _TranslationsStatisticsChartSeriesLabelDe._(_root);
 }
 
+// Path: statistics.stationsMap
+class _TranslationsStatisticsStationsMapDe implements TranslationsStatisticsStationsMapFr {
+	_TranslationsStatisticsStationsMapDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Karte der Tankorte';
+	@override String get empty => 'Keine Tankfüllung mit Standort in diesem Zeitraum';
+	@override String get offline => 'Die Karte kann offline nicht geladen werden';
+	@override String get partiallyOffline => 'Offline: unvollständige Karte';
+	@override String get unavailable => 'Die Karte ist derzeit nicht verfügbar';
+	@override String get retry => 'Erneut versuchen';
+	@override String get open => 'Karte im Vollbild öffnen';
+	@override String get averagePrice => 'Durchschnittspreis';
+	@override String get lastFillUp => 'Letzte Füllung';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindDe implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindDe._(this._root);
@@ -805,6 +824,15 @@ extension on TranslationsDe {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (Ø ${count} Tankfüllungen)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (Summe/Monat)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (Ø/Monat)',
+			'statistics.stationsMap.title' => 'Karte der Tankorte',
+			'statistics.stationsMap.empty' => 'Keine Tankfüllung mit Standort in diesem Zeitraum',
+			'statistics.stationsMap.offline' => 'Die Karte kann offline nicht geladen werden',
+			'statistics.stationsMap.partiallyOffline' => 'Offline: unvollständige Karte',
+			'statistics.stationsMap.unavailable' => 'Die Karte ist derzeit nicht verfügbar',
+			'statistics.stationsMap.retry' => 'Erneut versuchen',
+			'statistics.stationsMap.open' => 'Karte im Vollbild öffnen',
+			'statistics.stationsMap.averagePrice' => 'Durchschnittspreis',
+			'statistics.stationsMap.lastFillUp' => 'Letzte Füllung',
 			_ => null,
 		};
 	}

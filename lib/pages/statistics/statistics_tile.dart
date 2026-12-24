@@ -6,7 +6,8 @@ import 'package:statisfuel/pages/statistics/charts/default_charts.dart';
 /// Cards of the statistics page that are not charts. Each one is displayed at
 /// most once. The names are saved: renaming one removes it for the users.
 enum StatisticsCardType {
-  bestWorstFillUp(Icons.swap_vert);
+  bestWorstFillUp(Icons.swap_vert),
+  stationsMap(Icons.map_outlined);
 
   final IconData icon;
 
@@ -14,6 +15,7 @@ enum StatisticsCardType {
 
   String get title => switch (this) {
         bestWorstFillUp => t.statistics.bestWorstFillUp.title,
+        stationsMap => t.statistics.stationsMap.title,
       };
 }
 

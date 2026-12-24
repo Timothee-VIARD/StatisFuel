@@ -4,6 +4,7 @@ import 'package:statisfuel/global/profile/profile_cubit.dart';
 import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/pages/history/history_page.dart';
 import 'package:statisfuel/theme/app_config.dart';
+import 'package:statisfuel/utils/insets.dart';
 
 import '../global/bottom_navigation_bar/bottom_navigation_bar.dart';
 import '../global/header.dart';
@@ -75,7 +76,11 @@ class _MainPageState extends State<MainPage> {
       body: Padding(
         padding: EdgeInsets.only(
           top: MediaQuery.of(context).padding.top + AppConfig.padding * 3,
-          bottom: AppConfig.padding * 3,
+          bottom: bottomSpaceOf(
+            context,
+            AppConfig.padding * 3,
+            ignoreKeyboard: true,
+          ),
         ),
         child: Column(
           spacing: AppConfig.spacing,

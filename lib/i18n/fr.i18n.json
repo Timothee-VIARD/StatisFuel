@@ -74,6 +74,50 @@
       "resetDone": "Application réinitialisée",
       "invalidProfile": "Ce fichier n'est pas un profil StatisFuel valide.",
       "newerProfile": "Ce profil vient d'une version plus récente : mettez l'app à jour."
+    },
+    "privacy": {
+      "section": "Confidentialité",
+      "title": "Politique de confidentialité",
+      "hint": "Ce que l'app fait de vos données.",
+      "updated": "Dernière mise à jour : 24 décembre 2026",
+      "sections": [
+        {
+          "title": "Vos données restent sur votre téléphone",
+          "text": "Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n'a ni compte, ni publicité, ni outil de mesure d'audience. L'app n'envoie pas vos données au développeur, qui n'a pas de serveur pour les recevoir."
+        },
+        {
+          "title": "Votre position",
+          "text": "La position est facultative : vous pouvez saisir l'adresse vous-même ou laisser le lieu vide. Si vous l'autorisez, elle est lue uniquement quand le formulaire d'un plein est ouvert, pour remplir son lieu, jamais en arrière-plan. Vous pouvez retirer cette autorisation dans les réglages d'Android."
+        },
+        {
+          "title": "La recherche d'adresse",
+          "text": "Pour trouver une adresse à partir d'une position, ou l'inverse, l'app envoie cette position ou cette adresse au service d'adresses d'Android, en général fourni par Google, qui la traite selon ses propres règles de confidentialité."
+        },
+        {
+          "title": "La carte",
+          "text": "La carte des lieux de pleins est téléchargée depuis les serveurs d'OpenStreetMap. Comme pour tout site web, ils reçoivent votre adresse IP, le nom de l'app et les zones de carte affichées, mais pas la liste de vos pleins. Leur politique : https://osmfoundation.org/wiki/Privacy_Policy"
+        },
+        {
+          "title": "Exports et sauvegardes",
+          "text": "Les fichiers que vous exportez sont enregistrés à l'endroit que vous choisissez. Ils ne sont pas chiffrés et contiennent les lieux de vos pleins : partagez-les avec prudence. Si la sauvegarde d'Android est activée sur votre téléphone, elle peut copier les données de l'app dans votre compte Google."
+        },
+        {
+          "title": "Durée de conservation et suppression",
+          "text": "Vos données sont gardées jusqu'à ce que vous les supprimiez : un plein depuis l'historique, ou tout depuis Paramètres > Données. Désinstaller l'app les efface aussi du téléphone. Les fichiers exportés et les sauvegardes d'Android sont à supprimer séparément."
+        },
+        {
+          "title": "Sécurité",
+          "text": "Les données sont enregistrées dans l'espace privé de l'app, auquel les autres apps n'ont pas accès. La carte est téléchargée par une connexion chiffrée (HTTPS)."
+        },
+        {
+          "title": "Google Play",
+          "text": "Si vous installez l'app depuis Google Play, Google peut fournir au développeur des statistiques et des rapports de plantage qui ne vous identifient pas, selon les réglages de votre téléphone."
+        },
+        {
+          "title": "Contact et modifications",
+          "text": "Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n'y écrivez pas d'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici."
+        }
+      ]
     }
   },
   "unit": {
@@ -97,7 +141,13 @@
       "utiliserMaPositionActuelle": "Utiliser ma position actuelle",
       "hint": "Adresse ou ville",
       "unavailable": "Position indisponible, vous pouvez saisir l'adresse.",
-      "notFound": "Adresse introuvable : elle sera enregistrée telle quelle."
+      "notFound": "Adresse introuvable : elle sera enregistrée telle quelle.",
+      "permission": {
+        "title": "Utiliser votre position ?",
+        "text": "Votre position sert à remplir le lieu du plein et à le placer sur la carte. Elle est lue seulement quand vous ajoutez ou modifiez un plein, et enregistrée sur votre téléphone. Le service d'adresses d'Android la reçoit pour trouver l'adresse.\n\nUne fois l'accès autorisé, le lieu se remplira tout seul à chaque nouveau plein.",
+        "accept": "Continuer",
+        "refuse": "Pas maintenant"
+      }
     },
     "date": "Date",
     "newConsumption": "Nouvelle consommation",

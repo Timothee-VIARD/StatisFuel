@@ -5,6 +5,8 @@ import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/global/region/widgets/region_settings.dart';
 import 'package:statisfuel/global/theme/widgets/theme_switcher.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
+import 'package:statisfuel/pages/settings/privacy_page.dart';
+import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -34,6 +36,21 @@ class SettingsPage extends StatelessWidget {
               const SizedBox(height: AppConfig.spacing * 4),
               _sectionTitle(context, t.settings.data.title),
               const DataSettings(),
+              const SizedBox(height: AppConfig.spacing * 4),
+              _sectionTitle(context, t.settings.privacy.section),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  Icons.privacy_tip_outlined,
+                  color: accentColorOf(context),
+                ),
+                title: Text(t.settings.privacy.title),
+                subtitle: Text(t.settings.privacy.hint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const PrivacyPage()),
+                ),
+              ),
             ],
           ),
         ),

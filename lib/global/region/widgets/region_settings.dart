@@ -6,6 +6,7 @@ import 'package:statisfuel/global/region/cubit/region_state.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_config.dart';
+import 'package:statisfuel/utils/insets.dart';
 
 /// Name of each language, in this language.
 extension on AppLocale {
@@ -146,7 +147,9 @@ class _RegionTile<T extends Object> extends StatelessWidget {
           Flexible(
             child: ListView(
               shrinkWrap: true,
-              padding: const EdgeInsets.only(bottom: AppConfig.padding * 2),
+              padding: EdgeInsets.only(
+                bottom: bottomSpaceOf(context, AppConfig.padding * 2),
+              ),
               children: [
                 for (final value in [null, ...values])
                   ListTile(

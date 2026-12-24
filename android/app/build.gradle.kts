@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     // Le plugin Flutter doit être appliqué après Android et Kotlin.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Clé de signature, créée par scripts/create_signing_key.ps1 (hors de git).
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.reader(Charsets.UTF_8).use { load(it) }
+}
+val hasSigningKey = keyProperties.isNotEmpty()
 
 android {
     // 1. Ton namespace (utilisé en interne par Android Studio)
@@ -30,12 +39,30 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasSigningKey) {
+            create("release") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("password")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("password")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Pour tester sur Firebase, utiliser la clé debug suffit dans un premier temps.
-            // Quand tu iras sur le Play Store, il faudra configurer une vraie clé de signature.
-            signingConfig = signingConfigs.getByName("debug")
+            // Sans la clé, un APK reste possible pour des essais, signé avec
+            // la clé debug de ce PC.
+            signingConfig = signingConfigs.getByName(if (hasSigningKey) "release" else "debug")
         }
+    }
+}
+
+// Le Play Store refuse la clé debug : autant le savoir avant le build.
+gradle.taskGraph.whenReady {
+    if (!hasSigningKey && allTasks.any { it.name == "bundleRelease" }) {
+        throw GradleException("Clé de signature absente : lance scripts/create_signing_key.ps1")
     }
 }
 

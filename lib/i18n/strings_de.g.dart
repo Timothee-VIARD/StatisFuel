@@ -88,6 +88,7 @@ class _TranslationsSettingsDe implements TranslationsSettingsFr {
 	@override String get dateFormatHint => 'Automatisch: folgt der Sprache.';
 	@override String get currencyHint => 'Automatisch: folgt der Region des Telefons. Bereits erfasste Beträge werden nicht umgerechnet.';
 	@override late final _TranslationsSettingsDataDe data = _TranslationsSettingsDataDe._(_root);
+	@override late final _TranslationsSettingsPrivacyDe privacy = _TranslationsSettingsPrivacyDe._(_root);
 }
 
 // Path: unit
@@ -298,6 +299,30 @@ class _TranslationsSettingsDataDe implements TranslationsSettingsDataFr {
 	@override String get newerProfile => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.';
 }
 
+// Path: settings.privacy
+class _TranslationsSettingsPrivacyDe implements TranslationsSettingsPrivacyFr {
+	_TranslationsSettingsPrivacyDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Datenschutz';
+	@override String get title => 'Datenschutzerklärung';
+	@override String get hint => 'Was die App mit Ihren Daten macht.';
+	@override String get updated => 'Letzte Aktualisierung: 24. Dezember 2026';
+	@override List<dynamic> get sections => [
+		_TranslationsSettingsPrivacy$sections$0i0$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i1$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i2$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i3$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i4$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i5$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i6$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i7$De._(_root),
+		_TranslationsSettingsPrivacy$sections$0i8$De._(_root),
+	];
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlaceDe implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlaceDe._(this._root);
@@ -310,6 +335,7 @@ class _TranslationsConsumptionPlaceDe implements TranslationsConsumptionPlaceFr 
 	@override String get hint => 'Adresse oder Stadt';
 	@override String get unavailable => 'Standort nicht verfügbar, Sie können die Adresse eingeben.';
 	@override String get notFound => 'Adresse nicht gefunden: Sie wird unverändert gespeichert.';
+	@override late final _TranslationsConsumptionPlacePermissionDe permission = _TranslationsConsumptionPlacePermissionDe._(_root);
 }
 
 // Path: consumption.form
@@ -540,6 +566,118 @@ class _TranslationsStatisticsStationsMapDe implements TranslationsStatisticsStat
 	@override String get lastFillUp => 'Letzte Füllung';
 }
 
+// Path: settings.privacy.sections.0
+class _TranslationsSettingsPrivacy$sections$0i0$De implements TranslationsSettingsPrivacy$sections$0i0$Fr {
+	_TranslationsSettingsPrivacy$sections$0i0$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ihre Daten bleiben auf Ihrem Telefon';
+	@override String get text => 'Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. StatisFuel hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat.';
+}
+
+// Path: settings.privacy.sections.1
+class _TranslationsSettingsPrivacy$sections$0i1$De implements TranslationsSettingsPrivacy$sections$0i1$Fr {
+	_TranslationsSettingsPrivacy$sections$0i1$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ihr Standort';
+	@override String get text => 'Der Standort ist freiwillig: Sie können die Adresse selbst eingeben oder den Ort leer lassen. Wenn Sie ihn erlauben, wird er nur gelesen, während das Formular einer Tankfüllung geöffnet ist, um deren Ort auszufüllen, nie im Hintergrund. Sie können diese Berechtigung in den Android-Einstellungen widerrufen.';
+}
+
+// Path: settings.privacy.sections.2
+class _TranslationsSettingsPrivacy$sections$0i2$De implements TranslationsSettingsPrivacy$sections$0i2$Fr {
+	_TranslationsSettingsPrivacy$sections$0i2$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Die Adresssuche';
+	@override String get text => 'Um eine Adresse zu einem Standort zu finden oder umgekehrt, sendet die App diesen Standort oder diese Adresse an den Adressdienst von Android, der meist von Google bereitgestellt wird und sie nach seinen eigenen Datenschutzregeln verarbeitet.';
+}
+
+// Path: settings.privacy.sections.3
+class _TranslationsSettingsPrivacy$sections$0i3$De implements TranslationsSettingsPrivacy$sections$0i3$Fr {
+	_TranslationsSettingsPrivacy$sections$0i3$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Die Karte';
+	@override String get text => 'Die Karte der Tankorte wird von den Servern von OpenStreetMap geladen. Wie bei jeder Website erhalten diese Ihre IP-Adresse, den Namen der App und die angezeigten Kartenbereiche, aber nicht die Liste Ihrer Tankfüllungen. Deren Datenschutzerklärung: https://osmfoundation.org/wiki/Privacy_Policy';
+}
+
+// Path: settings.privacy.sections.4
+class _TranslationsSettingsPrivacy$sections$0i4$De implements TranslationsSettingsPrivacy$sections$0i4$Fr {
+	_TranslationsSettingsPrivacy$sections$0i4$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Exporte und Sicherungen';
+	@override String get text => 'Exportierte Dateien werden an dem von Ihnen gewählten Ort gespeichert. Sie sind nicht verschlüsselt und enthalten die Orte Ihrer Tankfüllungen: Geben Sie sie mit Bedacht weiter. Wenn die Android-Sicherung auf Ihrem Telefon aktiviert ist, kann sie die Daten der App in Ihr Google-Konto kopieren.';
+}
+
+// Path: settings.privacy.sections.5
+class _TranslationsSettingsPrivacy$sections$0i5$De implements TranslationsSettingsPrivacy$sections$0i5$Fr {
+	_TranslationsSettingsPrivacy$sections$0i5$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Speicherdauer und Löschung';
+	@override String get text => 'Ihre Daten bleiben gespeichert, bis Sie sie löschen: eine Tankfüllung im Verlauf oder alles in den Einstellungen im Abschnitt für Daten. Das Deinstallieren der App löscht sie ebenfalls vom Telefon. Exportierte Dateien und Android-Sicherungen müssen separat gelöscht werden.';
+}
+
+// Path: settings.privacy.sections.6
+class _TranslationsSettingsPrivacy$sections$0i6$De implements TranslationsSettingsPrivacy$sections$0i6$Fr {
+	_TranslationsSettingsPrivacy$sections$0i6$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sicherheit';
+	@override String get text => 'Die Daten werden im privaten Speicher der App abgelegt, auf den andere Apps keinen Zugriff haben. Die Karte wird über eine verschlüsselte Verbindung (HTTPS) geladen.';
+}
+
+// Path: settings.privacy.sections.7
+class _TranslationsSettingsPrivacy$sections$0i7$De implements TranslationsSettingsPrivacy$sections$0i7$Fr {
+	_TranslationsSettingsPrivacy$sections$0i7$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Google Play';
+	@override String get text => 'Wenn Sie die App über Google Play installieren, kann Google dem Entwickler je nach den Einstellungen Ihres Telefons Statistiken und Absturzberichte bereitstellen, die Sie nicht identifizieren.';
+}
+
+// Path: settings.privacy.sections.8
+class _TranslationsSettingsPrivacy$sections$0i8$De implements TranslationsSettingsPrivacy$sections$0i8$Fr {
+	_TranslationsSettingsPrivacy$sections$0i8$De._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kontakt und Änderungen';
+	@override String get text => 'Der Entwickler von StatisFuel ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt.';
+}
+
+// Path: consumption.place.permission
+class _TranslationsConsumptionPlacePermissionDe implements TranslationsConsumptionPlacePermissionFr {
+	_TranslationsConsumptionPlacePermissionDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Standort verwenden?';
+	@override String get text => 'Ihr Standort dient dazu, den Ort der Tankfüllung auszufüllen und auf der Karte anzuzeigen. Er wird nur gelesen, wenn Sie eine Tankfüllung hinzufügen oder bearbeiten, und auf Ihrem Telefon gespeichert. Der Adressdienst von Android erhält ihn, um die Adresse zu finden.\n\nSobald der Zugriff erlaubt ist, wird der Ort bei jeder neuen Tankfüllung automatisch ausgefüllt.';
+	@override String get accept => 'Weiter';
+	@override String get refuse => 'Nicht jetzt';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindDe implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindDe._(this._root);
@@ -671,6 +809,28 @@ extension on TranslationsDe {
 			'settings.data.resetDone' => 'App zurückgesetzt',
 			'settings.data.invalidProfile' => 'Diese Datei ist kein gültiges StatisFuel-Profil.',
 			'settings.data.newerProfile' => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.',
+			'settings.privacy.section' => 'Datenschutz',
+			'settings.privacy.title' => 'Datenschutzerklärung',
+			'settings.privacy.hint' => 'Was die App mit Ihren Daten macht.',
+			'settings.privacy.updated' => 'Letzte Aktualisierung: 24. Dezember 2026',
+			'settings.privacy.sections.0.title' => 'Ihre Daten bleiben auf Ihrem Telefon',
+			'settings.privacy.sections.0.text' => 'Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. StatisFuel hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat.',
+			'settings.privacy.sections.1.title' => 'Ihr Standort',
+			'settings.privacy.sections.1.text' => 'Der Standort ist freiwillig: Sie können die Adresse selbst eingeben oder den Ort leer lassen. Wenn Sie ihn erlauben, wird er nur gelesen, während das Formular einer Tankfüllung geöffnet ist, um deren Ort auszufüllen, nie im Hintergrund. Sie können diese Berechtigung in den Android-Einstellungen widerrufen.',
+			'settings.privacy.sections.2.title' => 'Die Adresssuche',
+			'settings.privacy.sections.2.text' => 'Um eine Adresse zu einem Standort zu finden oder umgekehrt, sendet die App diesen Standort oder diese Adresse an den Adressdienst von Android, der meist von Google bereitgestellt wird und sie nach seinen eigenen Datenschutzregeln verarbeitet.',
+			'settings.privacy.sections.3.title' => 'Die Karte',
+			'settings.privacy.sections.3.text' => 'Die Karte der Tankorte wird von den Servern von OpenStreetMap geladen. Wie bei jeder Website erhalten diese Ihre IP-Adresse, den Namen der App und die angezeigten Kartenbereiche, aber nicht die Liste Ihrer Tankfüllungen. Deren Datenschutzerklärung: https://osmfoundation.org/wiki/Privacy_Policy',
+			'settings.privacy.sections.4.title' => 'Exporte und Sicherungen',
+			'settings.privacy.sections.4.text' => 'Exportierte Dateien werden an dem von Ihnen gewählten Ort gespeichert. Sie sind nicht verschlüsselt und enthalten die Orte Ihrer Tankfüllungen: Geben Sie sie mit Bedacht weiter. Wenn die Android-Sicherung auf Ihrem Telefon aktiviert ist, kann sie die Daten der App in Ihr Google-Konto kopieren.',
+			'settings.privacy.sections.5.title' => 'Speicherdauer und Löschung',
+			'settings.privacy.sections.5.text' => 'Ihre Daten bleiben gespeichert, bis Sie sie löschen: eine Tankfüllung im Verlauf oder alles in den Einstellungen im Abschnitt für Daten. Das Deinstallieren der App löscht sie ebenfalls vom Telefon. Exportierte Dateien und Android-Sicherungen müssen separat gelöscht werden.',
+			'settings.privacy.sections.6.title' => 'Sicherheit',
+			'settings.privacy.sections.6.text' => 'Die Daten werden im privaten Speicher der App abgelegt, auf den andere Apps keinen Zugriff haben. Die Karte wird über eine verschlüsselte Verbindung (HTTPS) geladen.',
+			'settings.privacy.sections.7.title' => 'Google Play',
+			'settings.privacy.sections.7.text' => 'Wenn Sie die App über Google Play installieren, kann Google dem Entwickler je nach den Einstellungen Ihres Telefons Statistiken und Absturzberichte bereitstellen, die Sie nicht identifizieren.',
+			'settings.privacy.sections.8.title' => 'Kontakt und Änderungen',
+			'settings.privacy.sections.8.text' => 'Der Entwickler von StatisFuel ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -689,6 +849,10 @@ extension on TranslationsDe {
 			'consumption.place.hint' => 'Adresse oder Stadt',
 			'consumption.place.unavailable' => 'Standort nicht verfügbar, Sie können die Adresse eingeben.',
 			'consumption.place.notFound' => 'Adresse nicht gefunden: Sie wird unverändert gespeichert.',
+			'consumption.place.permission.title' => 'Standort verwenden?',
+			'consumption.place.permission.text' => 'Ihr Standort dient dazu, den Ort der Tankfüllung auszufüllen und auf der Karte anzuzeigen. Er wird nur gelesen, wenn Sie eine Tankfüllung hinzufügen oder bearbeiten, und auf Ihrem Telefon gespeichert. Der Adressdienst von Android erhält ihn, um die Adresse zu finden.\n\nSobald der Zugriff erlaubt ist, wird der Ort bei jeder neuen Tankfüllung automatisch ausgefüllt.',
+			'consumption.place.permission.accept' => 'Weiter',
+			'consumption.place.permission.refuse' => 'Nicht jetzt',
 			'consumption.date' => 'Datum',
 			'consumption.newConsumption' => 'Neue Tankfüllung',
 			'consumption.form.newTitle' => 'Neue Tankfüllung',

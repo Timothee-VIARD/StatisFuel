@@ -93,6 +93,10 @@ void mockGeolocator(Future<Object?> Function(MethodCall call) handler) =>
       handler,
     );
 
+/// Permissions, as sent by the phone.
+const denied = 0;
+const whileInUse = 2;
+
 Finder number(FillUpField field) => find.byKey(ValueKey(field));
 
 String textOf(WidgetTester tester, FillUpField field) =>
@@ -252,8 +256,13 @@ void main() {
 
     testWidgets('a position that never comes does not block saving',
         (tester) async {
-      mockGeolocator((_) => Completer<Object?>().future);
+      mockGeolocator(
+        (call) async => call.method == 'checkPermission'
+            ? whileInUse
+            : await Completer<Object?>().future,
+      );
       final result = await openForm(tester, settle: false);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
       await tester.enterText(number(FillUpField.totalPrice), '60');
       await tester.pump();
       await tester.tap(find.text(t.statistics.chart.save));
@@ -261,6 +270,49 @@ void main() {
       await tester.pumpAndSettle();
       expect(result.saved!.totalPrice, 60);
       expect(result.saved!.location, isNull);
+    });
+
+    testWidgets('asks for the position only once explained', (tester) async {
+      final calls = <String>[];
+      mockGeolocator((call) async {
+        calls.add(call.method);
+        return switch (call.method) {
+          'isLocationServiceEnabled' => true,
+          _ => denied,
+        };
+      });
+      final texts = t.consumption.place;
+      await openForm(tester);
+      expect(calls, ['checkPermission']);
+      expect(find.text(texts.unavailable), findsNothing);
+
+      Future<void> tapPosition() async {
+        final button = find.byTooltip(texts.utiliserMaPositionActuelle);
+        await tester.ensureVisible(button);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+      }
+
+      await tapPosition();
+      expect(find.text(texts.permission.text), findsOneWidget);
+      await tester.tap(find.text(texts.permission.refuse));
+      await tester.pumpAndSettle();
+      expect(calls, isNot(contains('requestPermission')));
+
+      await tapPosition();
+      await tester.tap(find.text(texts.permission.accept));
+      await tester.pumpAndSettle();
+      expect(calls, contains('requestPermission'));
+      expect(find.text(texts.unavailable), findsOneWidget);
+    });
+
+    testWidgets('the buttons stay above the navigation bar of the phone',
+        (tester) async {
+      tester.view.padding = const FakeViewPadding(bottom: 48);
+      tester.view.viewPadding = const FakeViewPadding(bottom: 48);
+      await openForm(tester, initial: existing());
+      final button = find.widgetWithText(FilledButton, t.statistics.chart.save);
+      expect(tester.getRect(button).bottom, lessThanOrEqualTo(900 - 48));
     });
 
     testWidgets('asks before losing changes', (tester) async {

@@ -12,6 +12,7 @@ import 'package:statisfuel/repositories/consumption/implementation.dart';
 import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_config.dart';
 import 'package:statisfuel/utils/date.dart';
+import 'package:statisfuel/utils/insets.dart';
 
 /// Opens the form to edit [initial], or to create a fill-up (null).
 ///
@@ -288,11 +289,11 @@ class _FillUpFormState extends State<FillUpForm> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 side,
                 AppConfig.padding,
                 side,
-                AppConfig.padding * 2,
+                bottomSpaceOf(context, AppConfig.padding * 2),
               ),
               child: _buildActions(context),
             ),

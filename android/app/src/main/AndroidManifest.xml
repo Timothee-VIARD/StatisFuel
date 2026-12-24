@@ -2,15 +2,11 @@
     <!-- Permission requise pour l'accès réseau (APIs, Firebase, etc.) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Permissions pour l'exportation/stockage et la géolocalisation -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <!-- Lieu du plein, seulement quand l'app est ouverte. Les exports passent par
+         le sélecteur de fichiers d'Android, sans autorisation. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    
+
     <application
         android:label="StatisFuel"
         android:name="${applicationName}"

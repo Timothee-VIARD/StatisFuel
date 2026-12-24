@@ -8,6 +8,7 @@ import 'package:statisfuel/pages/history/filters/filter_labels.dart';
 import 'package:statisfuel/pages/history/filters/history_filter.dart';
 import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_config.dart';
+import 'package:statisfuel/utils/insets.dart';
 
 /// Opens the filters of the history. Null when closed without applying.
 ///
@@ -104,11 +105,11 @@ class _FilterSheetState extends State<_FilterSheet> {
     final accent = accentColorOf(context);
     final count = widget.data.where(_filter.matches).length;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         AppConfig.padding * 3,
         0,
         AppConfig.padding * 3,
-        AppConfig.padding * 2,
+        bottomSpaceOf(context, AppConfig.padding * 2),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

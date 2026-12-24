@@ -134,6 +134,7 @@ class TranslationsSettingsFr {
 	String get currencyHint => 'Automatique : suit la région du téléphone. Les montants déjà saisis ne sont pas convertis.';
 
 	late final TranslationsSettingsDataFr data = TranslationsSettingsDataFr._(_root);
+	late final TranslationsSettingsPrivacyFr privacy = TranslationsSettingsPrivacyFr._(_root);
 }
 
 // Path: unit
@@ -520,6 +521,39 @@ class TranslationsSettingsDataFr {
 	String get newerProfile => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.';
 }
 
+// Path: settings.privacy
+class TranslationsSettingsPrivacyFr {
+	TranslationsSettingsPrivacyFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Confidentialité'
+	String get section => 'Confidentialité';
+
+	/// fr: 'Politique de confidentialité'
+	String get title => 'Politique de confidentialité';
+
+	/// fr: 'Ce que l'app fait de vos données.'
+	String get hint => 'Ce que l\'app fait de vos données.';
+
+	/// fr: 'Dernière mise à jour : 24 décembre 2026'
+	String get updated => 'Dernière mise à jour : 24 décembre 2026';
+
+	List<dynamic> get sections => [
+		TranslationsSettingsPrivacy$sections$0i0$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i1$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i2$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i3$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i4$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i5$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i6$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i7$Fr._(_root),
+		TranslationsSettingsPrivacy$sections$0i8$Fr._(_root),
+	];
+}
+
 // Path: consumption.place
 class TranslationsConsumptionPlaceFr {
 	TranslationsConsumptionPlaceFr._(this._root);
@@ -542,6 +576,8 @@ class TranslationsConsumptionPlaceFr {
 
 	/// fr: 'Adresse introuvable : elle sera enregistrée telle quelle.'
 	String get notFound => 'Adresse introuvable : elle sera enregistrée telle quelle.';
+
+	late final TranslationsConsumptionPlacePermissionFr permission = TranslationsConsumptionPlacePermissionFr._(_root);
 }
 
 // Path: consumption.form
@@ -969,6 +1005,162 @@ class TranslationsStatisticsStationsMapFr {
 	String get lastFillUp => 'Dernier plein';
 }
 
+// Path: settings.privacy.sections.0
+class TranslationsSettingsPrivacy$sections$0i0$Fr {
+	TranslationsSettingsPrivacy$sections$0i0$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Vos données restent sur votre téléphone'
+	String get title => 'Vos données restent sur votre téléphone';
+
+	/// fr: 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n'a ni compte, ni publicité, ni outil de mesure d'audience. L'app n'envoie pas vos données au développeur, qui n'a pas de serveur pour les recevoir.'
+	String get text => 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n\'a ni compte, ni publicité, ni outil de mesure d\'audience. L\'app n\'envoie pas vos données au développeur, qui n\'a pas de serveur pour les recevoir.';
+}
+
+// Path: settings.privacy.sections.1
+class TranslationsSettingsPrivacy$sections$0i1$Fr {
+	TranslationsSettingsPrivacy$sections$0i1$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Votre position'
+	String get title => 'Votre position';
+
+	/// fr: 'La position est facultative : vous pouvez saisir l'adresse vous-même ou laisser le lieu vide. Si vous l'autorisez, elle est lue uniquement quand le formulaire d'un plein est ouvert, pour remplir son lieu, jamais en arrière-plan. Vous pouvez retirer cette autorisation dans les réglages d'Android.'
+	String get text => 'La position est facultative : vous pouvez saisir l\'adresse vous-même ou laisser le lieu vide. Si vous l\'autorisez, elle est lue uniquement quand le formulaire d\'un plein est ouvert, pour remplir son lieu, jamais en arrière-plan. Vous pouvez retirer cette autorisation dans les réglages d\'Android.';
+}
+
+// Path: settings.privacy.sections.2
+class TranslationsSettingsPrivacy$sections$0i2$Fr {
+	TranslationsSettingsPrivacy$sections$0i2$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'La recherche d'adresse'
+	String get title => 'La recherche d\'adresse';
+
+	/// fr: 'Pour trouver une adresse à partir d'une position, ou l'inverse, l'app envoie cette position ou cette adresse au service d'adresses d'Android, en général fourni par Google, qui la traite selon ses propres règles de confidentialité.'
+	String get text => 'Pour trouver une adresse à partir d\'une position, ou l\'inverse, l\'app envoie cette position ou cette adresse au service d\'adresses d\'Android, en général fourni par Google, qui la traite selon ses propres règles de confidentialité.';
+}
+
+// Path: settings.privacy.sections.3
+class TranslationsSettingsPrivacy$sections$0i3$Fr {
+	TranslationsSettingsPrivacy$sections$0i3$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'La carte'
+	String get title => 'La carte';
+
+	/// fr: 'La carte des lieux de pleins est téléchargée depuis les serveurs d'OpenStreetMap. Comme pour tout site web, ils reçoivent votre adresse IP, le nom de l'app et les zones de carte affichées, mais pas la liste de vos pleins. Leur politique : https://osmfoundation.org/wiki/Privacy_Policy'
+	String get text => 'La carte des lieux de pleins est téléchargée depuis les serveurs d\'OpenStreetMap. Comme pour tout site web, ils reçoivent votre adresse IP, le nom de l\'app et les zones de carte affichées, mais pas la liste de vos pleins. Leur politique : https://osmfoundation.org/wiki/Privacy_Policy';
+}
+
+// Path: settings.privacy.sections.4
+class TranslationsSettingsPrivacy$sections$0i4$Fr {
+	TranslationsSettingsPrivacy$sections$0i4$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Exports et sauvegardes'
+	String get title => 'Exports et sauvegardes';
+
+	/// fr: 'Les fichiers que vous exportez sont enregistrés à l'endroit que vous choisissez. Ils ne sont pas chiffrés et contiennent les lieux de vos pleins : partagez-les avec prudence. Si la sauvegarde d'Android est activée sur votre téléphone, elle peut copier les données de l'app dans votre compte Google.'
+	String get text => 'Les fichiers que vous exportez sont enregistrés à l\'endroit que vous choisissez. Ils ne sont pas chiffrés et contiennent les lieux de vos pleins : partagez-les avec prudence. Si la sauvegarde d\'Android est activée sur votre téléphone, elle peut copier les données de l\'app dans votre compte Google.';
+}
+
+// Path: settings.privacy.sections.5
+class TranslationsSettingsPrivacy$sections$0i5$Fr {
+	TranslationsSettingsPrivacy$sections$0i5$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Durée de conservation et suppression'
+	String get title => 'Durée de conservation et suppression';
+
+	/// fr: 'Vos données sont gardées jusqu'à ce que vous les supprimiez : un plein depuis l'historique, ou tout depuis Paramètres > Données. Désinstaller l'app les efface aussi du téléphone. Les fichiers exportés et les sauvegardes d'Android sont à supprimer séparément.'
+	String get text => 'Vos données sont gardées jusqu\'à ce que vous les supprimiez : un plein depuis l\'historique, ou tout depuis Paramètres > Données. Désinstaller l\'app les efface aussi du téléphone. Les fichiers exportés et les sauvegardes d\'Android sont à supprimer séparément.';
+}
+
+// Path: settings.privacy.sections.6
+class TranslationsSettingsPrivacy$sections$0i6$Fr {
+	TranslationsSettingsPrivacy$sections$0i6$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Sécurité'
+	String get title => 'Sécurité';
+
+	/// fr: 'Les données sont enregistrées dans l'espace privé de l'app, auquel les autres apps n'ont pas accès. La carte est téléchargée par une connexion chiffrée (HTTPS).'
+	String get text => 'Les données sont enregistrées dans l\'espace privé de l\'app, auquel les autres apps n\'ont pas accès. La carte est téléchargée par une connexion chiffrée (HTTPS).';
+}
+
+// Path: settings.privacy.sections.7
+class TranslationsSettingsPrivacy$sections$0i7$Fr {
+	TranslationsSettingsPrivacy$sections$0i7$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Google Play'
+	String get title => 'Google Play';
+
+	/// fr: 'Si vous installez l'app depuis Google Play, Google peut fournir au développeur des statistiques et des rapports de plantage qui ne vous identifient pas, selon les réglages de votre téléphone.'
+	String get text => 'Si vous installez l\'app depuis Google Play, Google peut fournir au développeur des statistiques et des rapports de plantage qui ne vous identifient pas, selon les réglages de votre téléphone.';
+}
+
+// Path: settings.privacy.sections.8
+class TranslationsSettingsPrivacy$sections$0i8$Fr {
+	TranslationsSettingsPrivacy$sections$0i8$Fr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Contact et modifications'
+	String get title => 'Contact et modifications';
+
+	/// fr: 'Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues Cette page est publique : n'y écrivez pas d'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.'
+	String get text => 'Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n\'y écrivez pas d\'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.';
+}
+
+// Path: consumption.place.permission
+class TranslationsConsumptionPlacePermissionFr {
+	TranslationsConsumptionPlacePermissionFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Utiliser votre position ?'
+	String get title => 'Utiliser votre position ?';
+
+	/// fr: 'Votre position sert à remplir le lieu du plein et à le placer sur la carte. Elle est lue seulement quand vous ajoutez ou modifiez un plein, et enregistrée sur votre téléphone. Le service d'adresses d'Android la reçoit pour trouver l'adresse. Une fois l'accès autorisé, le lieu se remplira tout seul à chaque nouveau plein.'
+	String get text => 'Votre position sert à remplir le lieu du plein et à le placer sur la carte. Elle est lue seulement quand vous ajoutez ou modifiez un plein, et enregistrée sur votre téléphone. Le service d\'adresses d\'Android la reçoit pour trouver l\'adresse.\n\nUne fois l\'accès autorisé, le lieu se remplira tout seul à chaque nouveau plein.';
+
+	/// fr: 'Continuer'
+	String get accept => 'Continuer';
+
+	/// fr: 'Pas maintenant'
+	String get refuse => 'Pas maintenant';
+}
+
 // Path: statistics.chart.kind
 class TranslationsStatisticsChartKindFr {
 	TranslationsStatisticsChartKindFr._(this._root);
@@ -1134,6 +1326,28 @@ extension on Translations {
 			'settings.data.resetDone' => 'Application réinitialisée',
 			'settings.data.invalidProfile' => 'Ce fichier n\'est pas un profil StatisFuel valide.',
 			'settings.data.newerProfile' => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.',
+			'settings.privacy.section' => 'Confidentialité',
+			'settings.privacy.title' => 'Politique de confidentialité',
+			'settings.privacy.hint' => 'Ce que l\'app fait de vos données.',
+			'settings.privacy.updated' => 'Dernière mise à jour : 24 décembre 2026',
+			'settings.privacy.sections.0.title' => 'Vos données restent sur votre téléphone',
+			'settings.privacy.sections.0.text' => 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n\'a ni compte, ni publicité, ni outil de mesure d\'audience. L\'app n\'envoie pas vos données au développeur, qui n\'a pas de serveur pour les recevoir.',
+			'settings.privacy.sections.1.title' => 'Votre position',
+			'settings.privacy.sections.1.text' => 'La position est facultative : vous pouvez saisir l\'adresse vous-même ou laisser le lieu vide. Si vous l\'autorisez, elle est lue uniquement quand le formulaire d\'un plein est ouvert, pour remplir son lieu, jamais en arrière-plan. Vous pouvez retirer cette autorisation dans les réglages d\'Android.',
+			'settings.privacy.sections.2.title' => 'La recherche d\'adresse',
+			'settings.privacy.sections.2.text' => 'Pour trouver une adresse à partir d\'une position, ou l\'inverse, l\'app envoie cette position ou cette adresse au service d\'adresses d\'Android, en général fourni par Google, qui la traite selon ses propres règles de confidentialité.',
+			'settings.privacy.sections.3.title' => 'La carte',
+			'settings.privacy.sections.3.text' => 'La carte des lieux de pleins est téléchargée depuis les serveurs d\'OpenStreetMap. Comme pour tout site web, ils reçoivent votre adresse IP, le nom de l\'app et les zones de carte affichées, mais pas la liste de vos pleins. Leur politique : https://osmfoundation.org/wiki/Privacy_Policy',
+			'settings.privacy.sections.4.title' => 'Exports et sauvegardes',
+			'settings.privacy.sections.4.text' => 'Les fichiers que vous exportez sont enregistrés à l\'endroit que vous choisissez. Ils ne sont pas chiffrés et contiennent les lieux de vos pleins : partagez-les avec prudence. Si la sauvegarde d\'Android est activée sur votre téléphone, elle peut copier les données de l\'app dans votre compte Google.',
+			'settings.privacy.sections.5.title' => 'Durée de conservation et suppression',
+			'settings.privacy.sections.5.text' => 'Vos données sont gardées jusqu\'à ce que vous les supprimiez : un plein depuis l\'historique, ou tout depuis Paramètres > Données. Désinstaller l\'app les efface aussi du téléphone. Les fichiers exportés et les sauvegardes d\'Android sont à supprimer séparément.',
+			'settings.privacy.sections.6.title' => 'Sécurité',
+			'settings.privacy.sections.6.text' => 'Les données sont enregistrées dans l\'espace privé de l\'app, auquel les autres apps n\'ont pas accès. La carte est téléchargée par une connexion chiffrée (HTTPS).',
+			'settings.privacy.sections.7.title' => 'Google Play',
+			'settings.privacy.sections.7.text' => 'Si vous installez l\'app depuis Google Play, Google peut fournir au développeur des statistiques et des rapports de plantage qui ne vous identifient pas, selon les réglages de votre téléphone.',
+			'settings.privacy.sections.8.title' => 'Contact et modifications',
+			'settings.privacy.sections.8.text' => 'Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n\'y écrivez pas d\'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -1152,6 +1366,10 @@ extension on Translations {
 			'consumption.place.hint' => 'Adresse ou ville',
 			'consumption.place.unavailable' => 'Position indisponible, vous pouvez saisir l\'adresse.',
 			'consumption.place.notFound' => 'Adresse introuvable : elle sera enregistrée telle quelle.',
+			'consumption.place.permission.title' => 'Utiliser votre position ?',
+			'consumption.place.permission.text' => 'Votre position sert à remplir le lieu du plein et à le placer sur la carte. Elle est lue seulement quand vous ajoutez ou modifiez un plein, et enregistrée sur votre téléphone. Le service d\'adresses d\'Android la reçoit pour trouver l\'adresse.\n\nUne fois l\'accès autorisé, le lieu se remplira tout seul à chaque nouveau plein.',
+			'consumption.place.permission.accept' => 'Continuer',
+			'consumption.place.permission.refuse' => 'Pas maintenant',
 			'consumption.date' => 'Date',
 			'consumption.newConsumption' => 'Nouvelle consommation',
 			'consumption.form.newTitle' => 'Nouveau plein',

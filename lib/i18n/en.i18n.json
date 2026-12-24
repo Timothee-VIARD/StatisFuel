@@ -74,6 +74,50 @@
       "resetDone": "App reset",
       "invalidProfile": "This file is not a valid StatisFuel profile.",
       "newerProfile": "This profile comes from a newer version: update the app."
+    },
+    "privacy": {
+      "section": "Privacy",
+      "title": "Privacy policy",
+      "hint": "What the app does with your data.",
+      "updated": "Last updated: 24 December 2026",
+      "sections": [
+        {
+          "title": "Your data stays on your phone",
+          "text": "Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. StatisFuel has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it."
+        },
+        {
+          "title": "Your location",
+          "text": "Location is optional: you can type the address yourself or leave the place empty. If you allow it, it is only read while the form of a fill-up is open, to fill in its place, never in the background. You can withdraw this permission in the Android settings."
+        },
+        {
+          "title": "Address search",
+          "text": "To find an address from a location, or the other way round, the app sends that location or address to the Android address service, usually provided by Google, which handles it under its own privacy policy."
+        },
+        {
+          "title": "The map",
+          "text": "The map of fill-up locations is downloaded from the OpenStreetMap servers. As with any website, they receive your IP address, the name of the app and the map areas displayed, but not the list of your fill-ups. Their policy: https://osmfoundation.org/wiki/Privacy_Policy"
+        },
+        {
+          "title": "Exports and backups",
+          "text": "The files you export are saved where you choose. They are not encrypted and contain the places of your fill-ups: share them with care. If Android backup is turned on on your phone, it may copy the data of the app to your Google account."
+        },
+        {
+          "title": "Retention and deletion",
+          "text": "Your data is kept until you delete it: a fill-up from the history, or everything from Settings > Data. Uninstalling the app also erases it from the phone. Exported files and Android backups must be deleted separately."
+        },
+        {
+          "title": "Security",
+          "text": "The data is saved in the private storage of the app, which other apps cannot access. The map is downloaded over an encrypted connection (HTTPS)."
+        },
+        {
+          "title": "Google Play",
+          "text": "If you install the app from Google Play, Google may give the developer statistics and crash reports that do not identify you, depending on the settings of your phone."
+        },
+        {
+          "title": "Contact and changes",
+          "text": "The developer of StatisFuel is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here."
+        }
+      ]
     }
   },
   "unit": {
@@ -97,7 +141,13 @@
       "utiliserMaPositionActuelle": "Use my current location",
       "hint": "Address or city",
       "unavailable": "Location unavailable, you can type the address.",
-      "notFound": "Address not found: it will be saved as is."
+      "notFound": "Address not found: it will be saved as is.",
+      "permission": {
+        "title": "Use your location?",
+        "text": "Your location is used to fill in the place of the fill-up and to show it on the map. It is only read when you add or edit a fill-up, and saved on your phone. The Android address service receives it to find the address.\n\nOnce access is allowed, the place will be filled in automatically for each new fill-up.",
+        "accept": "Continue",
+        "refuse": "Not now"
+      }
     },
     "date": "Date",
     "newConsumption": "New fill-up",

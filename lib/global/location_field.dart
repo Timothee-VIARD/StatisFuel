@@ -11,7 +11,8 @@ import 'package:statisfuel/utils/location.dart';
 class LocationField extends StatefulWidget {
   final Location? initialValue;
 
-  /// Fills the field with the current position when it opens.
+  /// Fills the field with the current position when it opens, if the user
+  /// already allowed it.
   final bool locateOnStart;
 
   /// Called with every new value. A typed address is first given as is, so
@@ -54,10 +55,7 @@ class LocationFieldState extends State<LocationField> {
       }
     });
     if (widget.locateOnStart) {
-      _search = _run(
-        LocationService.getCurrentLocation,
-        t.consumption.place.unavailable,
-      );
+      _locateIfAllowed();
     }
   }
 
@@ -128,13 +126,66 @@ class LocationFieldState extends State<LocationField> {
     widget.onEdited?.call();
   }
 
-  void _useCurrentPosition() {
+  void _locate() => _start(
+        LocationService.getCurrentLocation,
+        t.consumption.place.unavailable,
+      );
+
+  Future<bool> _isAllowed() async {
+    try {
+      return await LocationService.isAllowed();
+    } catch (error, stackTrace) {
+      Logger().w('Location permission', error: error, stackTrace: stackTrace);
+      return false;
+    }
+  }
+
+  Future<void> _locateIfAllowed() async {
+    // The user may have started typing in the meantime.
+    if (await _isAllowed() &&
+        mounted &&
+        _search == null &&
+        _controller.text.isEmpty) {
+      _locate();
+    }
+  }
+
+  /// Explains why before Android asks for the permission.
+  Future<void> _useCurrentPosition() async {
+    if (!await _isAllowed()) {
+      if (!mounted || !await _explain()) {
+        return;
+      }
+    }
+    if (!mounted) {
+      return;
+    }
     _isPending = false;
     widget.onEdited?.call();
-    _start(
-      LocationService.getCurrentLocation,
-      t.consumption.place.unavailable,
+    _locate();
+  }
+
+  Future<bool> _explain() async {
+    final texts = t.consumption.place.permission;
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.my_location),
+        title: Text(texts.title),
+        content: SingleChildScrollView(child: Text(texts.text)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(texts.refuse),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(texts.accept),
+          ),
+        ],
+      ),
     );
+    return accepted ?? false;
   }
 
   @override

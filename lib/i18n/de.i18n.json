@@ -74,6 +74,50 @@
       "resetDone": "App zurückgesetzt",
       "invalidProfile": "Diese Datei ist kein gültiges StatisFuel-Profil.",
       "newerProfile": "Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App."
+    },
+    "privacy": {
+      "section": "Datenschutz",
+      "title": "Datenschutzerklärung",
+      "hint": "Was die App mit Ihren Daten macht.",
+      "updated": "Letzte Aktualisierung: 24. Dezember 2026",
+      "sections": [
+        {
+          "title": "Ihre Daten bleiben auf Ihrem Telefon",
+          "text": "Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. StatisFuel hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat."
+        },
+        {
+          "title": "Ihr Standort",
+          "text": "Der Standort ist freiwillig: Sie können die Adresse selbst eingeben oder den Ort leer lassen. Wenn Sie ihn erlauben, wird er nur gelesen, während das Formular einer Tankfüllung geöffnet ist, um deren Ort auszufüllen, nie im Hintergrund. Sie können diese Berechtigung in den Android-Einstellungen widerrufen."
+        },
+        {
+          "title": "Die Adresssuche",
+          "text": "Um eine Adresse zu einem Standort zu finden oder umgekehrt, sendet die App diesen Standort oder diese Adresse an den Adressdienst von Android, der meist von Google bereitgestellt wird und sie nach seinen eigenen Datenschutzregeln verarbeitet."
+        },
+        {
+          "title": "Die Karte",
+          "text": "Die Karte der Tankorte wird von den Servern von OpenStreetMap geladen. Wie bei jeder Website erhalten diese Ihre IP-Adresse, den Namen der App und die angezeigten Kartenbereiche, aber nicht die Liste Ihrer Tankfüllungen. Deren Datenschutzerklärung: https://osmfoundation.org/wiki/Privacy_Policy"
+        },
+        {
+          "title": "Exporte und Sicherungen",
+          "text": "Exportierte Dateien werden an dem von Ihnen gewählten Ort gespeichert. Sie sind nicht verschlüsselt und enthalten die Orte Ihrer Tankfüllungen: Geben Sie sie mit Bedacht weiter. Wenn die Android-Sicherung auf Ihrem Telefon aktiviert ist, kann sie die Daten der App in Ihr Google-Konto kopieren."
+        },
+        {
+          "title": "Speicherdauer und Löschung",
+          "text": "Ihre Daten bleiben gespeichert, bis Sie sie löschen: eine Tankfüllung im Verlauf oder alles in den Einstellungen im Abschnitt für Daten. Das Deinstallieren der App löscht sie ebenfalls vom Telefon. Exportierte Dateien und Android-Sicherungen müssen separat gelöscht werden."
+        },
+        {
+          "title": "Sicherheit",
+          "text": "Die Daten werden im privaten Speicher der App abgelegt, auf den andere Apps keinen Zugriff haben. Die Karte wird über eine verschlüsselte Verbindung (HTTPS) geladen."
+        },
+        {
+          "title": "Google Play",
+          "text": "Wenn Sie die App über Google Play installieren, kann Google dem Entwickler je nach den Einstellungen Ihres Telefons Statistiken und Absturzberichte bereitstellen, die Sie nicht identifizieren."
+        },
+        {
+          "title": "Kontakt und Änderungen",
+          "text": "Der Entwickler von StatisFuel ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt."
+        }
+      ]
     }
   },
   "unit": {
@@ -97,7 +141,13 @@
       "utiliserMaPositionActuelle": "Meinen aktuellen Standort verwenden",
       "hint": "Adresse oder Stadt",
       "unavailable": "Standort nicht verfügbar, Sie können die Adresse eingeben.",
-      "notFound": "Adresse nicht gefunden: Sie wird unverändert gespeichert."
+      "notFound": "Adresse nicht gefunden: Sie wird unverändert gespeichert.",
+      "permission": {
+        "title": "Standort verwenden?",
+        "text": "Ihr Standort dient dazu, den Ort der Tankfüllung auszufüllen und auf der Karte anzuzeigen. Er wird nur gelesen, wenn Sie eine Tankfüllung hinzufügen oder bearbeiten, und auf Ihrem Telefon gespeichert. Der Adressdienst von Android erhält ihn, um die Adresse zu finden.\n\nSobald der Zugriff erlaubt ist, wird der Ort bei jeder neuen Tankfüllung automatisch ausgefüllt.",
+        "accept": "Weiter",
+        "refuse": "Nicht jetzt"
+      }
     },
     "date": "Datum",
     "newConsumption": "Neue Tankfüllung",

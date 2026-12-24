@@ -74,6 +74,50 @@
       "resetDone": "App reimpostata",
       "invalidProfile": "Questo file non è un profilo StatisFuel valido.",
       "newerProfile": "Questo profilo proviene da una versione più recente: aggiorna l'app."
+    },
+    "privacy": {
+      "section": "Privacy",
+      "title": "Informativa sulla privacy",
+      "hint": "Che cosa fa l'app con i tuoi dati.",
+      "updated": "Ultimo aggiornamento: 24 dicembre 2026",
+      "sections": [
+        {
+          "title": "I tuoi dati restano sul tuo telefono",
+          "text": "I tuoi rifornimenti (data, prezzo, volume, distanza, chilometraggio, luogo) e le tue impostazioni sono salvati sul tuo telefono. StatisFuel non ha account, pubblicità né strumenti di analisi. L'app non invia i tuoi dati allo sviluppatore, che non ha alcun server per riceverli."
+        },
+        {
+          "title": "La tua posizione",
+          "text": "La posizione è facoltativa: puoi scrivere l'indirizzo o lasciare vuoto il luogo. Se la consenti, viene letta solo mentre il modulo di un rifornimento è aperto, per compilarne il luogo, mai in background. Puoi revocare questa autorizzazione nelle impostazioni di Android."
+        },
+        {
+          "title": "La ricerca degli indirizzi",
+          "text": "Per trovare un indirizzo a partire da una posizione, o viceversa, l'app invia quella posizione o quell'indirizzo al servizio di indirizzi di Android, di solito fornito da Google, che li tratta secondo la propria informativa sulla privacy."
+        },
+        {
+          "title": "La mappa",
+          "text": "La mappa dei rifornimenti viene scaricata dai server di OpenStreetMap. Come per qualsiasi sito web, questi ricevono il tuo indirizzo IP, il nome dell'app e le zone della mappa visualizzate, ma non l'elenco dei tuoi rifornimenti. La loro informativa: https://osmfoundation.org/wiki/Privacy_Policy"
+        },
+        {
+          "title": "Esportazioni e backup",
+          "text": "I file che esporti vengono salvati dove scegli tu. Non sono cifrati e contengono i luoghi dei tuoi rifornimenti: condividili con prudenza. Se il backup di Android è attivo sul tuo telefono, può copiare i dati dell'app nel tuo account Google."
+        },
+        {
+          "title": "Conservazione ed eliminazione",
+          "text": "I tuoi dati sono conservati finché non li elimini: un rifornimento dalla cronologia, oppure tutto dalle impostazioni, nella sezione dei dati. Anche disinstallare l'app li cancella dal telefono. I file esportati e i backup di Android vanno eliminati separatamente."
+        },
+        {
+          "title": "Sicurezza",
+          "text": "I dati sono salvati nello spazio privato dell'app, a cui le altre app non hanno accesso. La mappa viene scaricata tramite una connessione cifrata (HTTPS)."
+        },
+        {
+          "title": "Google Play",
+          "text": "Se installi l'app da Google Play, Google può fornire allo sviluppatore statistiche e segnalazioni di arresti anomali che non ti identificano, in base alle impostazioni del tuo telefono."
+        },
+        {
+          "title": "Contatti e modifiche",
+          "text": "Lo sviluppatore di StatisFuel è Timothee-VIARD su GitHub. Per qualsiasi domanda sui tuoi dati: https://github.com/Timothee-VIARD/StatisFuel/issues\nQuella pagina è pubblica: non scriverci informazioni personali. Se questa informativa cambia, la nuova versione e la sua data saranno mostrate qui."
+        }
+      ]
     }
   },
   "unit": {
@@ -97,7 +141,13 @@
       "utiliserMaPositionActuelle": "Usa la mia posizione attuale",
       "hint": "Indirizzo o città",
       "unavailable": "Posizione non disponibile, puoi inserire l'indirizzo.",
-      "notFound": "Indirizzo non trovato: verrà salvato così com'è."
+      "notFound": "Indirizzo non trovato: verrà salvato così com'è.",
+      "permission": {
+        "title": "Usare la tua posizione?",
+        "text": "La tua posizione serve a compilare il luogo del rifornimento e a mostrarlo sulla mappa. Viene letta solo quando aggiungi o modifichi un rifornimento, e salvata sul tuo telefono. Il servizio di indirizzi di Android la riceve per trovare l'indirizzo.\n\nUna volta consentito l'accesso, il luogo si compilerà da solo a ogni nuovo rifornimento.",
+        "accept": "Continua",
+        "refuse": "Non ora"
+      }
     },
     "date": "Data",
     "newConsumption": "Nuovo rifornimento",

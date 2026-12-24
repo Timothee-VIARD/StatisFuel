@@ -4,6 +4,7 @@ import 'package:statisfuel/global/pill_selector.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/accent_color.dart';
 import 'package:statisfuel/theme/app_config.dart';
+import 'package:statisfuel/utils/insets.dart';
 
 import 'chart_config.dart';
 import 'chart_helpers.dart';
@@ -343,11 +344,11 @@ class _ChartEditorState extends State<ChartEditor> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 AppConfig.padding * 3,
                 0,
                 AppConfig.padding * 3,
-                AppConfig.padding * 2,
+                bottomSpaceOf(context, AppConfig.padding * 2),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,

@@ -7,12 +7,15 @@ import 'package:get_it/get_it.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/bottom_navigation_bar/bottom_navigation_bar.dart';
 import 'package:statisfuel/global/profile/profile_files.dart';
 import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/global/region/cubit/region_cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/main.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
+
+import '../scripts/build_privacy_page.dart';
 
 class FakeRepository implements ConsumptionRepository {
   final List<Consumption> _data = [
@@ -123,6 +126,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('CHF'), findsWidgets);
     expect(find.textContaining('€'), findsNothing);
+  });
+
+  testWidgets('the tabs stay above the navigation bar of the phone',
+      (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 24, bottom: 48);
+    tester.view.viewPadding = const FakeViewPadding(top: 24, bottom: 48);
+    await pumpApp(tester);
+    final bar = tester.getRect(find.byType(CustomNavigationBar));
+    expect(bar.bottom, lessThanOrEqualTo(760 - 48));
+  });
+
+  testWidgets('the privacy policy opens from the settings', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byTooltip('Paramètres'));
+    await tester.pumpAndSettle();
+    final tile = find.text(t.settings.privacy.title);
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.text(t.settings.privacy.sections.first.title), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('the public privacy policy has the texts of the app', () {
+    expect(
+      File('docs/privacy.html').readAsStringSync().replaceAll('\r\n', '\n'),
+      buildPrivacyPage(),
+      reason: 'Run: dart run scripts/build_privacy_page.dart',
+    );
   });
 
   for (final language in AppLocale.values) {

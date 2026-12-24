@@ -88,6 +88,7 @@ class _TranslationsSettingsEn implements TranslationsSettingsFr {
 	@override String get dateFormatHint => 'Automatic: follows the language.';
 	@override String get currencyHint => 'Automatic: follows the region of the phone. Amounts already entered are not converted.';
 	@override late final _TranslationsSettingsDataEn data = _TranslationsSettingsDataEn._(_root);
+	@override late final _TranslationsSettingsPrivacyEn privacy = _TranslationsSettingsPrivacyEn._(_root);
 }
 
 // Path: unit
@@ -298,6 +299,30 @@ class _TranslationsSettingsDataEn implements TranslationsSettingsDataFr {
 	@override String get newerProfile => 'This profile comes from a newer version: update the app.';
 }
 
+// Path: settings.privacy
+class _TranslationsSettingsPrivacyEn implements TranslationsSettingsPrivacyFr {
+	_TranslationsSettingsPrivacyEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Privacy';
+	@override String get title => 'Privacy policy';
+	@override String get hint => 'What the app does with your data.';
+	@override String get updated => 'Last updated: 24 December 2026';
+	@override List<dynamic> get sections => [
+		_TranslationsSettingsPrivacy$sections$0i0$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i1$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i2$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i3$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i4$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i5$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i6$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i7$En._(_root),
+		_TranslationsSettingsPrivacy$sections$0i8$En._(_root),
+	];
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlaceEn implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlaceEn._(this._root);
@@ -310,6 +335,7 @@ class _TranslationsConsumptionPlaceEn implements TranslationsConsumptionPlaceFr 
 	@override String get hint => 'Address or city';
 	@override String get unavailable => 'Location unavailable, you can type the address.';
 	@override String get notFound => 'Address not found: it will be saved as is.';
+	@override late final _TranslationsConsumptionPlacePermissionEn permission = _TranslationsConsumptionPlacePermissionEn._(_root);
 }
 
 // Path: consumption.form
@@ -540,6 +566,118 @@ class _TranslationsStatisticsStationsMapEn implements TranslationsStatisticsStat
 	@override String get lastFillUp => 'Last fill-up';
 }
 
+// Path: settings.privacy.sections.0
+class _TranslationsSettingsPrivacy$sections$0i0$En implements TranslationsSettingsPrivacy$sections$0i0$Fr {
+	_TranslationsSettingsPrivacy$sections$0i0$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Your data stays on your phone';
+	@override String get text => 'Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. StatisFuel has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it.';
+}
+
+// Path: settings.privacy.sections.1
+class _TranslationsSettingsPrivacy$sections$0i1$En implements TranslationsSettingsPrivacy$sections$0i1$Fr {
+	_TranslationsSettingsPrivacy$sections$0i1$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Your location';
+	@override String get text => 'Location is optional: you can type the address yourself or leave the place empty. If you allow it, it is only read while the form of a fill-up is open, to fill in its place, never in the background. You can withdraw this permission in the Android settings.';
+}
+
+// Path: settings.privacy.sections.2
+class _TranslationsSettingsPrivacy$sections$0i2$En implements TranslationsSettingsPrivacy$sections$0i2$Fr {
+	_TranslationsSettingsPrivacy$sections$0i2$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Address search';
+	@override String get text => 'To find an address from a location, or the other way round, the app sends that location or address to the Android address service, usually provided by Google, which handles it under its own privacy policy.';
+}
+
+// Path: settings.privacy.sections.3
+class _TranslationsSettingsPrivacy$sections$0i3$En implements TranslationsSettingsPrivacy$sections$0i3$Fr {
+	_TranslationsSettingsPrivacy$sections$0i3$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'The map';
+	@override String get text => 'The map of fill-up locations is downloaded from the OpenStreetMap servers. As with any website, they receive your IP address, the name of the app and the map areas displayed, but not the list of your fill-ups. Their policy: https://osmfoundation.org/wiki/Privacy_Policy';
+}
+
+// Path: settings.privacy.sections.4
+class _TranslationsSettingsPrivacy$sections$0i4$En implements TranslationsSettingsPrivacy$sections$0i4$Fr {
+	_TranslationsSettingsPrivacy$sections$0i4$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Exports and backups';
+	@override String get text => 'The files you export are saved where you choose. They are not encrypted and contain the places of your fill-ups: share them with care. If Android backup is turned on on your phone, it may copy the data of the app to your Google account.';
+}
+
+// Path: settings.privacy.sections.5
+class _TranslationsSettingsPrivacy$sections$0i5$En implements TranslationsSettingsPrivacy$sections$0i5$Fr {
+	_TranslationsSettingsPrivacy$sections$0i5$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Retention and deletion';
+	@override String get text => 'Your data is kept until you delete it: a fill-up from the history, or everything from Settings > Data. Uninstalling the app also erases it from the phone. Exported files and Android backups must be deleted separately.';
+}
+
+// Path: settings.privacy.sections.6
+class _TranslationsSettingsPrivacy$sections$0i6$En implements TranslationsSettingsPrivacy$sections$0i6$Fr {
+	_TranslationsSettingsPrivacy$sections$0i6$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Security';
+	@override String get text => 'The data is saved in the private storage of the app, which other apps cannot access. The map is downloaded over an encrypted connection (HTTPS).';
+}
+
+// Path: settings.privacy.sections.7
+class _TranslationsSettingsPrivacy$sections$0i7$En implements TranslationsSettingsPrivacy$sections$0i7$Fr {
+	_TranslationsSettingsPrivacy$sections$0i7$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Google Play';
+	@override String get text => 'If you install the app from Google Play, Google may give the developer statistics and crash reports that do not identify you, depending on the settings of your phone.';
+}
+
+// Path: settings.privacy.sections.8
+class _TranslationsSettingsPrivacy$sections$0i8$En implements TranslationsSettingsPrivacy$sections$0i8$Fr {
+	_TranslationsSettingsPrivacy$sections$0i8$En._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Contact and changes';
+	@override String get text => 'The developer of StatisFuel is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here.';
+}
+
+// Path: consumption.place.permission
+class _TranslationsConsumptionPlacePermissionEn implements TranslationsConsumptionPlacePermissionFr {
+	_TranslationsConsumptionPlacePermissionEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Use your location?';
+	@override String get text => 'Your location is used to fill in the place of the fill-up and to show it on the map. It is only read when you add or edit a fill-up, and saved on your phone. The Android address service receives it to find the address.\n\nOnce access is allowed, the place will be filled in automatically for each new fill-up.';
+	@override String get accept => 'Continue';
+	@override String get refuse => 'Not now';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindEn implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindEn._(this._root);
@@ -671,6 +809,28 @@ extension on TranslationsEn {
 			'settings.data.resetDone' => 'App reset',
 			'settings.data.invalidProfile' => 'This file is not a valid StatisFuel profile.',
 			'settings.data.newerProfile' => 'This profile comes from a newer version: update the app.',
+			'settings.privacy.section' => 'Privacy',
+			'settings.privacy.title' => 'Privacy policy',
+			'settings.privacy.hint' => 'What the app does with your data.',
+			'settings.privacy.updated' => 'Last updated: 24 December 2026',
+			'settings.privacy.sections.0.title' => 'Your data stays on your phone',
+			'settings.privacy.sections.0.text' => 'Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. StatisFuel has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it.',
+			'settings.privacy.sections.1.title' => 'Your location',
+			'settings.privacy.sections.1.text' => 'Location is optional: you can type the address yourself or leave the place empty. If you allow it, it is only read while the form of a fill-up is open, to fill in its place, never in the background. You can withdraw this permission in the Android settings.',
+			'settings.privacy.sections.2.title' => 'Address search',
+			'settings.privacy.sections.2.text' => 'To find an address from a location, or the other way round, the app sends that location or address to the Android address service, usually provided by Google, which handles it under its own privacy policy.',
+			'settings.privacy.sections.3.title' => 'The map',
+			'settings.privacy.sections.3.text' => 'The map of fill-up locations is downloaded from the OpenStreetMap servers. As with any website, they receive your IP address, the name of the app and the map areas displayed, but not the list of your fill-ups. Their policy: https://osmfoundation.org/wiki/Privacy_Policy',
+			'settings.privacy.sections.4.title' => 'Exports and backups',
+			'settings.privacy.sections.4.text' => 'The files you export are saved where you choose. They are not encrypted and contain the places of your fill-ups: share them with care. If Android backup is turned on on your phone, it may copy the data of the app to your Google account.',
+			'settings.privacy.sections.5.title' => 'Retention and deletion',
+			'settings.privacy.sections.5.text' => 'Your data is kept until you delete it: a fill-up from the history, or everything from Settings > Data. Uninstalling the app also erases it from the phone. Exported files and Android backups must be deleted separately.',
+			'settings.privacy.sections.6.title' => 'Security',
+			'settings.privacy.sections.6.text' => 'The data is saved in the private storage of the app, which other apps cannot access. The map is downloaded over an encrypted connection (HTTPS).',
+			'settings.privacy.sections.7.title' => 'Google Play',
+			'settings.privacy.sections.7.text' => 'If you install the app from Google Play, Google may give the developer statistics and crash reports that do not identify you, depending on the settings of your phone.',
+			'settings.privacy.sections.8.title' => 'Contact and changes',
+			'settings.privacy.sections.8.text' => 'The developer of StatisFuel is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -689,6 +849,10 @@ extension on TranslationsEn {
 			'consumption.place.hint' => 'Address or city',
 			'consumption.place.unavailable' => 'Location unavailable, you can type the address.',
 			'consumption.place.notFound' => 'Address not found: it will be saved as is.',
+			'consumption.place.permission.title' => 'Use your location?',
+			'consumption.place.permission.text' => 'Your location is used to fill in the place of the fill-up and to show it on the map. It is only read when you add or edit a fill-up, and saved on your phone. The Android address service receives it to find the address.\n\nOnce access is allowed, the place will be filled in automatically for each new fill-up.',
+			'consumption.place.permission.accept' => 'Continue',
+			'consumption.place.permission.refuse' => 'Not now',
 			'consumption.date' => 'Date',
 			'consumption.newConsumption' => 'New fill-up',
 			'consumption.form.newTitle' => 'New fill-up',

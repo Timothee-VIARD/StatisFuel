@@ -74,6 +74,50 @@
       "resetDone": "Aplicação reposta",
       "invalidProfile": "Este ficheiro não é um perfil StatisFuel válido.",
       "newerProfile": "Este perfil vem de uma versão mais recente: atualize a app."
+    },
+    "privacy": {
+      "section": "Privacidade",
+      "title": "Política de privacidade",
+      "hint": "O que a app faz com os seus dados.",
+      "updated": "Última atualização: 24 de dezembro de 2026",
+      "sections": [
+        {
+          "title": "Os seus dados ficam no seu telemóvel",
+          "text": "Os seus abastecimentos (data, preço, volume, distância, quilometragem, local) e as suas definições são guardados no seu telemóvel. O StatisFuel não tem contas, publicidade nem ferramentas de análise. A app não envia os seus dados ao programador, que não tem nenhum servidor para os receber."
+        },
+        {
+          "title": "A sua localização",
+          "text": "A localização é facultativa: pode escrever o endereço ou deixar o local vazio. Se a permitir, só é lida enquanto o formulário de um abastecimento está aberto, para preencher o seu local, nunca em segundo plano. Pode retirar esta permissão nas definições do Android."
+        },
+        {
+          "title": "A pesquisa de endereços",
+          "text": "Para encontrar um endereço a partir de uma localização, ou o inverso, a app envia essa localização ou esse endereço ao serviço de endereços do Android, geralmente fornecido pela Google, que o trata segundo a sua própria política de privacidade."
+        },
+        {
+          "title": "O mapa",
+          "text": "O mapa dos abastecimentos é transferido dos servidores do OpenStreetMap. Como qualquer site, estes recebem o seu endereço IP, o nome da app e as zonas do mapa apresentadas, mas não a lista dos seus abastecimentos. A política deles: https://osmfoundation.org/wiki/Privacy_Policy"
+        },
+        {
+          "title": "Exportações e cópias de segurança",
+          "text": "Os ficheiros que exporta são guardados onde escolher. Não estão encriptados e contêm os locais dos seus abastecimentos: partilhe-os com cuidado. Se a cópia de segurança do Android estiver ativada no seu telemóvel, pode copiar os dados da app para a sua conta Google."
+        },
+        {
+          "title": "Conservação e eliminação",
+          "text": "Os seus dados são conservados até os eliminar: um abastecimento a partir do histórico, ou tudo a partir das definições, na secção de dados. Desinstalar a app também os apaga do telemóvel. Os ficheiros exportados e as cópias de segurança do Android têm de ser eliminados separadamente."
+        },
+        {
+          "title": "Segurança",
+          "text": "Os dados são guardados no espaço privado da app, ao qual as outras apps não têm acesso. O mapa é transferido através de uma ligação encriptada (HTTPS)."
+        },
+        {
+          "title": "Google Play",
+          "text": "Se instalar a app a partir do Google Play, a Google pode fornecer ao programador estatísticas e relatórios de falhas que não o identificam, consoante as definições do seu telemóvel."
+        },
+        {
+          "title": "Contacto e alterações",
+          "text": "O programador do StatisFuel é Timothee-VIARD no GitHub. Para qualquer questão sobre os seus dados: https://github.com/Timothee-VIARD/StatisFuel/issues\nEssa página é pública: não escreva lá informações pessoais. Se esta política mudar, a nova versão e a sua data serão apresentadas aqui."
+        }
+      ]
     }
   },
   "unit": {
@@ -97,7 +141,13 @@
       "utiliserMaPositionActuelle": "Usar a minha localização atual",
       "hint": "Morada ou cidade",
       "unavailable": "Localização indisponível, pode escrever a morada.",
-      "notFound": "Morada não encontrada: será guardada tal como está."
+      "notFound": "Morada não encontrada: será guardada tal como está.",
+      "permission": {
+        "title": "Usar a sua localização?",
+        "text": "A sua localização serve para preencher o local do abastecimento e mostrá-lo no mapa. Só é lida quando adiciona ou altera um abastecimento, e é guardada no seu telemóvel. O serviço de endereços do Android recebe-a para encontrar o endereço.\n\nDepois de permitir o acesso, o local será preenchido automaticamente em cada novo abastecimento.",
+        "accept": "Continuar",
+        "refuse": "Agora não"
+      }
     },
     "date": "Data",
     "newConsumption": "Novo abastecimento",

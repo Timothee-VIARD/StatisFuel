@@ -3,6 +3,13 @@ import 'package:geolocator/geolocator.dart';
 import 'package:statisfuel/collections/location/location.dart';
 
 class LocationService {
+  /// The user already allowed the app to use the position; never asks.
+  static Future<bool> isAllowed() async =>
+      switch (await Geolocator.checkPermission()) {
+        LocationPermission.whileInUse || LocationPermission.always => true,
+        _ => false,
+      };
+
   static Future<Location?> getCurrentLocation() async {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) return null;

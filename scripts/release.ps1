@@ -93,6 +93,11 @@ Write-Host "  Testeurs    : $Groups"
 Write-Host "  Notes       : $Notes"
 Write-Host "  App Firebase: $appId"
 
+if (-not (Test-Path (Join-Path $root 'android\key.properties'))) {
+  Write-Host "`nAttention : clé de signature absente, l'APK sera signé avec la clé debug de ce PC." -ForegroundColor Yellow
+  Write-Host 'Pour créer la clé : scripts/create_signing_key.ps1'
+}
+
 if ($DryRun) {
   Write-Host "`nSimulation : rien n'a été modifié, construit ni envoyé." -ForegroundColor Yellow
   exit 0

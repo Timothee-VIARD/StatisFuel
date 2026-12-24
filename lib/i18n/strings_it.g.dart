@@ -88,6 +88,7 @@ class _TranslationsSettingsIt implements TranslationsSettingsFr {
 	@override String get dateFormatHint => 'Automatico: segue la lingua.';
 	@override String get currencyHint => 'Automatico: segue la regione del telefono. Gli importi già inseriti non vengono convertiti.';
 	@override late final _TranslationsSettingsDataIt data = _TranslationsSettingsDataIt._(_root);
+	@override late final _TranslationsSettingsPrivacyIt privacy = _TranslationsSettingsPrivacyIt._(_root);
 }
 
 // Path: unit
@@ -298,6 +299,30 @@ class _TranslationsSettingsDataIt implements TranslationsSettingsDataFr {
 	@override String get newerProfile => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.';
 }
 
+// Path: settings.privacy
+class _TranslationsSettingsPrivacyIt implements TranslationsSettingsPrivacyFr {
+	_TranslationsSettingsPrivacyIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Privacy';
+	@override String get title => 'Informativa sulla privacy';
+	@override String get hint => 'Che cosa fa l\'app con i tuoi dati.';
+	@override String get updated => 'Ultimo aggiornamento: 24 dicembre 2026';
+	@override List<dynamic> get sections => [
+		_TranslationsSettingsPrivacy$sections$0i0$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i1$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i2$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i3$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i4$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i5$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i6$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i7$It._(_root),
+		_TranslationsSettingsPrivacy$sections$0i8$It._(_root),
+	];
+}
+
 // Path: consumption.place
 class _TranslationsConsumptionPlaceIt implements TranslationsConsumptionPlaceFr {
 	_TranslationsConsumptionPlaceIt._(this._root);
@@ -310,6 +335,7 @@ class _TranslationsConsumptionPlaceIt implements TranslationsConsumptionPlaceFr 
 	@override String get hint => 'Indirizzo o città';
 	@override String get unavailable => 'Posizione non disponibile, puoi inserire l\'indirizzo.';
 	@override String get notFound => 'Indirizzo non trovato: verrà salvato così com\'è.';
+	@override late final _TranslationsConsumptionPlacePermissionIt permission = _TranslationsConsumptionPlacePermissionIt._(_root);
 }
 
 // Path: consumption.form
@@ -540,6 +566,118 @@ class _TranslationsStatisticsStationsMapIt implements TranslationsStatisticsStat
 	@override String get lastFillUp => 'Ultimo rifornimento';
 }
 
+// Path: settings.privacy.sections.0
+class _TranslationsSettingsPrivacy$sections$0i0$It implements TranslationsSettingsPrivacy$sections$0i0$Fr {
+	_TranslationsSettingsPrivacy$sections$0i0$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'I tuoi dati restano sul tuo telefono';
+	@override String get text => 'I tuoi rifornimenti (data, prezzo, volume, distanza, chilometraggio, luogo) e le tue impostazioni sono salvati sul tuo telefono. StatisFuel non ha account, pubblicità né strumenti di analisi. L\'app non invia i tuoi dati allo sviluppatore, che non ha alcun server per riceverli.';
+}
+
+// Path: settings.privacy.sections.1
+class _TranslationsSettingsPrivacy$sections$0i1$It implements TranslationsSettingsPrivacy$sections$0i1$Fr {
+	_TranslationsSettingsPrivacy$sections$0i1$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'La tua posizione';
+	@override String get text => 'La posizione è facoltativa: puoi scrivere l\'indirizzo o lasciare vuoto il luogo. Se la consenti, viene letta solo mentre il modulo di un rifornimento è aperto, per compilarne il luogo, mai in background. Puoi revocare questa autorizzazione nelle impostazioni di Android.';
+}
+
+// Path: settings.privacy.sections.2
+class _TranslationsSettingsPrivacy$sections$0i2$It implements TranslationsSettingsPrivacy$sections$0i2$Fr {
+	_TranslationsSettingsPrivacy$sections$0i2$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'La ricerca degli indirizzi';
+	@override String get text => 'Per trovare un indirizzo a partire da una posizione, o viceversa, l\'app invia quella posizione o quell\'indirizzo al servizio di indirizzi di Android, di solito fornito da Google, che li tratta secondo la propria informativa sulla privacy.';
+}
+
+// Path: settings.privacy.sections.3
+class _TranslationsSettingsPrivacy$sections$0i3$It implements TranslationsSettingsPrivacy$sections$0i3$Fr {
+	_TranslationsSettingsPrivacy$sections$0i3$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'La mappa';
+	@override String get text => 'La mappa dei rifornimenti viene scaricata dai server di OpenStreetMap. Come per qualsiasi sito web, questi ricevono il tuo indirizzo IP, il nome dell\'app e le zone della mappa visualizzate, ma non l\'elenco dei tuoi rifornimenti. La loro informativa: https://osmfoundation.org/wiki/Privacy_Policy';
+}
+
+// Path: settings.privacy.sections.4
+class _TranslationsSettingsPrivacy$sections$0i4$It implements TranslationsSettingsPrivacy$sections$0i4$Fr {
+	_TranslationsSettingsPrivacy$sections$0i4$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Esportazioni e backup';
+	@override String get text => 'I file che esporti vengono salvati dove scegli tu. Non sono cifrati e contengono i luoghi dei tuoi rifornimenti: condividili con prudenza. Se il backup di Android è attivo sul tuo telefono, può copiare i dati dell\'app nel tuo account Google.';
+}
+
+// Path: settings.privacy.sections.5
+class _TranslationsSettingsPrivacy$sections$0i5$It implements TranslationsSettingsPrivacy$sections$0i5$Fr {
+	_TranslationsSettingsPrivacy$sections$0i5$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Conservazione ed eliminazione';
+	@override String get text => 'I tuoi dati sono conservati finché non li elimini: un rifornimento dalla cronologia, oppure tutto dalle impostazioni, nella sezione dei dati. Anche disinstallare l\'app li cancella dal telefono. I file esportati e i backup di Android vanno eliminati separatamente.';
+}
+
+// Path: settings.privacy.sections.6
+class _TranslationsSettingsPrivacy$sections$0i6$It implements TranslationsSettingsPrivacy$sections$0i6$Fr {
+	_TranslationsSettingsPrivacy$sections$0i6$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sicurezza';
+	@override String get text => 'I dati sono salvati nello spazio privato dell\'app, a cui le altre app non hanno accesso. La mappa viene scaricata tramite una connessione cifrata (HTTPS).';
+}
+
+// Path: settings.privacy.sections.7
+class _TranslationsSettingsPrivacy$sections$0i7$It implements TranslationsSettingsPrivacy$sections$0i7$Fr {
+	_TranslationsSettingsPrivacy$sections$0i7$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Google Play';
+	@override String get text => 'Se installi l\'app da Google Play, Google può fornire allo sviluppatore statistiche e segnalazioni di arresti anomali che non ti identificano, in base alle impostazioni del tuo telefono.';
+}
+
+// Path: settings.privacy.sections.8
+class _TranslationsSettingsPrivacy$sections$0i8$It implements TranslationsSettingsPrivacy$sections$0i8$Fr {
+	_TranslationsSettingsPrivacy$sections$0i8$It._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Contatti e modifiche';
+	@override String get text => 'Lo sviluppatore di StatisFuel è Timothee-VIARD su GitHub. Per qualsiasi domanda sui tuoi dati: https://github.com/Timothee-VIARD/StatisFuel/issues\nQuella pagina è pubblica: non scriverci informazioni personali. Se questa informativa cambia, la nuova versione e la sua data saranno mostrate qui.';
+}
+
+// Path: consumption.place.permission
+class _TranslationsConsumptionPlacePermissionIt implements TranslationsConsumptionPlacePermissionFr {
+	_TranslationsConsumptionPlacePermissionIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Usare la tua posizione?';
+	@override String get text => 'La tua posizione serve a compilare il luogo del rifornimento e a mostrarlo sulla mappa. Viene letta solo quando aggiungi o modifichi un rifornimento, e salvata sul tuo telefono. Il servizio di indirizzi di Android la riceve per trovare l\'indirizzo.\n\nUna volta consentito l\'accesso, il luogo si compilerà da solo a ogni nuovo rifornimento.';
+	@override String get accept => 'Continua';
+	@override String get refuse => 'Non ora';
+}
+
 // Path: statistics.chart.kind
 class _TranslationsStatisticsChartKindIt implements TranslationsStatisticsChartKindFr {
 	_TranslationsStatisticsChartKindIt._(this._root);
@@ -671,6 +809,28 @@ extension on TranslationsIt {
 			'settings.data.resetDone' => 'App reimpostata',
 			'settings.data.invalidProfile' => 'Questo file non è un profilo StatisFuel valido.',
 			'settings.data.newerProfile' => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.',
+			'settings.privacy.section' => 'Privacy',
+			'settings.privacy.title' => 'Informativa sulla privacy',
+			'settings.privacy.hint' => 'Che cosa fa l\'app con i tuoi dati.',
+			'settings.privacy.updated' => 'Ultimo aggiornamento: 24 dicembre 2026',
+			'settings.privacy.sections.0.title' => 'I tuoi dati restano sul tuo telefono',
+			'settings.privacy.sections.0.text' => 'I tuoi rifornimenti (data, prezzo, volume, distanza, chilometraggio, luogo) e le tue impostazioni sono salvati sul tuo telefono. StatisFuel non ha account, pubblicità né strumenti di analisi. L\'app non invia i tuoi dati allo sviluppatore, che non ha alcun server per riceverli.',
+			'settings.privacy.sections.1.title' => 'La tua posizione',
+			'settings.privacy.sections.1.text' => 'La posizione è facoltativa: puoi scrivere l\'indirizzo o lasciare vuoto il luogo. Se la consenti, viene letta solo mentre il modulo di un rifornimento è aperto, per compilarne il luogo, mai in background. Puoi revocare questa autorizzazione nelle impostazioni di Android.',
+			'settings.privacy.sections.2.title' => 'La ricerca degli indirizzi',
+			'settings.privacy.sections.2.text' => 'Per trovare un indirizzo a partire da una posizione, o viceversa, l\'app invia quella posizione o quell\'indirizzo al servizio di indirizzi di Android, di solito fornito da Google, che li tratta secondo la propria informativa sulla privacy.',
+			'settings.privacy.sections.3.title' => 'La mappa',
+			'settings.privacy.sections.3.text' => 'La mappa dei rifornimenti viene scaricata dai server di OpenStreetMap. Come per qualsiasi sito web, questi ricevono il tuo indirizzo IP, il nome dell\'app e le zone della mappa visualizzate, ma non l\'elenco dei tuoi rifornimenti. La loro informativa: https://osmfoundation.org/wiki/Privacy_Policy',
+			'settings.privacy.sections.4.title' => 'Esportazioni e backup',
+			'settings.privacy.sections.4.text' => 'I file che esporti vengono salvati dove scegli tu. Non sono cifrati e contengono i luoghi dei tuoi rifornimenti: condividili con prudenza. Se il backup di Android è attivo sul tuo telefono, può copiare i dati dell\'app nel tuo account Google.',
+			'settings.privacy.sections.5.title' => 'Conservazione ed eliminazione',
+			'settings.privacy.sections.5.text' => 'I tuoi dati sono conservati finché non li elimini: un rifornimento dalla cronologia, oppure tutto dalle impostazioni, nella sezione dei dati. Anche disinstallare l\'app li cancella dal telefono. I file esportati e i backup di Android vanno eliminati separatamente.',
+			'settings.privacy.sections.6.title' => 'Sicurezza',
+			'settings.privacy.sections.6.text' => 'I dati sono salvati nello spazio privato dell\'app, a cui le altre app non hanno accesso. La mappa viene scaricata tramite una connessione cifrata (HTTPS).',
+			'settings.privacy.sections.7.title' => 'Google Play',
+			'settings.privacy.sections.7.text' => 'Se installi l\'app da Google Play, Google può fornire allo sviluppatore statistiche e segnalazioni di arresti anomali che non ti identificano, in base alle impostazioni del tuo telefono.',
+			'settings.privacy.sections.8.title' => 'Contatti e modifiche',
+			'settings.privacy.sections.8.text' => 'Lo sviluppatore di StatisFuel è Timothee-VIARD su GitHub. Per qualsiasi domanda sui tuoi dati: https://github.com/Timothee-VIARD/StatisFuel/issues\nQuella pagina è pubblica: non scriverci informazioni personali. Se questa informativa cambia, la nuova versione e la sua data saranno mostrate qui.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',
@@ -689,6 +849,10 @@ extension on TranslationsIt {
 			'consumption.place.hint' => 'Indirizzo o città',
 			'consumption.place.unavailable' => 'Posizione non disponibile, puoi inserire l\'indirizzo.',
 			'consumption.place.notFound' => 'Indirizzo non trovato: verrà salvato così com\'è.',
+			'consumption.place.permission.title' => 'Usare la tua posizione?',
+			'consumption.place.permission.text' => 'La tua posizione serve a compilare il luogo del rifornimento e a mostrarlo sulla mappa. Viene letta solo quando aggiungi o modifichi un rifornimento, e salvata sul tuo telefono. Il servizio di indirizzi di Android la riceve per trovare l\'indirizzo.\n\nUna volta consentito l\'accesso, il luogo si compilerà da solo a ogni nuovo rifornimento.',
+			'consumption.place.permission.accept' => 'Continua',
+			'consumption.place.permission.refuse' => 'Non ora',
 			'consumption.date' => 'Data',
 			'consumption.newConsumption' => 'Nuovo rifornimento',
 			'consumption.form.newTitle' => 'Nuovo rifornimento',

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:statisfuel/collections/collections.dart';
+import 'package:statisfuel/global/card.dart';
 import 'package:statisfuel/global/fill_up_form/fill_up_form.dart';
 import 'package:statisfuel/global/region/app_formats.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
+import 'package:statisfuel/theme/accent_color.dart';
+import 'package:statisfuel/theme/app_colors.dart';
 import 'package:statisfuel/theme/app_config.dart';
 import 'package:statisfuel/utils/date.dart';
-import 'package:statisfuel/utils/num.dart';
 
+/// A fill-up of the history; a tap opens it in the form.
 class ConsumptionCard extends StatelessWidget {
   final Consumption consumption;
   final void Function(Consumption consumption) onSave;
@@ -20,10 +22,15 @@ class ConsumptionCard extends StatelessWidget {
     required this.onDelete,
   });
 
+  static const _unknown = '—';
+
+  static String _format(double? value, String pattern, String unit) =>
+      value == null
+          ? _unknown
+          : AppFormats.withUnit(AppFormats.number(pattern).format(value), unit);
+
   @override
   Widget build(BuildContext context) {
-    final Color primaryColor = Theme.of(context).primaryColor;
-
     return GestureDetector(
       onTap: () => showFillUpForm(
         context,
@@ -31,215 +38,201 @@ class ConsumptionCard extends StatelessWidget {
         onSave: onSave,
         onDelete: () => onDelete(consumption.id),
       ),
-      child: Card(
-        margin: const EdgeInsets.all(0),
-        elevation: 2,
-        color: consumption.isComplete() ? null : Colors.orange[100],
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+      child: TVCard(
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppConfig.spacing * 1.5,
+          children: [
+            if (!consumption.isComplete()) const _IncompleteBanner(),
+            _buildHeader(context),
+            _buildMainValues(context),
+            _buildDetails(context),
+          ],
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppConfig.padding),
+      ),
+    );
+  }
+
+  /// Date and place, with the consumption: the value to compare in the list.
+  Widget _buildHeader(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final place = consumption.location?.shortTitle ?? '';
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppConfig.spacing,
+      children: [
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppConfig.spacing * 2,
+            spacing: AppConfig.spacing / 2,
             children: [
-              if (!consumption.isComplete())
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppConfig.spacing),
-                  child: Row(
-                    spacing: AppConfig.spacing,
-                    children: [
-                      const Icon(Icons.warning, color: Colors.orange),
-                      Text(
-                        t.consumption.incomplete,
-                        style: const TextStyle(
-                          color: Colors.orange,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              // Entête avec date et lieu
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    spacing: AppConfig.spacing,
-                    children: [
-                      Icon(Icons.calendar_today, size: 16, color: primaryColor),
-                      Text(
-                        consumption.date.toFormattedString(),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    spacing: AppConfig.spacing / 2,
-                    children: [
-                      Icon(Icons.location_on, size: 16, color: primaryColor),
-                      Text(
-                        consumption.location != null
-                            ? consumption.location!.shortTitle
-                            : t.global.forms.notSpecified,
-                        style: TextStyle(
-                          color: Colors.grey[700],
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+              Text(
+                consumption.date.toFormattedString(),
+                style: textTheme.displayMedium,
               ),
-
-              const Divider(),
-
-              // Informations principales
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: _buildInfoColumn(
-                      context,
-                      Icons.payments_outlined,
-                      consumption.totalPrice.toFormattedString(unit: AppFormats.price),
-                      t.consumption.totalPrice,
-                      primaryColor,
-                    ),
-                  ),
-                  Expanded(
-                    child: _buildInfoColumn(
-                      context,
-                      Icons.local_gas_station,
-                      consumption.liters.toFormattedString(unit: t.unit.volume),
-                      t.consumption.volume,
-                      primaryColor,
-                    ),
-                  ),
-                  Expanded(
-                    child: _buildInfoColumn(
-                      context,
-                      Symbols.distance_rounded,
-                      consumption.distance.toFormattedString(unit: t.unit.distance),
-                      t.consumption.distance,
-                      primaryColor,
-                    ),
-                  ),
-                ],
-              ),
-
-              Flex(
-                direction: Axis.horizontal,
-                children: [
-                  _buildCalculatedItem(
-                    Icons.speed,
-                    consumption.litersPer100km.toFormattedString(unit: t.unit.litersPer100km),
-                  ),
-                ],
-              ),
-
-              // Informations détaillées
-              // (sur deux lignes si l'écran est trop étroit)
-              SizedBox(
-                width: double.infinity,
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  spacing: AppConfig.spacing,
-                  children: [
-                    _buildDetailItem(
-                      Symbols.price_change_rounded,
-                      '${t.consumption.pricePerLiter}:',
-                      consumption.pricePerLiter.toFormattedString(unit: AppFormats.pricePerLiter),
-                    ),
-                    _buildDetailItem(
-                      Icons.directions_car,
-                      '${t.consumption.mileage}:',
-                      consumption.mileage.toFormattedString(unit: t.unit.distance),
-                    ),
-                  ],
-                ),
+              _IconText(
+                icon: Icons.location_on_outlined,
+                text: place.isEmpty ? t.global.forms.notSpecified : place,
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildInfoColumn(
-    BuildContext context,
-    IconData icon,
-    String value,
-    String label,
-    Color color,
-  ) {
-    return Tooltip(
-      message: label,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: AppConfig.spacing / 2,
-        children: [
-          Icon(icon, color: color, size: 28, weight: 700),
-          Text(
-            value,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-            ),
+        Text(
+          _format(
+            consumption.litersPer100km,
+            '0.00',
+            t.unit.litersPer100km,
           ),
-        ],
-      ),
+          style:
+              textTheme.displayMedium?.copyWith(color: accentColorOf(context)),
+        ),
+      ],
     );
   }
 
-  Widget _buildCalculatedItem(IconData icon, String value) {
-    return Expanded(
+  Widget _buildMainValues(BuildContext context) {
+    final values = [
+      (
+        Icons.payments_outlined,
+        t.consumption.totalPrice,
+        _format(consumption.totalPrice, '#,##0.00', AppFormats.price),
+      ),
+      (
+        Icons.local_gas_station_outlined,
+        t.consumption.volume,
+        _format(consumption.liters, '0.00', t.unit.volume),
+      ),
+      (
+        Icons.route_outlined,
+        t.consumption.distance,
+        _format(consumption.distance, '#,##0.#', t.unit.distance),
+      ),
+    ];
+    final accent = accentColorOf(context);
+    return Container(
+      padding: const EdgeInsets.all(AppConfig.padding),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+      ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: AppConfig.spacing / 2,
+        spacing: AppConfig.spacing,
         children: [
-          Icon(icon, size: 24),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
+          for (final (icon, label, value) in values)
+            Expanded(
+              child: Column(
+                spacing: AppConfig.spacing / 4,
+                children: [
+                  Icon(icon, size: 20, color: accent),
+                  // Shrink on narrow screens or with a large system font.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      value,
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                  ),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(label, style: _mutedStyle(context)),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildDetailItem(IconData icon, String label, String value) {
+  /// On two lines when the screen is too narrow.
+  Widget _buildDetails(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      spacing: AppConfig.spacing * 2,
+      runSpacing: AppConfig.spacing / 2,
+      children: [
+        _IconText(
+          icon: Icons.sell_outlined,
+          semanticLabel: t.dashboard.literPrice,
+          text: _format(
+            consumption.pricePerLiter,
+            '0.00#',
+            AppFormats.pricePerLiter,
+          ),
+        ),
+        _IconText(
+          icon: Icons.directions_car_outlined,
+          semanticLabel: t.consumption.mileage,
+          text: _format(consumption.mileage, '#,##0', t.unit.distance),
+        ),
+      ],
+    );
+  }
+}
+
+TextStyle _mutedStyle(BuildContext context) => TextStyle(
+      fontSize: 12,
+      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+    );
+
+/// Secondary information, with its icon.
+class _IconText extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  /// Meaning of the icon, when the text alone is ambiguous.
+  final String? semanticLabel;
+
+  const _IconText({required this.icon, required this.text, this.semanticLabel});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = _mutedStyle(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: AppConfig.spacing / 2,
       children: [
-        Icon(icon, size: 16, color: Colors.grey[700], weight: 700),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[700],
-          ),
-        ),
+        Icon(icon, size: 16, color: style.color, semanticLabel: semanticLabel),
         Flexible(
           child: Text(
-            value,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
+            text,
+            style: style,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Same style as the information card of the dashboard.
+class _IncompleteBanner extends StatelessWidget {
+  const _IncompleteBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final alert = Theme.of(context).brightness == Brightness.dark
+        ? AppColorsDark.alert
+        : AppColorsLight.alert;
+    return Container(
+      padding: const EdgeInsets.all(AppConfig.padding),
+      decoration: BoxDecoration(
+        color: alert.withValues(alpha: 0.15),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+      ),
+      child: Row(
+        spacing: AppConfig.spacing,
+        children: [
+          Icon(Icons.warning_rounded, size: 18, color: alert),
+          Expanded(
+            child: Text(
+              t.consumption.incomplete,
+              style: Theme.of(context).textTheme.displaySmall,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -42,19 +42,21 @@ class HistoryView extends StatelessWidget {
       child: Column(
         spacing: AppConfig.spacing,
         children: [
-          Row(
+          // Title centred, as on the other pages.
+          Stack(
+            alignment: Alignment.center,
             children: [
-              Expanded(
-                child: Text(
-                  t.history.title,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontFamily: 'MPLUSRounded1c',
-                    fontWeight: FontWeight.bold,
-                  ),
+              Text(
+                t.history.title,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontFamily: 'MPLUSRounded1c',
                 ),
               ),
-              const HistoryFilterButton(),
+              const Align(
+                alignment: Alignment.centerRight,
+                child: HistoryFilterButton(),
+              ),
             ],
           ),
           const HistoryActiveFilters(),
@@ -124,28 +126,20 @@ class HistoryView extends StatelessWidget {
                         child: ListView.separated(
                           physics: const AlwaysScrollableScrollPhysics(),
                           controller: scrollController,
+                          // The last card does not touch the navigation bar.
+                          padding: const EdgeInsets.only(
+                            bottom: AppConfig.spacing * 2,
+                          ),
                           separatorBuilder: (context, index) =>
                               const SizedBox(height: AppConfig.spacing * 2),
                           itemCount: consumptions.length,
                           itemBuilder: (context, index) {
                             final consumption = consumptions[index];
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppConfig.padding,
-                              ),
-                              child: ConsumptionCard(
-                                consumption: consumption,
-                                onSave: (consumption) {
-                                  context
-                                      .read<HistoryCubit>()
-                                      .updateConsumption(consumption);
-                                },
-                                onDelete: (id) {
-                                  context
-                                      .read<HistoryCubit>()
-                                      .deleteConsumption(id);
-                                },
-                              ),
+                            final cubit = context.read<HistoryCubit>();
+                            return ConsumptionCard(
+                              consumption: consumption,
+                              onSave: cubit.updateConsumption,
+                              onDelete: cubit.deleteConsumption,
                             );
                           },
                         ),

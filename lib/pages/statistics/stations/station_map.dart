@@ -396,7 +396,7 @@ class _Pin extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: isSelected
                     ? Theme.of(context).colorScheme.surface
-                    : Colors.white,
+                    : Theme.of(context).colorScheme.onPrimary,
               ),
             ),
           ),

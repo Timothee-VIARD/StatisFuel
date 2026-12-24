@@ -20,17 +20,24 @@ class ButtonNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = colorScheme.brightness == Brightness.dark;
+    // Lighter than the bar in both themes.
+    final selectedColor =
+        isDark ? colorScheme.surfaceContainerHighest : colorScheme.surface;
+    final shadowColor = isDark
+        ? Colors.black.withValues(alpha: 0.25)
+        : colorScheme.primary.withValues(alpha: 0.12);
 
     return Expanded(
       child: Container(
         height: 38,
         decoration: isSelected
             ? BoxDecoration(
-                color: colorScheme.surface,
+                color: selectedColor,
                 borderRadius: const BorderRadius.all(Radius.circular(11)),
                 boxShadow: [
                   BoxShadow(
-                    color: colorScheme.primary.withValues(alpha: 0.12),
+                    color: shadowColor,
                     spreadRadius: 1,
                     blurRadius: 2,
                     offset: const Offset(0, 2),
@@ -40,13 +47,11 @@ class ButtonNavBar extends StatelessWidget {
             : null,
         child: TVButton(
           onPressed: () => onIndexChanged(buttonIndex),
-          backgroundColor: isSelected ? null : Colors.transparent,
+          backgroundColor: isSelected ? selectedColor : Colors.transparent,
           overlayColor: Colors.transparent,
           shadowBlurRadius: 2,
           shadowSpreadRadius: 1,
-          shadowColor: isSelected
-              ? colorScheme.primary.withValues(alpha: 0.12)
-              : Colors.transparent,
+          shadowColor: isSelected ? shadowColor : Colors.transparent,
           padding: const EdgeInsets.symmetric(horizontal: 4),
           // Smaller rather than cut, in the languages with longer names.
           child: FittedBox(

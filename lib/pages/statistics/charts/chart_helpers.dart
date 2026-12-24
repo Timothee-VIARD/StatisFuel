@@ -171,6 +171,7 @@ class ChartStyle {
   final Color labels;
   final Color tooltipBackground;
   final Color tooltipText;
+  final Color purple;
 
   const ChartStyle._({
     required this.primary,
@@ -180,6 +181,7 @@ class ChartStyle {
     required this.labels,
     required this.tooltipBackground,
     required this.tooltipText,
+    required this.purple,
   });
 
   factory ChartStyle.of(BuildContext context) {
@@ -194,6 +196,9 @@ class ChartStyle {
       labels: scheme.onSurface.withValues(alpha: 0.70),
       tooltipBackground: scheme.inverseSurface,
       tooltipText: scheme.onInverseSurface,
+      purple: scheme.brightness == Brightness.dark
+          ? const Color(0xFFB794F0)
+          : const Color(0xFF9B6BDF),
     );
   }
 
@@ -203,7 +208,7 @@ class ChartStyle {
         0 => primary,
         1 => accent,
         2 => const Color(0xFFF2994A),
-        _ => const Color(0xFF9B6BDF),
+        _ => purple,
       };
 
   /// Number of colors offered by [seriesColor].

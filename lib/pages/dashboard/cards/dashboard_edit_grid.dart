@@ -291,7 +291,7 @@ class _CardTile extends StatelessWidget {
     );
     return Container(
       decoration: BoxDecoration(
-        color: scheme.surface,
+        color: scheme.surfaceContainerLow,
         borderRadius: const BorderRadius.all(Radius.circular(12)),
         border: Border.all(
           color: isLifted ? accent : scheme.onSurface.withValues(alpha: 0.12),

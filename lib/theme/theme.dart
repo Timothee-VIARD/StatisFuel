@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:statisfuel/global/theme/extensions/tv_button_theme.dart';
 import 'package:statisfuel/theme/accent_color.dart';
+import 'package:statisfuel/theme/app_colors.dart';
 import 'package:statisfuel/theme/app_config.dart';
 import 'package:statisfuel/theme/app_texts.dart';
 import 'package:statisfuel/theme/app_theme_config.dart';
@@ -11,7 +12,8 @@ ThemeData getAppTheme(
   AppColorScheme colors, {
   required Brightness brightness,
 }) {
-  final colorScheme = ColorScheme(
+  final isDark = brightness == Brightness.dark;
+  var colorScheme = ColorScheme(
     brightness: brightness,
     primary: colors.primary,
     onPrimary: colors.onPrimary,
@@ -23,6 +25,25 @@ ThemeData getAppTheme(
     onSurface: colors.onSurface,
     surfaceContainer: colors.surfaceContainer,
   );
+  if (isDark) {
+    // By default, these ones are the same as the page or the text.
+    colorScheme = colorScheme.copyWith(
+      primaryContainer: AppColorsDark.primaryContainer,
+      onPrimaryContainer: AppColorsDark.onSurface,
+      secondaryContainer: AppColorsDark.primaryContainer,
+      onSecondaryContainer: AppColorsDark.onSurface,
+      surfaceContainerLow: AppColorsDark.card,
+      surfaceContainerHigh: AppColorsDark.surfaceContainer,
+      surfaceContainerHighest: AppColorsDark.raised,
+      onSurfaceVariant: AppColorsDark.onSurfaceVariant,
+      outline: AppColorsDark.outline,
+      outlineVariant: AppColorsDark.border,
+    );
+  }
+  // A blue shadow would be a halo on a dark page.
+  final shadowColor = isDark
+      ? Colors.black.withValues(alpha: 0.25)
+      : colors.primary.withValues(alpha: 0.12);
 
   return ThemeData(
     useMaterial3: true,
@@ -51,7 +72,8 @@ ThemeData getAppTheme(
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: colors.onSurface,
-        backgroundColor: colors.surface,
+        // On cards and sheets, lighter than the page in the dark theme.
+        backgroundColor: isDark ? Colors.transparent : colors.surface,
       ),
     ),
     inputDecorationTheme: _inputDecorationTheme(
@@ -59,7 +81,7 @@ ThemeData getAppTheme(
       accent: accentColorFor(brightness),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: colors.surface,
+      backgroundColor: colorScheme.surfaceContainerLow,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(20)),
       ),
@@ -78,10 +100,10 @@ ThemeData getAppTheme(
     ),
     extensions: <ThemeExtension<dynamic>>[
       TVButtonThemeData(
-        backgroundColor: colors.surface,
+        backgroundColor: colorScheme.surfaceContainerLow,
         foregroundColor: colors.onSurface,
         overlayColor: colors.primary.withValues(alpha: 0.12),
-        shadowColor: colors.primary.withValues(alpha: 0.12),
+        shadowColor: shadowColor,
         shadowBlurRadius: 2,
         shadowSpreadRadius: 2,
         shadowOffset: const Offset(0, 2),
@@ -92,7 +114,7 @@ ThemeData getAppTheme(
         ),
       ),
       TVCardThemeData(
-        backgroundColor: colors.surface,
+        backgroundColor: colorScheme.surfaceContainerLow,
         foregroundColor: colors.onSurface,
         shadowColor: Colors.transparent,
         shadowBlurRadius: 2,

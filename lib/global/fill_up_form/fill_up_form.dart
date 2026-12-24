@@ -428,7 +428,7 @@ class _FillUpFormState extends State<FillUpForm> {
             onPressed: canSave ? _save : null,
             style: FilledButton.styleFrom(
               backgroundColor: accentColorOf(context),
-              foregroundColor: Colors.white,
+              foregroundColor: Theme.of(context).colorScheme.onPrimary,
               minimumSize: const Size(0, 48),
             ),
             child: _isSaving

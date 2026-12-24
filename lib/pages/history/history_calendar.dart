@@ -211,7 +211,7 @@ class _MonthGrid extends StatelessWidget {
     final accent = accentColorOf(context);
     final onSurface = Theme.of(context).colorScheme.onSurface;
     final color = isSelected
-        ? Colors.white
+        ? Theme.of(context).colorScheme.onPrimary
         : count > 0
             ? accent
             : onSurface.withValues(alpha: 0.7);

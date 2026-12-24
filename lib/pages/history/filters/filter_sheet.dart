@@ -161,7 +161,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                 child: FilledButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: accent,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   ),
                   onPressed: () => Navigator.of(context).pop(_filter),
                   child: Text(t.history.filters.apply(count: count)),

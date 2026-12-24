@@ -144,7 +144,7 @@ class _EditTile extends StatelessWidget {
         index: index,
         child: Container(
           decoration: BoxDecoration(
-            color: scheme.surface,
+            color: scheme.surfaceContainerLow,
             borderRadius: const BorderRadius.all(Radius.circular(12)),
             border: Border.all(color: scheme.onSurface.withValues(alpha: 0.12)),
           ),

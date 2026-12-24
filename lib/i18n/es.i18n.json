@@ -169,6 +169,11 @@
       "apply": "Ver resultados ($count)",
       "results": "Resultados: $count de $total",
       "noResults": "Ningún repostaje coincide con los filtros"
+    },
+    "calendar": {
+      "show": "Vista de calendario",
+      "showList": "Vista de lista",
+      "empty": "Ningún repostaje este mes"
     }
   },
   "period": {

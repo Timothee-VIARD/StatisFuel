@@ -169,6 +169,11 @@
       "apply": "Afficher les résultats ($count)",
       "results": "Résultats : $count sur $total",
       "noResults": "Aucun plein ne correspond aux filtres"
+    },
+    "calendar": {
+      "show": "Vue calendrier",
+      "showList": "Vue liste",
+      "empty": "Aucun plein ce mois-ci"
     }
   },
   "period": {

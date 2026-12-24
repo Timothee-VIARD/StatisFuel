@@ -165,6 +165,7 @@ class _TranslationsHistoryPt implements TranslationsHistoryFr {
 	@override String get title => 'Histórico';
 	@override late final _TranslationsHistoryMessagesPt messages = _TranslationsHistoryMessagesPt._(_root);
 	@override late final _TranslationsHistoryFiltersPt filters = _TranslationsHistoryFiltersPt._(_root);
+	@override late final _TranslationsHistoryCalendarPt calendar = _TranslationsHistoryCalendarPt._(_root);
 }
 
 // Path: period
@@ -380,6 +381,18 @@ class _TranslationsHistoryFiltersPt implements TranslationsHistoryFiltersFr {
 	@override String apply({required Object count}) => 'Ver resultados (${count})';
 	@override String results({required Object count, required Object total}) => 'Resultados: ${count} de ${total}';
 	@override String get noResults => 'Nenhum abastecimento corresponde aos filtros';
+}
+
+// Path: history.calendar
+class _TranslationsHistoryCalendarPt implements TranslationsHistoryCalendarFr {
+	_TranslationsHistoryCalendarPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Vista de calendário';
+	@override String get showList => 'Vista de lista';
+	@override String get empty => 'Nenhum abastecimento neste mês';
 }
 
 // Path: period.range
@@ -716,6 +729,9 @@ extension on TranslationsPt {
 			'history.filters.apply' => ({required Object count}) => 'Ver resultados (${count})',
 			'history.filters.results' => ({required Object count, required Object total}) => 'Resultados: ${count} de ${total}',
 			'history.filters.noResults' => 'Nenhum abastecimento corresponde aos filtros',
+			'history.calendar.show' => 'Vista de calendário',
+			'history.calendar.showList' => 'Vista de lista',
+			'history.calendar.empty' => 'Nenhum abastecimento neste mês',
 			'period.threeMonths' => '3 meses',
 			'period.sixMonths' => '6 meses',
 			'period.oneYear' => '1 ano',

@@ -15,6 +15,7 @@ import 'package:statisfuel/theme/app_config.dart';
 Future<HistoryFilter?> showHistoryFilterSheet(
   BuildContext context, {
   required HistoryFilter initial,
+  bool showDates = true,
   required List<Consumption> data,
 }) {
   return showModalBottomSheet<HistoryFilter>(
@@ -22,7 +23,11 @@ Future<HistoryFilter?> showHistoryFilterSheet(
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
-    builder: (_) => _FilterSheet(initial: initial, data: data),
+    builder: (_) => _FilterSheet(
+      initial: initial,
+      showDates: showDates,
+      data: data,
+    ),
   );
 }
 
@@ -31,9 +36,14 @@ const int _maxStations = 6;
 
 class _FilterSheet extends StatefulWidget {
   final HistoryFilter initial;
+  final bool showDates;
   final List<Consumption> data;
 
-  const _FilterSheet({required this.initial, required this.data});
+  const _FilterSheet({
+    required this.initial,
+    required this.showDates,
+    required this.data,
+  });
 
   @override
   State<_FilterSheet> createState() => _FilterSheetState();
@@ -110,8 +120,10 @@ class _FilterSheetState extends State<_FilterSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppConfig.spacing,
                 children: [
-                  _title(t.consumption.date),
-                  _buildDates(accent),
+                  if (widget.showDates) ...[
+                    _title(t.consumption.date),
+                    _buildDates(accent),
+                  ],
                   _title(t.history.filters.station),
                   _buildStations(accent),
                   _PriceFilter(
@@ -185,8 +197,7 @@ class _FilterSheetState extends State<_FilterSheet> {
         if (_filter.hasDates)
           IconButton(
             tooltip: t.history.filters.allDates,
-            onPressed: () =>
-                _update(_filter.copyWith(from: () => null, to: () => null)),
+            onPressed: () => _update(_filter.withoutDates),
             icon: const Icon(Icons.close),
           ),
       ],

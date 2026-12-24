@@ -169,6 +169,11 @@
       "apply": "Ergebnisse anzeigen ($count)",
       "results": "Ergebnisse: $count von $total",
       "noResults": "Keine Tankfüllung entspricht den Filtern"
+    },
+    "calendar": {
+      "show": "Kalenderansicht",
+      "showList": "Listenansicht",
+      "empty": "Keine Tankfüllungen in diesem Monat"
     }
   },
   "period": {

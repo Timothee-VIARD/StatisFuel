@@ -287,6 +287,7 @@ class TranslationsHistoryFr {
 
 	late final TranslationsHistoryMessagesFr messages = TranslationsHistoryMessagesFr._(_root);
 	late final TranslationsHistoryFiltersFr filters = TranslationsHistoryFiltersFr._(_root);
+	late final TranslationsHistoryCalendarFr calendar = TranslationsHistoryCalendarFr._(_root);
 }
 
 // Path: period
@@ -684,6 +685,24 @@ class TranslationsHistoryFiltersFr {
 
 	/// fr: 'Aucun plein ne correspond aux filtres'
 	String get noResults => 'Aucun plein ne correspond aux filtres';
+}
+
+// Path: history.calendar
+class TranslationsHistoryCalendarFr {
+	TranslationsHistoryCalendarFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Vue calendrier'
+	String get show => 'Vue calendrier';
+
+	/// fr: 'Vue liste'
+	String get showList => 'Vue liste';
+
+	/// fr: 'Aucun plein ce mois-ci'
+	String get empty => 'Aucun plein ce mois-ci';
 }
 
 // Path: period.range
@@ -1155,6 +1174,9 @@ extension on Translations {
 			'history.filters.apply' => ({required Object count}) => 'Afficher les résultats (${count})',
 			'history.filters.results' => ({required Object count, required Object total}) => 'Résultats : ${count} sur ${total}',
 			'history.filters.noResults' => 'Aucun plein ne correspond aux filtres',
+			'history.calendar.show' => 'Vue calendrier',
+			'history.calendar.showList' => 'Vue liste',
+			'history.calendar.empty' => 'Aucun plein ce mois-ci',
 			'period.threeMonths' => '3 mois',
 			'period.sixMonths' => '6 mois',
 			'period.oneYear' => '1 an',

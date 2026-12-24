@@ -169,6 +169,11 @@
       "apply": "Mostra risultati ($count)",
       "results": "Risultati: $count su $total",
       "noResults": "Nessun rifornimento corrisponde ai filtri"
+    },
+    "calendar": {
+      "show": "Vista calendario",
+      "showList": "Vista elenco",
+      "empty": "Nessun rifornimento in questo mese"
     }
   },
   "period": {

@@ -30,6 +30,9 @@ class HistoryFilter extends Equatable {
 
   bool get hasDates => from != null || to != null;
 
+  HistoryFilter get withoutDates =>
+      copyWith(from: () => null, to: () => null);
+
   /// Number of filters in use.
   int get count => [
         hasDates,

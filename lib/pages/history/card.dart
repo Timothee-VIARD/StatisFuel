@@ -45,7 +45,7 @@ class ConsumptionCard extends StatelessWidget {
           children: [
             if (!consumption.isComplete()) const _IncompleteBanner(),
             _buildHeader(context),
-            _buildMainValues(context),
+            _buildMainValues(),
             _buildDetails(context),
           ],
         ),
@@ -90,8 +90,8 @@ class ConsumptionCard extends StatelessWidget {
     );
   }
 
-  Widget _buildMainValues(BuildContext context) {
-    final values = [
+  Widget _buildMainValues() {
+    return FillUpValues([
       (
         Icons.payments_outlined,
         t.consumption.totalPrice,
@@ -107,7 +107,43 @@ class ConsumptionCard extends StatelessWidget {
         t.consumption.distance,
         _format(consumption.distance, '#,##0.#', t.unit.distance),
       ),
-    ];
+    ]);
+  }
+
+  /// On two lines when the screen is too narrow.
+  Widget _buildDetails(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      spacing: AppConfig.spacing * 2,
+      runSpacing: AppConfig.spacing / 2,
+      children: [
+        _IconText(
+          icon: Icons.sell_outlined,
+          semanticLabel: t.dashboard.literPrice,
+          text: _format(
+            consumption.pricePerLiter,
+            '0.00#',
+            AppFormats.pricePerLiter,
+          ),
+        ),
+        _IconText(
+          icon: Icons.directions_car_outlined,
+          semanticLabel: t.consumption.mileage,
+          text: _format(consumption.mileage, '#,##0', t.unit.distance),
+        ),
+      ],
+    );
+  }
+}
+
+/// Main values side by side: icon, label and value.
+class FillUpValues extends StatelessWidget {
+  final List<(IconData, String, String)> values;
+
+  const FillUpValues(this.values, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
     final accent = accentColorOf(context);
     return Container(
       padding: const EdgeInsets.all(AppConfig.padding),
@@ -141,31 +177,6 @@ class ConsumptionCard extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-
-  /// On two lines when the screen is too narrow.
-  Widget _buildDetails(BuildContext context) {
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      spacing: AppConfig.spacing * 2,
-      runSpacing: AppConfig.spacing / 2,
-      children: [
-        _IconText(
-          icon: Icons.sell_outlined,
-          semanticLabel: t.dashboard.literPrice,
-          text: _format(
-            consumption.pricePerLiter,
-            '0.00#',
-            AppFormats.pricePerLiter,
-          ),
-        ),
-        _IconText(
-          icon: Icons.directions_car_outlined,
-          semanticLabel: t.consumption.mileage,
-          text: _format(consumption.mileage, '#,##0', t.unit.distance),
-        ),
-      ],
     );
   }
 }

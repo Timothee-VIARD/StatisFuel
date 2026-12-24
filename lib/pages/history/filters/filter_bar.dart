@@ -17,7 +17,7 @@ class HistoryFilterButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final count = context.select<HistoryCubit, int>(
-      (cubit) => cubit.state.filter.count,
+      (cubit) => cubit.state.activeFilter.count,
     );
     return IconButton(
       tooltip: t.history.filters.title,
@@ -25,7 +25,8 @@ class HistoryFilterButton extends StatelessWidget {
         final cubit = context.read<HistoryCubit>();
         final filter = await showHistoryFilterSheet(
           context,
-          initial: cubit.state.filter,
+          initial: cubit.state.activeFilter,
+          showDates: !cubit.state.isCalendar,
           data: cubit.state.consumptions,
         );
         if (filter != null) {
@@ -51,7 +52,7 @@ class HistoryActiveFilters extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HistoryCubit, HistoryState>(
       builder: (context, state) {
-        final filter = state.filter;
+        final filter = state.activeFilter;
         if (filter.isEmpty) {
           return const SizedBox.shrink();
         }
@@ -60,7 +61,7 @@ class HistoryActiveFilters extends StatelessWidget {
           if (filter.hasDates)
             (
               dateRangeLabel(filter),
-              filter.copyWith(from: () => null, to: () => null),
+              filter.withoutDates,
             ),
           for (final station in filter.stations)
             (

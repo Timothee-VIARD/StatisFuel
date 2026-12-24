@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/card.dart';
@@ -85,10 +86,10 @@ void main() {
       await (FontLoader(family)..addFont(Future.value(font))).load();
     }
   });
-  setUp(
-    () => GetIt.I
-        .registerSingleton<ConsumptionRepository>(FakeHistoryRepository()),
-  );
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    GetIt.I.registerSingleton<ConsumptionRepository>(FakeHistoryRepository());
+  });
   tearDown(GetIt.I.reset);
 
   group('HistoryFilter', () {

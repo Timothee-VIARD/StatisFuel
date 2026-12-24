@@ -169,6 +169,11 @@
       "apply": "Ver resultados ($count)",
       "results": "Resultados: $count de $total",
       "noResults": "Nenhum abastecimento corresponde aos filtros"
+    },
+    "calendar": {
+      "show": "Vista de calendário",
+      "showList": "Vista de lista",
+      "empty": "Nenhum abastecimento neste mês"
     }
   },
   "period": {

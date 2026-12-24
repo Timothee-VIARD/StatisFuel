@@ -169,6 +169,11 @@
       "apply": "Show results ($count)",
       "results": "Results: $count of $total",
       "noResults": "No fill-up matches the filters"
+    },
+    "calendar": {
+      "show": "Calendar view",
+      "showList": "List view",
+      "empty": "No fill-ups this month"
     }
   },
   "period": {

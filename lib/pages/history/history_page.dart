@@ -3,9 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:statisfuel/global/snackBar/controllers/cubit.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
-import 'package:statisfuel/pages/history/card.dart';
 import 'package:statisfuel/pages/history/filters/filter_bar.dart';
 import 'package:statisfuel/pages/history/filters/history_filter.dart';
+import 'package:statisfuel/pages/history/history_calendar.dart';
+import 'package:statisfuel/pages/history/history_list.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
 import 'package:statisfuel/theme/app_config.dart';
 
@@ -35,8 +36,6 @@ class HistoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppConfig.padding * 3),
       child: Column(
@@ -46,6 +45,10 @@ class HistoryView extends StatelessWidget {
           Stack(
             alignment: Alignment.center,
             children: [
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: _ViewButton(),
+              ),
               Text(
                 t.history.title,
                 style: const TextStyle(
@@ -75,7 +78,8 @@ class HistoryView extends StatelessWidget {
               },
               buildWhen: (previous, current) {
                 return previous.consumptions != current.consumptions ||
-                    previous.filter != current.filter;
+                    previous.filter != current.filter ||
+                    previous.isCalendar != current.isCalendar;
               },
               builder: (context, state) {
                 final consumptions = state.filteredConsumptions;
@@ -110,47 +114,38 @@ class HistoryView extends StatelessWidget {
                     ),
                   );
                 } else {
-                  return MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    child: RawScrollbar(
-                      controller: scrollController,
-                      interactive: true,
-                      thumbVisibility: true,
-                      crossAxisMargin: -8,
-                      radius: const Radius.circular(8),
-                      child: RefreshIndicator(
-                        onRefresh: () async {
-                          context.read<HistoryCubit>().loadConsumptions();
-                        },
-                        child: ListView.separated(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          controller: scrollController,
-                          // The last card does not touch the navigation bar.
-                          padding: const EdgeInsets.only(
-                            bottom: AppConfig.spacing * 2,
-                          ),
-                          separatorBuilder: (context, index) =>
-                              const SizedBox(height: AppConfig.spacing * 2),
-                          itemCount: consumptions.length,
-                          itemBuilder: (context, index) {
-                            final consumption = consumptions[index];
-                            final cubit = context.read<HistoryCubit>();
-                            return ConsumptionCard(
-                              consumption: consumption,
-                              onSave: cubit.updateConsumption,
-                              onDelete: cubit.deleteConsumption,
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                  );
+                  return state.isCalendar
+                      ? HistoryCalendar(
+                          // Another filter opens its most recent month.
+                          key: ValueKey(state.activeFilter),
+                          consumptions: consumptions,
+                        )
+                      : HistoryList(consumptions: consumptions);
                 }
               },
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Switches between the list and the calendar.
+class _ViewButton extends StatelessWidget {
+  const _ViewButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final isCalendar = context.select<HistoryCubit, bool>(
+      (cubit) => cubit.state.isCalendar,
+    );
+    return IconButton(
+      tooltip:
+          isCalendar ? t.history.calendar.showList : t.history.calendar.show,
+      onPressed: context.read<HistoryCubit>().toggleView,
+      icon: Icon(
+        isCalendar ? Icons.view_agenda_outlined : Icons.calendar_month,
       ),
     );
   }

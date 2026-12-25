@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/accent_color.dart';
-import 'package:statisfuel/theme/app_colors.dart';
 
 /// Helpers shared by the statistics charts: month based X axis, nice Y
 /// bounds, number formats and theme aware styles.
@@ -187,10 +186,10 @@ class ChartStyle {
   factory ChartStyle.of(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    // Brand blue (lightened in dark mode) and brand green as accent.
+    // The blue and the orange of the logo.
     return ChartStyle._(
       primary: accentColorOf(context),
-      accent: AppColorsLight.secondary,
+      accent: scheme.secondary,
       grid: scheme.onSurface.withValues(alpha: 0.10),
       border: scheme.onSurface.withValues(alpha: 0.20),
       labels: scheme.onSurface.withValues(alpha: 0.70),
@@ -202,12 +201,12 @@ class ChartStyle {
     );
   }
 
-  /// Color of the series number [index] of a chart: brand blue, brand
-  /// green, then orange and purple.
+  /// Color of the series number [index] of a chart: blue and orange
+  /// like the logo, then green and purple.
   Color seriesColor(int index) => switch (index % 4) {
         0 => primary,
         1 => accent,
-        2 => const Color(0xFFF2994A),
+        2 => const Color(0xFF5ACC86),
         _ => purple,
       };
 

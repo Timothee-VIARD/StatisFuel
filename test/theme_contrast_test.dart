@@ -23,7 +23,7 @@ void main() {
     'text': scheme.onSurface,
     'secondary text': scheme.onSurfaceVariant,
     'blue': scheme.primary,
-    'green': scheme.secondary,
+    'orange': scheme.secondary,
     'good': AppColorsDark.good,
     'alert': AppColorsDark.alert,
     'error': scheme.error,

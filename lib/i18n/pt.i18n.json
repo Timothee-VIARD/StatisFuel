@@ -1,5 +1,5 @@
 {
-  "app_title": "StatisFuel",
+  "app_title": "Asek",
   "global": {
     "loading": "A carregar...",
     "forms": {
@@ -74,14 +74,14 @@
       "profileExported": "Perfil exportado",
       "profileImported": "Perfil importado",
       "resetDone": "Aplicação reposta",
-      "invalidProfile": "Este ficheiro não é um perfil StatisFuel válido.",
+      "invalidProfile": "Este ficheiro não é um perfil Asek válido.",
       "newerProfile": "Este perfil vem de uma versão mais recente: atualize a app.",
       "csvImport": {
         "added": "Abastecimentos importados: $added",
         "addedAndSkipped": "Abastecimentos importados: $added. Já presentes, ignorados: $skipped.",
         "nothingNew": "Todos os abastecimentos deste ficheiro já estão na app.",
         "noFillUp": "Este ficheiro não contém nenhum abastecimento.",
-        "invalidFile": "Este ficheiro não é uma exportação de abastecimentos do StatisFuel, ou as suas colunas mudaram. Nada foi importado.",
+        "invalidFile": "Este ficheiro não é uma exportação de abastecimentos do Asek, ou as suas colunas mudaram. Nada foi importado.",
         "invalidLine": "Linha $line ilegível: «$value». Nada foi importado."
       }
     },
@@ -93,7 +93,7 @@
       "sections": [
         {
           "title": "Os seus dados ficam no seu telemóvel",
-          "text": "Os seus abastecimentos (data, preço, volume, distância, quilometragem, local) e as suas definições são guardados no seu telemóvel. O StatisFuel não tem contas, publicidade nem ferramentas de análise. A app não envia os seus dados ao programador, que não tem nenhum servidor para os receber."
+          "text": "Os seus abastecimentos (data, preço, volume, distância, quilometragem, local) e as suas definições são guardados no seu telemóvel. O Asek não tem contas, publicidade nem ferramentas de análise. A app não envia os seus dados ao programador, que não tem nenhum servidor para os receber."
         },
         {
           "title": "A sua localização",
@@ -125,7 +125,7 @@
         },
         {
           "title": "Contacto e alterações",
-          "text": "O programador do StatisFuel é Timothee-VIARD no GitHub. Para qualquer questão sobre os seus dados: https://github.com/Timothee-VIARD/StatisFuel/issues\nEssa página é pública: não escreva lá informações pessoais. Se esta política mudar, a nova versão e a sua data serão apresentadas aqui."
+          "text": "O programador do Asek é Timothee-VIARD no GitHub. Para qualquer questão sobre os seus dados: https://github.com/Timothee-VIARD/StatisFuel/issues\nEssa página é pública: não escreva lá informações pessoais. Se esta política mudar, a nova versão e a sua data serão apresentadas aqui."
         }
       ]
     }

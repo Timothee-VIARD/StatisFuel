@@ -37,7 +37,7 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	TranslationsEs $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsEs(meta: meta ?? this.$meta);
 
 	// Translations
-	@override String get app_title => 'StatisFuel';
+	@override String get app_title => 'Asek';
 	@override late final _TranslationsGlobalEs global = _TranslationsGlobalEs._(_root);
 	@override late final _TranslationsSettingsEs settings = _TranslationsSettingsEs._(_root);
 	@override late final _TranslationsUnitEs unit = _TranslationsUnitEs._(_root);
@@ -299,7 +299,7 @@ class _TranslationsSettingsDataEs implements TranslationsSettingsDataFr {
 	@override String get profileExported => 'Perfil exportado';
 	@override String get profileImported => 'Perfil importado';
 	@override String get resetDone => 'Aplicación restablecida';
-	@override String get invalidProfile => 'Este archivo no es un perfil de StatisFuel válido.';
+	@override String get invalidProfile => 'Este archivo no es un perfil de Asek válido.';
 	@override String get newerProfile => 'Este perfil procede de una versión más reciente: actualiza la app.';
 	@override late final _TranslationsSettingsDataCsvImportEs csvImport = _TranslationsSettingsDataCsvImportEs._(_root);
 }
@@ -599,7 +599,7 @@ class _TranslationsSettingsDataCsvImportEs implements TranslationsSettingsDataCs
 	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Repostajes importados: ${added}. Ya presentes, ignorados: ${skipped}.';
 	@override String get nothingNew => 'Todos los repostajes de este archivo ya están en la app.';
 	@override String get noFillUp => 'Este archivo no contiene ningún repostaje.';
-	@override String get invalidFile => 'Este archivo no es una exportación de repostajes de StatisFuel, o sus columnas han cambiado. No se ha importado nada.';
+	@override String get invalidFile => 'Este archivo no es una exportación de repostajes de Asek, o sus columnas han cambiado. No se ha importado nada.';
 	@override String invalidLine({required Object line, required Object value}) => 'Línea ${line} ilegible: «${value}». No se ha importado nada.';
 }
 
@@ -611,7 +611,7 @@ class _TranslationsSettingsPrivacy$sections$0i0$Es implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'Tus datos se quedan en tu teléfono';
-	@override String get text => 'Tus repostajes (fecha, precio, volumen, distancia, kilometraje, lugar) y tus ajustes se guardan en tu teléfono. StatisFuel no tiene cuentas, publicidad ni herramientas de análisis. La app no envía tus datos al desarrollador, que no tiene ningún servidor para recibirlos.';
+	@override String get text => 'Tus repostajes (fecha, precio, volumen, distancia, kilometraje, lugar) y tus ajustes se guardan en tu teléfono. Asek no tiene cuentas, publicidad ni herramientas de análisis. La app no envía tus datos al desarrollador, que no tiene ningún servidor para recibirlos.';
 }
 
 // Path: settings.privacy.sections.1
@@ -699,7 +699,7 @@ class _TranslationsSettingsPrivacy$sections$0i8$Es implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'Contacto y cambios';
-	@override String get text => 'El desarrollador de StatisFuel es Timothee-VIARD en GitHub. Para cualquier pregunta sobre tus datos: https://github.com/Timothee-VIARD/StatisFuel/issues\nEsa página es pública: no escribas en ella información personal. Si esta política cambia, la nueva versión y su fecha se mostrarán aquí.';
+	@override String get text => 'El desarrollador de Asek es Timothee-VIARD en GitHub. Para cualquier pregunta sobre tus datos: https://github.com/Timothee-VIARD/StatisFuel/issues\nEsa página es pública: no escribas en ella información personal. Si esta política cambia, la nueva versión y su fecha se mostrarán aquí.';
 }
 
 // Path: consumption.place.permission
@@ -785,7 +785,7 @@ class _TranslationsStatisticsChartSeriesLabelEs implements TranslationsStatistic
 extension on TranslationsEs {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app_title' => 'StatisFuel',
+			'app_title' => 'Asek',
 			'global.loading' => 'Cargando...',
 			'global.forms.required' => 'Este campo es obligatorio',
 			'global.forms.invalid' => 'Este campo no es válido',
@@ -846,20 +846,20 @@ extension on TranslationsEs {
 			'settings.data.profileExported' => 'Perfil exportado',
 			'settings.data.profileImported' => 'Perfil importado',
 			'settings.data.resetDone' => 'Aplicación restablecida',
-			'settings.data.invalidProfile' => 'Este archivo no es un perfil de StatisFuel válido.',
+			'settings.data.invalidProfile' => 'Este archivo no es un perfil de Asek válido.',
 			'settings.data.newerProfile' => 'Este perfil procede de una versión más reciente: actualiza la app.',
 			'settings.data.csvImport.added' => ({required Object added}) => 'Repostajes importados: ${added}',
 			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Repostajes importados: ${added}. Ya presentes, ignorados: ${skipped}.',
 			'settings.data.csvImport.nothingNew' => 'Todos los repostajes de este archivo ya están en la app.',
 			'settings.data.csvImport.noFillUp' => 'Este archivo no contiene ningún repostaje.',
-			'settings.data.csvImport.invalidFile' => 'Este archivo no es una exportación de repostajes de StatisFuel, o sus columnas han cambiado. No se ha importado nada.',
+			'settings.data.csvImport.invalidFile' => 'Este archivo no es una exportación de repostajes de Asek, o sus columnas han cambiado. No se ha importado nada.',
 			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Línea ${line} ilegible: «${value}». No se ha importado nada.',
 			'settings.privacy.section' => 'Privacidad',
 			'settings.privacy.title' => 'Política de privacidad',
 			'settings.privacy.hint' => 'Qué hace la app con tus datos.',
 			'settings.privacy.updated' => 'Última actualización: 24 de diciembre de 2026',
 			'settings.privacy.sections.0.title' => 'Tus datos se quedan en tu teléfono',
-			'settings.privacy.sections.0.text' => 'Tus repostajes (fecha, precio, volumen, distancia, kilometraje, lugar) y tus ajustes se guardan en tu teléfono. StatisFuel no tiene cuentas, publicidad ni herramientas de análisis. La app no envía tus datos al desarrollador, que no tiene ningún servidor para recibirlos.',
+			'settings.privacy.sections.0.text' => 'Tus repostajes (fecha, precio, volumen, distancia, kilometraje, lugar) y tus ajustes se guardan en tu teléfono. Asek no tiene cuentas, publicidad ni herramientas de análisis. La app no envía tus datos al desarrollador, que no tiene ningún servidor para recibirlos.',
 			'settings.privacy.sections.1.title' => 'Tu ubicación',
 			'settings.privacy.sections.1.text' => 'La ubicación es opcional: puedes escribir la dirección o dejar el lugar vacío. Si la permites, solo se lee mientras el formulario de un repostaje está abierto, para rellenar su lugar, nunca en segundo plano. Puedes retirar este permiso en los ajustes de Android.',
 			'settings.privacy.sections.2.title' => 'La búsqueda de direcciones',
@@ -875,7 +875,7 @@ extension on TranslationsEs {
 			'settings.privacy.sections.7.title' => 'Google Play',
 			'settings.privacy.sections.7.text' => 'Si instalas la app desde Google Play, Google puede facilitar al desarrollador estadísticas e informes de fallos que no te identifican, según los ajustes de tu teléfono.',
 			'settings.privacy.sections.8.title' => 'Contacto y cambios',
-			'settings.privacy.sections.8.text' => 'El desarrollador de StatisFuel es Timothee-VIARD en GitHub. Para cualquier pregunta sobre tus datos: https://github.com/Timothee-VIARD/StatisFuel/issues\nEsa página es pública: no escribas en ella información personal. Si esta política cambia, la nueva versión y su fecha se mostrarán aquí.',
+			'settings.privacy.sections.8.text' => 'El desarrollador de Asek es Timothee-VIARD en GitHub. Para cualquier pregunta sobre tus datos: https://github.com/Timothee-VIARD/StatisFuel/issues\nEsa página es pública: no escribas en ella información personal. Si esta política cambia, la nueva versión y su fecha se mostrarán aquí.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',

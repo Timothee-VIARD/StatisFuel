@@ -1,5 +1,5 @@
 {
-  "app_title": "StatisFuel",
+  "app_title": "Asek",
   "global": {
     "loading": "Wird geladen...",
     "forms": {
@@ -74,14 +74,14 @@
       "profileExported": "Profil exportiert",
       "profileImported": "Profil importiert",
       "resetDone": "App zurückgesetzt",
-      "invalidProfile": "Diese Datei ist kein gültiges StatisFuel-Profil.",
+      "invalidProfile": "Diese Datei ist kein gültiges Asek-Profil.",
       "newerProfile": "Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.",
       "csvImport": {
         "added": "Importierte Tankfüllungen: $added",
         "addedAndSkipped": "Importierte Tankfüllungen: $added. Bereits vorhanden, übersprungen: $skipped.",
         "nothingNew": "Alle Tankfüllungen dieser Datei sind bereits in der App.",
         "noFillUp": "Diese Datei enthält keine Tankfüllung.",
-        "invalidFile": "Diese Datei ist kein StatisFuel-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.",
+        "invalidFile": "Diese Datei ist kein Asek-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.",
         "invalidLine": "Zeile $line nicht lesbar: „$value“. Es wurde nichts importiert."
       }
     },
@@ -93,7 +93,7 @@
       "sections": [
         {
           "title": "Ihre Daten bleiben auf Ihrem Telefon",
-          "text": "Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. StatisFuel hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat."
+          "text": "Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. Asek hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat."
         },
         {
           "title": "Ihr Standort",
@@ -125,7 +125,7 @@
         },
         {
           "title": "Kontakt und Änderungen",
-          "text": "Der Entwickler von StatisFuel ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt."
+          "text": "Der Entwickler von Asek ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt."
         }
       ]
     }

@@ -6,18 +6,18 @@
     "configurations": [
         
         {
-            "name": "StatisFuel",
+            "name": "Asek",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "StatisFuel (profile mode)",
+            "name": "Asek (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "StatisFuel (release mode)",
+            "name": "Asek (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"

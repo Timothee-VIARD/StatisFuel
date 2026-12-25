@@ -16,7 +16,7 @@ val hasSigningKey = keyProperties.isNotEmpty()
 
 android {
     // 1. Ton namespace (utilisé en interne par Android Studio)
-    namespace = "com.statisfuel.app"
+    namespace = "com.asek.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -31,7 +31,7 @@ android {
 
     defaultConfig {
         // 2. Ton identifiant unique d'application (à renseigner dans la console Firebase)
-        applicationId = "com.statisfuel.app"
+        applicationId = "com.asek.app"
         
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion

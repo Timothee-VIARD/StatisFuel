@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:statisfuel/global/app_logo.dart';
 import 'package:statisfuel/global/profile/data_settings.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/theme/app_config.dart';
@@ -19,13 +20,9 @@ class HeaderSection extends StatelessWidget {
         const Row(
           spacing: AppConfig.spacing * 2,
           children: [
-            CircleAvatar(
-              radius: 33.5,
-              backgroundColor: Colors.transparent,
-              backgroundImage: AssetImage('assets/images/logo.png'),
-            ),
+            AppLogo(),
             Text(
-              'StatisFuel',
+              'Asek',
               style: TextStyle(fontSize: 24, fontFamily: 'Roboto Slab'),
             ),
           ],

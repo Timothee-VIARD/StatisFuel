@@ -5,7 +5,10 @@ import 'package:statisfuel/collections/collections.dart';
 /// Everything the app saves: the fill-ups, and the preferences (tiles of the
 /// pages, charts, period, theme, language, formats).
 class Profile {
-  static const _app = 'StatisFuel';
+  static const _app = 'Asek';
+
+  /// The app was called StatisFuel before its first release.
+  static const _readableApps = {_app, 'StatisFuel'};
 
   /// To increase when a previous version of the app could not read the file.
   static const _version = 1;
@@ -35,7 +38,7 @@ class Profile {
   factory Profile.decode(String text) {
     try {
       final json = jsonDecode(text) as Map<String, dynamic>;
-      if (json['app'] != _app) {
+      if (!_readableApps.contains(json['app'])) {
         throw const InvalidProfileException();
       }
       if ((json['version'] as int) > _version) {

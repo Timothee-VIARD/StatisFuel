@@ -26,7 +26,7 @@ String buildPrivacyPage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StatisFuel – Politique de confidentialité / Privacy policy</title>
+<title>Asek – Politique de confidentialité / Privacy policy</title>
 <style>
 :root { color-scheme: light dark; }
 body { font: 16px/1.6 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
@@ -58,7 +58,7 @@ String _article(String language) {
       '<h2>${text(section, 'title')}</h2>\n<p>${text(section, 'text')}</p>',
   ].join('\n');
   return '<article id="$language" lang="$language">\n'
-      '<h1>StatisFuel – ${text(texts, 'title')}</h1>\n'
+      '<h1>Asek – ${text(texts, 'title')}</h1>\n'
       '<p>${text(texts, 'updated')}</p>\n'
       '$sections\n'
       '</article>';

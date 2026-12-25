@@ -1,5 +1,5 @@
 {
-  "app_title": "StatisFuel",
+  "app_title": "Asek",
   "global": {
     "loading": "Loading...",
     "forms": {
@@ -74,14 +74,14 @@
       "profileExported": "Profile exported",
       "profileImported": "Profile imported",
       "resetDone": "App reset",
-      "invalidProfile": "This file is not a valid StatisFuel profile.",
+      "invalidProfile": "This file is not a valid Asek profile.",
       "newerProfile": "This profile comes from a newer version: update the app.",
       "csvImport": {
         "added": "Fill-ups imported: $added",
         "addedAndSkipped": "Fill-ups imported: $added. Already there, skipped: $skipped.",
         "nothingNew": "Every fill-up of this file is already in the app.",
         "noFillUp": "This file does not contain any fill-up.",
-        "invalidFile": "This file is not a StatisFuel fill-up export, or its columns have changed. Nothing was imported.",
+        "invalidFile": "This file is not an Asek fill-up export, or its columns have changed. Nothing was imported.",
         "invalidLine": "Line $line cannot be read: \"$value\". Nothing was imported."
       }
     },
@@ -93,7 +93,7 @@
       "sections": [
         {
           "title": "Your data stays on your phone",
-          "text": "Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. StatisFuel has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it."
+          "text": "Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. Asek has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it."
         },
         {
           "title": "Your location",
@@ -125,7 +125,7 @@
         },
         {
           "title": "Contact and changes",
-          "text": "The developer of StatisFuel is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here."
+          "text": "The developer of Asek is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here."
         }
       ]
     }

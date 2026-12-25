@@ -1,5 +1,5 @@
 {
-  "app_title": "StatisFuel",
+  "app_title": "Asek",
   "global": {
     "loading": "Chargement...",
     "forms": {
@@ -74,14 +74,14 @@
       "profileExported": "Profil exporté",
       "profileImported": "Profil importé",
       "resetDone": "Application réinitialisée",
-      "invalidProfile": "Ce fichier n'est pas un profil StatisFuel valide.",
+      "invalidProfile": "Ce fichier n'est pas un profil Asek valide.",
       "newerProfile": "Ce profil vient d'une version plus récente : mettez l'app à jour.",
       "csvImport": {
         "added": "Pleins importés : $added",
         "addedAndSkipped": "Pleins importés : $added. Déjà présents, ignorés : $skipped.",
         "nothingNew": "Tous les pleins de ce fichier sont déjà dans l'app.",
         "noFillUp": "Ce fichier ne contient aucun plein.",
-        "invalidFile": "Ce fichier n'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n'a été importé.",
+        "invalidFile": "Ce fichier n'est pas un export de pleins Asek, ou ses colonnes ont changé. Rien n'a été importé.",
         "invalidLine": "Ligne $line illisible : « $value ». Rien n'a été importé."
       }
     },
@@ -93,7 +93,7 @@
       "sections": [
         {
           "title": "Vos données restent sur votre téléphone",
-          "text": "Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n'a ni compte, ni publicité, ni outil de mesure d'audience. L'app n'envoie pas vos données au développeur, qui n'a pas de serveur pour les recevoir."
+          "text": "Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. Asek n'a ni compte, ni publicité, ni outil de mesure d'audience. L'app n'envoie pas vos données au développeur, qui n'a pas de serveur pour les recevoir."
         },
         {
           "title": "Votre position",
@@ -125,7 +125,7 @@
         },
         {
           "title": "Contact et modifications",
-          "text": "Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n'y écrivez pas d'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici."
+          "text": "Le développeur d'Asek est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n'y écrivez pas d'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici."
         }
       ]
     }

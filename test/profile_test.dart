@@ -135,6 +135,14 @@ void main() {
       });
     });
 
+    test('reads a profile exported under the previous name of the app', () {
+      final json = jsonDecode(profile().encode()) as Map<String, dynamic>;
+      expect(json['app'], 'Asek');
+
+      final read = Profile.decode(jsonEncode({...json, 'app': 'StatisFuel'}));
+      expect(read.fillUps, hasLength(profile().fillUps.length));
+    });
+
     test('refuses the files that are not a usable profile', () {
       final json = jsonDecode(profile().encode()) as Map<String, dynamic>;
       Matcher invalid({bool isNewer = false}) => throwsA(
@@ -200,7 +208,7 @@ void main() {
       await tapTile(tester, t.settings.data.exportProfile);
       expect(
         files.name,
-        matches(RegExp(r'^statisfuel_profile_\d{4}-\d\d-\d\d\.json$')),
+        matches(RegExp(r'^asek_profile_\d{4}-\d\d-\d\d\.json$')),
       );
       await finish(tester);
 

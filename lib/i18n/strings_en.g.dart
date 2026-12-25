@@ -37,7 +37,7 @@ class TranslationsEn with BaseTranslations<AppLocale, Translations> implements T
 	TranslationsEn $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsEn(meta: meta ?? this.$meta);
 
 	// Translations
-	@override String get app_title => 'StatisFuel';
+	@override String get app_title => 'Asek';
 	@override late final _TranslationsGlobalEn global = _TranslationsGlobalEn._(_root);
 	@override late final _TranslationsSettingsEn settings = _TranslationsSettingsEn._(_root);
 	@override late final _TranslationsUnitEn unit = _TranslationsUnitEn._(_root);
@@ -299,7 +299,7 @@ class _TranslationsSettingsDataEn implements TranslationsSettingsDataFr {
 	@override String get profileExported => 'Profile exported';
 	@override String get profileImported => 'Profile imported';
 	@override String get resetDone => 'App reset';
-	@override String get invalidProfile => 'This file is not a valid StatisFuel profile.';
+	@override String get invalidProfile => 'This file is not a valid Asek profile.';
 	@override String get newerProfile => 'This profile comes from a newer version: update the app.';
 	@override late final _TranslationsSettingsDataCsvImportEn csvImport = _TranslationsSettingsDataCsvImportEn._(_root);
 }
@@ -599,7 +599,7 @@ class _TranslationsSettingsDataCsvImportEn implements TranslationsSettingsDataCs
 	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Fill-ups imported: ${added}. Already there, skipped: ${skipped}.';
 	@override String get nothingNew => 'Every fill-up of this file is already in the app.';
 	@override String get noFillUp => 'This file does not contain any fill-up.';
-	@override String get invalidFile => 'This file is not a StatisFuel fill-up export, or its columns have changed. Nothing was imported.';
+	@override String get invalidFile => 'This file is not an Asek fill-up export, or its columns have changed. Nothing was imported.';
 	@override String invalidLine({required Object line, required Object value}) => 'Line ${line} cannot be read: "${value}". Nothing was imported.';
 }
 
@@ -611,7 +611,7 @@ class _TranslationsSettingsPrivacy$sections$0i0$En implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'Your data stays on your phone';
-	@override String get text => 'Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. StatisFuel has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it.';
+	@override String get text => 'Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. Asek has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it.';
 }
 
 // Path: settings.privacy.sections.1
@@ -699,7 +699,7 @@ class _TranslationsSettingsPrivacy$sections$0i8$En implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'Contact and changes';
-	@override String get text => 'The developer of StatisFuel is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here.';
+	@override String get text => 'The developer of Asek is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here.';
 }
 
 // Path: consumption.place.permission
@@ -785,7 +785,7 @@ class _TranslationsStatisticsChartSeriesLabelEn implements TranslationsStatistic
 extension on TranslationsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app_title' => 'StatisFuel',
+			'app_title' => 'Asek',
 			'global.loading' => 'Loading...',
 			'global.forms.required' => 'This field is required',
 			'global.forms.invalid' => 'This field is invalid',
@@ -846,20 +846,20 @@ extension on TranslationsEn {
 			'settings.data.profileExported' => 'Profile exported',
 			'settings.data.profileImported' => 'Profile imported',
 			'settings.data.resetDone' => 'App reset',
-			'settings.data.invalidProfile' => 'This file is not a valid StatisFuel profile.',
+			'settings.data.invalidProfile' => 'This file is not a valid Asek profile.',
 			'settings.data.newerProfile' => 'This profile comes from a newer version: update the app.',
 			'settings.data.csvImport.added' => ({required Object added}) => 'Fill-ups imported: ${added}',
 			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Fill-ups imported: ${added}. Already there, skipped: ${skipped}.',
 			'settings.data.csvImport.nothingNew' => 'Every fill-up of this file is already in the app.',
 			'settings.data.csvImport.noFillUp' => 'This file does not contain any fill-up.',
-			'settings.data.csvImport.invalidFile' => 'This file is not a StatisFuel fill-up export, or its columns have changed. Nothing was imported.',
+			'settings.data.csvImport.invalidFile' => 'This file is not an Asek fill-up export, or its columns have changed. Nothing was imported.',
 			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Line ${line} cannot be read: "${value}". Nothing was imported.',
 			'settings.privacy.section' => 'Privacy',
 			'settings.privacy.title' => 'Privacy policy',
 			'settings.privacy.hint' => 'What the app does with your data.',
 			'settings.privacy.updated' => 'Last updated: 24 December 2026',
 			'settings.privacy.sections.0.title' => 'Your data stays on your phone',
-			'settings.privacy.sections.0.text' => 'Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. StatisFuel has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it.',
+			'settings.privacy.sections.0.text' => 'Your fill-ups (date, price, volume, distance, mileage, place) and your settings are saved on your phone. Asek has no account, no advertising and no analytics. The app does not send your data to the developer, who has no server to receive it.',
 			'settings.privacy.sections.1.title' => 'Your location',
 			'settings.privacy.sections.1.text' => 'Location is optional: you can type the address yourself or leave the place empty. If you allow it, it is only read while the form of a fill-up is open, to fill in its place, never in the background. You can withdraw this permission in the Android settings.',
 			'settings.privacy.sections.2.title' => 'Address search',
@@ -875,7 +875,7 @@ extension on TranslationsEn {
 			'settings.privacy.sections.7.title' => 'Google Play',
 			'settings.privacy.sections.7.text' => 'If you install the app from Google Play, Google may give the developer statistics and crash reports that do not identify you, depending on the settings of your phone.',
 			'settings.privacy.sections.8.title' => 'Contact and changes',
-			'settings.privacy.sections.8.text' => 'The developer of StatisFuel is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here.',
+			'settings.privacy.sections.8.text' => 'The developer of Asek is Timothee-VIARD on GitHub. For any question about your data: https://github.com/Timothee-VIARD/StatisFuel/issues\nThis page is public: do not write personal information there. If this policy changes, the new version and its date will be shown here.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',

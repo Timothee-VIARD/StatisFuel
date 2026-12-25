@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Crée la clé de signature de StatisFuel (à lancer une seule fois).
+  Crée la clé de signature d'Asek (à lancer une seule fois).
 
 .DESCRIPTION
   Demande un mot de passe, crée la clé hors du dépôt, puis écrit

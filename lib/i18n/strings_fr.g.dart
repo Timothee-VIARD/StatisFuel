@@ -41,8 +41,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 
-	/// fr: 'StatisFuel'
-	String get app_title => 'StatisFuel';
+	/// fr: 'Asek'
+	String get app_title => 'Asek';
 
 	late final TranslationsGlobalFr global = TranslationsGlobalFr._(_root);
 	late final TranslationsSettingsFr settings = TranslationsSettingsFr._(_root);
@@ -524,8 +524,8 @@ class TranslationsSettingsDataFr {
 	/// fr: 'Application réinitialisée'
 	String get resetDone => 'Application réinitialisée';
 
-	/// fr: 'Ce fichier n'est pas un profil StatisFuel valide.'
-	String get invalidProfile => 'Ce fichier n\'est pas un profil StatisFuel valide.';
+	/// fr: 'Ce fichier n'est pas un profil Asek valide.'
+	String get invalidProfile => 'Ce fichier n\'est pas un profil Asek valide.';
 
 	/// fr: 'Ce profil vient d'une version plus récente : mettez l'app à jour.'
 	String get newerProfile => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.';
@@ -1070,8 +1070,8 @@ class TranslationsSettingsDataCsvImportFr {
 	/// fr: 'Ce fichier ne contient aucun plein.'
 	String get noFillUp => 'Ce fichier ne contient aucun plein.';
 
-	/// fr: 'Ce fichier n'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n'a été importé.'
-	String get invalidFile => 'Ce fichier n\'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n\'a été importé.';
+	/// fr: 'Ce fichier n'est pas un export de pleins Asek, ou ses colonnes ont changé. Rien n'a été importé.'
+	String get invalidFile => 'Ce fichier n\'est pas un export de pleins Asek, ou ses colonnes ont changé. Rien n\'a été importé.';
 
 	/// fr: 'Ligne $line illisible : « $value ». Rien n'a été importé.'
 	String invalidLine({required Object line, required Object value}) => 'Ligne ${line} illisible : « ${value} ». Rien n\'a été importé.';
@@ -1088,8 +1088,8 @@ class TranslationsSettingsPrivacy$sections$0i0$Fr {
 	/// fr: 'Vos données restent sur votre téléphone'
 	String get title => 'Vos données restent sur votre téléphone';
 
-	/// fr: 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n'a ni compte, ni publicité, ni outil de mesure d'audience. L'app n'envoie pas vos données au développeur, qui n'a pas de serveur pour les recevoir.'
-	String get text => 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n\'a ni compte, ni publicité, ni outil de mesure d\'audience. L\'app n\'envoie pas vos données au développeur, qui n\'a pas de serveur pour les recevoir.';
+	/// fr: 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. Asek n'a ni compte, ni publicité, ni outil de mesure d'audience. L'app n'envoie pas vos données au développeur, qui n'a pas de serveur pour les recevoir.'
+	String get text => 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. Asek n\'a ni compte, ni publicité, ni outil de mesure d\'audience. L\'app n\'envoie pas vos données au développeur, qui n\'a pas de serveur pour les recevoir.';
 }
 
 // Path: settings.privacy.sections.1
@@ -1208,8 +1208,8 @@ class TranslationsSettingsPrivacy$sections$0i8$Fr {
 	/// fr: 'Contact et modifications'
 	String get title => 'Contact et modifications';
 
-	/// fr: 'Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues Cette page est publique : n'y écrivez pas d'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.'
-	String get text => 'Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n\'y écrivez pas d\'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.';
+	/// fr: 'Le développeur d'Asek est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues Cette page est publique : n'y écrivez pas d'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.'
+	String get text => 'Le développeur d\'Asek est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n\'y écrivez pas d\'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.';
 }
 
 // Path: consumption.place.permission
@@ -1337,7 +1337,7 @@ class TranslationsStatisticsChartSeriesLabelFr {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app_title' => 'StatisFuel',
+			'app_title' => 'Asek',
 			'global.loading' => 'Chargement...',
 			'global.forms.required' => 'Ce champ est obligatoire',
 			'global.forms.invalid' => 'Ce champ est invalide',
@@ -1398,20 +1398,20 @@ extension on Translations {
 			'settings.data.profileExported' => 'Profil exporté',
 			'settings.data.profileImported' => 'Profil importé',
 			'settings.data.resetDone' => 'Application réinitialisée',
-			'settings.data.invalidProfile' => 'Ce fichier n\'est pas un profil StatisFuel valide.',
+			'settings.data.invalidProfile' => 'Ce fichier n\'est pas un profil Asek valide.',
 			'settings.data.newerProfile' => 'Ce profil vient d\'une version plus récente : mettez l\'app à jour.',
 			'settings.data.csvImport.added' => ({required Object added}) => 'Pleins importés : ${added}',
 			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Pleins importés : ${added}. Déjà présents, ignorés : ${skipped}.',
 			'settings.data.csvImport.nothingNew' => 'Tous les pleins de ce fichier sont déjà dans l\'app.',
 			'settings.data.csvImport.noFillUp' => 'Ce fichier ne contient aucun plein.',
-			'settings.data.csvImport.invalidFile' => 'Ce fichier n\'est pas un export de pleins StatisFuel, ou ses colonnes ont changé. Rien n\'a été importé.',
+			'settings.data.csvImport.invalidFile' => 'Ce fichier n\'est pas un export de pleins Asek, ou ses colonnes ont changé. Rien n\'a été importé.',
 			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Ligne ${line} illisible : « ${value} ». Rien n\'a été importé.',
 			'settings.privacy.section' => 'Confidentialité',
 			'settings.privacy.title' => 'Politique de confidentialité',
 			'settings.privacy.hint' => 'Ce que l\'app fait de vos données.',
 			'settings.privacy.updated' => 'Dernière mise à jour : 24 décembre 2026',
 			'settings.privacy.sections.0.title' => 'Vos données restent sur votre téléphone',
-			'settings.privacy.sections.0.text' => 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. StatisFuel n\'a ni compte, ni publicité, ni outil de mesure d\'audience. L\'app n\'envoie pas vos données au développeur, qui n\'a pas de serveur pour les recevoir.',
+			'settings.privacy.sections.0.text' => 'Vos pleins (date, prix, volume, distance, kilométrage, lieu) et vos réglages sont enregistrés sur votre téléphone. Asek n\'a ni compte, ni publicité, ni outil de mesure d\'audience. L\'app n\'envoie pas vos données au développeur, qui n\'a pas de serveur pour les recevoir.',
 			'settings.privacy.sections.1.title' => 'Votre position',
 			'settings.privacy.sections.1.text' => 'La position est facultative : vous pouvez saisir l\'adresse vous-même ou laisser le lieu vide. Si vous l\'autorisez, elle est lue uniquement quand le formulaire d\'un plein est ouvert, pour remplir son lieu, jamais en arrière-plan. Vous pouvez retirer cette autorisation dans les réglages d\'Android.',
 			'settings.privacy.sections.2.title' => 'La recherche d\'adresse',
@@ -1427,7 +1427,7 @@ extension on Translations {
 			'settings.privacy.sections.7.title' => 'Google Play',
 			'settings.privacy.sections.7.text' => 'Si vous installez l\'app depuis Google Play, Google peut fournir au développeur des statistiques et des rapports de plantage qui ne vous identifient pas, selon les réglages de votre téléphone.',
 			'settings.privacy.sections.8.title' => 'Contact et modifications',
-			'settings.privacy.sections.8.text' => 'Le développeur de StatisFuel est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n\'y écrivez pas d\'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.',
+			'settings.privacy.sections.8.text' => 'Le développeur d\'Asek est Timothee-VIARD sur GitHub. Pour une question sur vos données : https://github.com/Timothee-VIARD/StatisFuel/issues\nCette page est publique : n\'y écrivez pas d\'informations personnelles. Si cette politique change, la nouvelle version et sa date seront affichées ici.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',

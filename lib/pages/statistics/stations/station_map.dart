@@ -195,7 +195,7 @@ class _StationMapState extends State<StationMap> {
     final tiles = TileLayer(
       urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       // Required by the servers of OpenStreetMap.
-      userAgentPackageName: 'com.statisfuel.app',
+      userAgentPackageName: 'com.asek.app',
       tileProvider: _tileProvider,
       evictErrorTileStrategy: EvictErrorTileStrategy.dispose,
       errorTileCallback: (_, error, __) => _onTileError(

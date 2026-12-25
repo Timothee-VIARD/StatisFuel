@@ -37,7 +37,7 @@ class TranslationsDe with BaseTranslations<AppLocale, Translations> implements T
 	TranslationsDe $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsDe(meta: meta ?? this.$meta);
 
 	// Translations
-	@override String get app_title => 'StatisFuel';
+	@override String get app_title => 'Asek';
 	@override late final _TranslationsGlobalDe global = _TranslationsGlobalDe._(_root);
 	@override late final _TranslationsSettingsDe settings = _TranslationsSettingsDe._(_root);
 	@override late final _TranslationsUnitDe unit = _TranslationsUnitDe._(_root);
@@ -299,7 +299,7 @@ class _TranslationsSettingsDataDe implements TranslationsSettingsDataFr {
 	@override String get profileExported => 'Profil exportiert';
 	@override String get profileImported => 'Profil importiert';
 	@override String get resetDone => 'App zurückgesetzt';
-	@override String get invalidProfile => 'Diese Datei ist kein gültiges StatisFuel-Profil.';
+	@override String get invalidProfile => 'Diese Datei ist kein gültiges Asek-Profil.';
 	@override String get newerProfile => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.';
 	@override late final _TranslationsSettingsDataCsvImportDe csvImport = _TranslationsSettingsDataCsvImportDe._(_root);
 }
@@ -599,7 +599,7 @@ class _TranslationsSettingsDataCsvImportDe implements TranslationsSettingsDataCs
 	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Importierte Tankfüllungen: ${added}. Bereits vorhanden, übersprungen: ${skipped}.';
 	@override String get nothingNew => 'Alle Tankfüllungen dieser Datei sind bereits in der App.';
 	@override String get noFillUp => 'Diese Datei enthält keine Tankfüllung.';
-	@override String get invalidFile => 'Diese Datei ist kein StatisFuel-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.';
+	@override String get invalidFile => 'Diese Datei ist kein Asek-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.';
 	@override String invalidLine({required Object line, required Object value}) => 'Zeile ${line} nicht lesbar: „${value}“. Es wurde nichts importiert.';
 }
 
@@ -611,7 +611,7 @@ class _TranslationsSettingsPrivacy$sections$0i0$De implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'Ihre Daten bleiben auf Ihrem Telefon';
-	@override String get text => 'Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. StatisFuel hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat.';
+	@override String get text => 'Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. Asek hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat.';
 }
 
 // Path: settings.privacy.sections.1
@@ -699,7 +699,7 @@ class _TranslationsSettingsPrivacy$sections$0i8$De implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'Kontakt und Änderungen';
-	@override String get text => 'Der Entwickler von StatisFuel ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt.';
+	@override String get text => 'Der Entwickler von Asek ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt.';
 }
 
 // Path: consumption.place.permission
@@ -785,7 +785,7 @@ class _TranslationsStatisticsChartSeriesLabelDe implements TranslationsStatistic
 extension on TranslationsDe {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app_title' => 'StatisFuel',
+			'app_title' => 'Asek',
 			'global.loading' => 'Wird geladen...',
 			'global.forms.required' => 'Dieses Feld ist erforderlich',
 			'global.forms.invalid' => 'Dieses Feld ist ungültig',
@@ -846,20 +846,20 @@ extension on TranslationsDe {
 			'settings.data.profileExported' => 'Profil exportiert',
 			'settings.data.profileImported' => 'Profil importiert',
 			'settings.data.resetDone' => 'App zurückgesetzt',
-			'settings.data.invalidProfile' => 'Diese Datei ist kein gültiges StatisFuel-Profil.',
+			'settings.data.invalidProfile' => 'Diese Datei ist kein gültiges Asek-Profil.',
 			'settings.data.newerProfile' => 'Dieses Profil stammt aus einer neueren Version: Aktualisieren Sie die App.',
 			'settings.data.csvImport.added' => ({required Object added}) => 'Importierte Tankfüllungen: ${added}',
 			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Importierte Tankfüllungen: ${added}. Bereits vorhanden, übersprungen: ${skipped}.',
 			'settings.data.csvImport.nothingNew' => 'Alle Tankfüllungen dieser Datei sind bereits in der App.',
 			'settings.data.csvImport.noFillUp' => 'Diese Datei enthält keine Tankfüllung.',
-			'settings.data.csvImport.invalidFile' => 'Diese Datei ist kein StatisFuel-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.',
+			'settings.data.csvImport.invalidFile' => 'Diese Datei ist kein Asek-Export von Tankfüllungen, oder ihre Spalten wurden geändert. Es wurde nichts importiert.',
 			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Zeile ${line} nicht lesbar: „${value}“. Es wurde nichts importiert.',
 			'settings.privacy.section' => 'Datenschutz',
 			'settings.privacy.title' => 'Datenschutzerklärung',
 			'settings.privacy.hint' => 'Was die App mit Ihren Daten macht.',
 			'settings.privacy.updated' => 'Letzte Aktualisierung: 24. Dezember 2026',
 			'settings.privacy.sections.0.title' => 'Ihre Daten bleiben auf Ihrem Telefon',
-			'settings.privacy.sections.0.text' => 'Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. StatisFuel hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat.',
+			'settings.privacy.sections.0.text' => 'Ihre Tankfüllungen (Datum, Preis, Menge, Strecke, Kilometerstand, Ort) und Ihre Einstellungen werden auf Ihrem Telefon gespeichert. Asek hat kein Konto, keine Werbung und keine Analysewerkzeuge. Die App sendet Ihre Daten nicht an den Entwickler, der keinen Server für ihren Empfang hat.',
 			'settings.privacy.sections.1.title' => 'Ihr Standort',
 			'settings.privacy.sections.1.text' => 'Der Standort ist freiwillig: Sie können die Adresse selbst eingeben oder den Ort leer lassen. Wenn Sie ihn erlauben, wird er nur gelesen, während das Formular einer Tankfüllung geöffnet ist, um deren Ort auszufüllen, nie im Hintergrund. Sie können diese Berechtigung in den Android-Einstellungen widerrufen.',
 			'settings.privacy.sections.2.title' => 'Die Adresssuche',
@@ -875,7 +875,7 @@ extension on TranslationsDe {
 			'settings.privacy.sections.7.title' => 'Google Play',
 			'settings.privacy.sections.7.text' => 'Wenn Sie die App über Google Play installieren, kann Google dem Entwickler je nach den Einstellungen Ihres Telefons Statistiken und Absturzberichte bereitstellen, die Sie nicht identifizieren.',
 			'settings.privacy.sections.8.title' => 'Kontakt und Änderungen',
-			'settings.privacy.sections.8.text' => 'Der Entwickler von StatisFuel ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt.',
+			'settings.privacy.sections.8.text' => 'Der Entwickler von Asek ist Timothee-VIARD auf GitHub. Bei Fragen zu Ihren Daten: https://github.com/Timothee-VIARD/StatisFuel/issues\nDiese Seite ist öffentlich: Schreiben Sie dort keine persönlichen Informationen. Wenn sich diese Erklärung ändert, werden die neue Fassung und ihr Datum hier angezeigt.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',

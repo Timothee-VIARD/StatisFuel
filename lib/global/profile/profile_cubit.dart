@@ -38,7 +38,7 @@ class ProfileCubit extends Cubit<int> {
       },
     );
     final date = DateFormat('yyyy-MM-dd').format(now);
-    return files.save('statisfuel_profile_$date.json', profile.encode());
+    return files.save('asek_profile_$date.json', profile.encode());
   }
 
   /// Null when the user cancels. Nothing is changed before [restore].

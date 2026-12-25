@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Publie une nouvelle version de StatisFuel sur Firebase App Distribution.
+  Publie une nouvelle version d'Asek sur Firebase App Distribution.
 
 .DESCRIPTION
   1. Calcule la nouvelle version à partir de pubspec.yaml (le numéro de build

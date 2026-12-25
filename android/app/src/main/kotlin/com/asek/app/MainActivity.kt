@@ -1,4 +1,4 @@
-package com.statisfuel.app
+package com.asek.app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -37,7 +37,7 @@ class TranslationsIt with BaseTranslations<AppLocale, Translations> implements T
 	TranslationsIt $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsIt(meta: meta ?? this.$meta);
 
 	// Translations
-	@override String get app_title => 'StatisFuel';
+	@override String get app_title => 'Asek';
 	@override late final _TranslationsGlobalIt global = _TranslationsGlobalIt._(_root);
 	@override late final _TranslationsSettingsIt settings = _TranslationsSettingsIt._(_root);
 	@override late final _TranslationsUnitIt unit = _TranslationsUnitIt._(_root);
@@ -299,7 +299,7 @@ class _TranslationsSettingsDataIt implements TranslationsSettingsDataFr {
 	@override String get profileExported => 'Profilo esportato';
 	@override String get profileImported => 'Profilo importato';
 	@override String get resetDone => 'App reimpostata';
-	@override String get invalidProfile => 'Questo file non è un profilo StatisFuel valido.';
+	@override String get invalidProfile => 'Questo file non è un profilo Asek valido.';
 	@override String get newerProfile => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.';
 	@override late final _TranslationsSettingsDataCsvImportIt csvImport = _TranslationsSettingsDataCsvImportIt._(_root);
 }
@@ -599,7 +599,7 @@ class _TranslationsSettingsDataCsvImportIt implements TranslationsSettingsDataCs
 	@override String addedAndSkipped({required Object added, required Object skipped}) => 'Rifornimenti importati: ${added}. Già presenti, ignorati: ${skipped}.';
 	@override String get nothingNew => 'Tutti i rifornimenti di questo file sono già nell\'app.';
 	@override String get noFillUp => 'Questo file non contiene alcun rifornimento.';
-	@override String get invalidFile => 'Questo file non è un\'esportazione di rifornimenti di StatisFuel, o le sue colonne sono cambiate. Non è stato importato nulla.';
+	@override String get invalidFile => 'Questo file non è un\'esportazione di rifornimenti di Asek, o le sue colonne sono cambiate. Non è stato importato nulla.';
 	@override String invalidLine({required Object line, required Object value}) => 'Riga ${line} illeggibile: «${value}». Non è stato importato nulla.';
 }
 
@@ -611,7 +611,7 @@ class _TranslationsSettingsPrivacy$sections$0i0$It implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'I tuoi dati restano sul tuo telefono';
-	@override String get text => 'I tuoi rifornimenti (data, prezzo, volume, distanza, chilometraggio, luogo) e le tue impostazioni sono salvati sul tuo telefono. StatisFuel non ha account, pubblicità né strumenti di analisi. L\'app non invia i tuoi dati allo sviluppatore, che non ha alcun server per riceverli.';
+	@override String get text => 'I tuoi rifornimenti (data, prezzo, volume, distanza, chilometraggio, luogo) e le tue impostazioni sono salvati sul tuo telefono. Asek non ha account, pubblicità né strumenti di analisi. L\'app non invia i tuoi dati allo sviluppatore, che non ha alcun server per riceverli.';
 }
 
 // Path: settings.privacy.sections.1
@@ -699,7 +699,7 @@ class _TranslationsSettingsPrivacy$sections$0i8$It implements TranslationsSettin
 
 	// Translations
 	@override String get title => 'Contatti e modifiche';
-	@override String get text => 'Lo sviluppatore di StatisFuel è Timothee-VIARD su GitHub. Per qualsiasi domanda sui tuoi dati: https://github.com/Timothee-VIARD/StatisFuel/issues\nQuella pagina è pubblica: non scriverci informazioni personali. Se questa informativa cambia, la nuova versione e la sua data saranno mostrate qui.';
+	@override String get text => 'Lo sviluppatore di Asek è Timothee-VIARD su GitHub. Per qualsiasi domanda sui tuoi dati: https://github.com/Timothee-VIARD/StatisFuel/issues\nQuella pagina è pubblica: non scriverci informazioni personali. Se questa informativa cambia, la nuova versione e la sua data saranno mostrate qui.';
 }
 
 // Path: consumption.place.permission
@@ -785,7 +785,7 @@ class _TranslationsStatisticsChartSeriesLabelIt implements TranslationsStatistic
 extension on TranslationsIt {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app_title' => 'StatisFuel',
+			'app_title' => 'Asek',
 			'global.loading' => 'Caricamento...',
 			'global.forms.required' => 'Questo campo è obbligatorio',
 			'global.forms.invalid' => 'Questo campo non è valido',
@@ -846,20 +846,20 @@ extension on TranslationsIt {
 			'settings.data.profileExported' => 'Profilo esportato',
 			'settings.data.profileImported' => 'Profilo importato',
 			'settings.data.resetDone' => 'App reimpostata',
-			'settings.data.invalidProfile' => 'Questo file non è un profilo StatisFuel valido.',
+			'settings.data.invalidProfile' => 'Questo file non è un profilo Asek valido.',
 			'settings.data.newerProfile' => 'Questo profilo proviene da una versione più recente: aggiorna l\'app.',
 			'settings.data.csvImport.added' => ({required Object added}) => 'Rifornimenti importati: ${added}',
 			'settings.data.csvImport.addedAndSkipped' => ({required Object added, required Object skipped}) => 'Rifornimenti importati: ${added}. Già presenti, ignorati: ${skipped}.',
 			'settings.data.csvImport.nothingNew' => 'Tutti i rifornimenti di questo file sono già nell\'app.',
 			'settings.data.csvImport.noFillUp' => 'Questo file non contiene alcun rifornimento.',
-			'settings.data.csvImport.invalidFile' => 'Questo file non è un\'esportazione di rifornimenti di StatisFuel, o le sue colonne sono cambiate. Non è stato importato nulla.',
+			'settings.data.csvImport.invalidFile' => 'Questo file non è un\'esportazione di rifornimenti di Asek, o le sue colonne sono cambiate. Non è stato importato nulla.',
 			'settings.data.csvImport.invalidLine' => ({required Object line, required Object value}) => 'Riga ${line} illeggibile: «${value}». Non è stato importato nulla.',
 			'settings.privacy.section' => 'Privacy',
 			'settings.privacy.title' => 'Informativa sulla privacy',
 			'settings.privacy.hint' => 'Che cosa fa l\'app con i tuoi dati.',
 			'settings.privacy.updated' => 'Ultimo aggiornamento: 24 dicembre 2026',
 			'settings.privacy.sections.0.title' => 'I tuoi dati restano sul tuo telefono',
-			'settings.privacy.sections.0.text' => 'I tuoi rifornimenti (data, prezzo, volume, distanza, chilometraggio, luogo) e le tue impostazioni sono salvati sul tuo telefono. StatisFuel non ha account, pubblicità né strumenti di analisi. L\'app non invia i tuoi dati allo sviluppatore, che non ha alcun server per riceverli.',
+			'settings.privacy.sections.0.text' => 'I tuoi rifornimenti (data, prezzo, volume, distanza, chilometraggio, luogo) e le tue impostazioni sono salvati sul tuo telefono. Asek non ha account, pubblicità né strumenti di analisi. L\'app non invia i tuoi dati allo sviluppatore, che non ha alcun server per riceverli.',
 			'settings.privacy.sections.1.title' => 'La tua posizione',
 			'settings.privacy.sections.1.text' => 'La posizione è facoltativa: puoi scrivere l\'indirizzo o lasciare vuoto il luogo. Se la consenti, viene letta solo mentre il modulo di un rifornimento è aperto, per compilarne il luogo, mai in background. Puoi revocare questa autorizzazione nelle impostazioni di Android.',
 			'settings.privacy.sections.2.title' => 'La ricerca degli indirizzi',
@@ -875,7 +875,7 @@ extension on TranslationsIt {
 			'settings.privacy.sections.7.title' => 'Google Play',
 			'settings.privacy.sections.7.text' => 'Se installi l\'app da Google Play, Google può fornire allo sviluppatore statistiche e segnalazioni di arresti anomali che non ti identificano, in base alle impostazioni del tuo telefono.',
 			'settings.privacy.sections.8.title' => 'Contatti e modifiche',
-			'settings.privacy.sections.8.text' => 'Lo sviluppatore di StatisFuel è Timothee-VIARD su GitHub. Per qualsiasi domanda sui tuoi dati: https://github.com/Timothee-VIARD/StatisFuel/issues\nQuella pagina è pubblica: non scriverci informazioni personali. Se questa informativa cambia, la nuova versione e la sua data saranno mostrate qui.',
+			'settings.privacy.sections.8.text' => 'Lo sviluppatore di Asek è Timothee-VIARD su GitHub. Per qualsiasi domanda sui tuoi dati: https://github.com/Timothee-VIARD/StatisFuel/issues\nQuella pagina è pubblica: non scriverci informazioni personali. Se questa informativa cambia, la nuova versione e la sua data saranno mostrate qui.',
 			'unit.distance' => 'km',
 			'unit.volume' => 'L',
 			'unit.litersPer100km' => 'L/100km',

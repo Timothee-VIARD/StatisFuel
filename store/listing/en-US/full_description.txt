@@ -1,0 +1,36 @@
+Asek is a simple fuel log. Record each fill-up: the app calculates your fuel consumption, the cost of every kilometer and how much you spend month after month.
+
+Quick to fill in
+• Enter two values out of total price, liters and price per liter: the third one is calculated.
+• The distance and the mileage are completed from your previous fill-up.
+• The place can be filled in with your location, if you allow it.
+• Tank not filled to the top? Mark the fill-up as partial and your consumption stays accurate.
+
+Numbers that make sense
+• Average consumption in L/100 km, cost per kilometer, distance and spending.
+• Your last fill-up compared with your average.
+• Lowest and highest consumption of the period.
+• Periods of 3 months, 6 months, 1 year or since the beginning.
+
+Charts your way
+• Consumption, monthly spending, price per liter, cost per kilometer.
+• Create your own charts, edit them and change their order.
+• Customizable dashboard: keep only the tiles you need.
+
+Find any fill-up
+• History as a list or a calendar.
+• Filters by date and by station.
+• Map of the places where you filled up.
+
+Your data stays with you
+• No account, no ads.
+• Your fill-ups are stored on your phone.
+• Export and import as CSV, or your whole profile to move to another phone.
+• An Internet connection is only used for the map and the address search.
+
+Also
+• Light and dark themes.
+• English, French, Spanish, German, Portuguese and Italian.
+• Several currencies and date formats.
+
+Good to know: Asek follows a single vehicle for now, and uses liters and kilometers.

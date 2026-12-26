@@ -1,0 +1,36 @@
+Asek est un carnet de carburant simple. Notez chaque plein : l'app calcule votre consommation, le coût de chaque kilomètre et ce que vous dépensez au fil des mois.
+
+Une saisie rapide
+• Entrez deux valeurs parmi le prix total, les litres et le prix du litre : la troisième est calculée.
+• La distance et le kilométrage se complètent à partir du plein précédent.
+• Le lieu peut se remplir avec votre position, si vous l'autorisez.
+• Vous n'avez pas rempli jusqu'en haut ? Marquez le plein comme partiel : la consommation reste juste.
+
+Des chiffres qui parlent
+• Consommation moyenne en L/100 km, coût par kilomètre, distance et dépenses.
+• Votre dernier plein comparé à votre moyenne.
+• Meilleur et pire plein de la période.
+• Périodes de 3 mois, 6 mois, 1 an ou depuis le début.
+
+Des graphiques à votre goût
+• Consommation, dépenses par mois, prix du litre, coût par kilomètre.
+• Créez vos propres graphiques, modifiez-les et changez leur ordre.
+• Tableau de bord personnalisable : gardez seulement les tuiles utiles.
+
+Retrouver un plein
+• Historique en liste ou en calendrier.
+• Filtres par date et par station.
+• Carte des lieux où vous avez fait le plein.
+
+Vos données restent chez vous
+• Pas de compte à créer, pas de publicité.
+• Vos pleins sont enregistrés sur votre téléphone.
+• Export et import en CSV, ou de tout votre profil pour changer de téléphone.
+• Une connexion Internet sert seulement à la carte et à la recherche d'adresse.
+
+Aussi
+• Thème clair ou sombre.
+• Français, anglais, espagnol, allemand, portugais et italien.
+• Plusieurs devises et formats de date.
+
+À savoir : Asek suit un seul véhicule pour l'instant et utilise les litres et les kilomètres.

@@ -77,15 +77,22 @@ class ConsumptionCard extends StatelessWidget {
             ],
           ),
         ),
-        Text(
-          _format(
-            consumption.litersPer100km,
-            '0.00',
-            t.unit.litersPer100km,
+        // Its consumption is counted with the next full tank.
+        if (consumption.isPartial)
+          _IconText(
+            icon: Icons.hourglass_bottom,
+            text: t.consumption.partial,
+          )
+        else
+          Text(
+            _format(
+              consumption.litersPer100km,
+              '0.00',
+              t.unit.litersPer100km,
+            ),
+            style: textTheme.displayMedium
+                ?.copyWith(color: accentColorOf(context)),
           ),
-          style:
-              textTheme.displayMedium?.copyWith(color: accentColorOf(context)),
-        ),
       ],
     );
   }

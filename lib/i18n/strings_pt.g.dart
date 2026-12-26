@@ -127,6 +127,7 @@ class _TranslationsConsumptionPt implements TranslationsConsumptionFr {
 	@override String get newConsumption => 'Novo abastecimento';
 	@override late final _TranslationsConsumptionFormPt form = _TranslationsConsumptionFormPt._(_root);
 	@override String get incomplete => 'Abastecimento incompleto';
+	@override String get partial => 'Abastecimento parcial';
 }
 
 // Path: dashboard
@@ -356,6 +357,9 @@ class _TranslationsConsumptionFormPt implements TranslationsConsumptionFormFr {
 	@override String get fuel => 'Combustível';
 	@override String get trip => 'Trajeto';
 	@override String get computed => 'Calculado';
+	@override String get partialHint => 'O depósito não ficou cheio';
+	@override String get partialPending => 'O consumo será calculado no próximo depósito cheio.';
+	@override String get partialIncluded => 'Inclui os abastecimentos parciais anteriores';
 	@override String previousMileage({required Object value}) => 'Leitura anterior: ${value}';
 	@override String deleteConfirm({required Object date}) => 'Eliminar o abastecimento de ${date}?';
 	@override String get discardConfirm => 'Fechar sem guardar as alterações?';
@@ -906,12 +910,16 @@ extension on TranslationsPt {
 			'consumption.form.fuel' => 'Combustível',
 			'consumption.form.trip' => 'Trajeto',
 			'consumption.form.computed' => 'Calculado',
+			'consumption.form.partialHint' => 'O depósito não ficou cheio',
+			'consumption.form.partialPending' => 'O consumo será calculado no próximo depósito cheio.',
+			'consumption.form.partialIncluded' => 'Inclui os abastecimentos parciais anteriores',
 			'consumption.form.previousMileage' => ({required Object value}) => 'Leitura anterior: ${value}',
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Eliminar o abastecimento de ${date}?',
 			'consumption.form.discardConfirm' => 'Fechar sem guardar as alterações?',
 			'consumption.form.discard' => 'Não guardar',
 			'consumption.form.saveError' => 'Não foi possível guardar o abastecimento. Os seus dados continuam aqui: tente novamente.',
 			'consumption.incomplete' => 'Abastecimento incompleto',
+			'consumption.partial' => 'Abastecimento parcial',
 			'dashboard.title' => 'Painel',
 			'dashboard.averageConsumption' => 'Consumo médio',
 			'dashboard.averageCostPerKm' => 'Custo médio por km',

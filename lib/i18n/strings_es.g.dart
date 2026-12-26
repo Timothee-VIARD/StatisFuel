@@ -127,6 +127,7 @@ class _TranslationsConsumptionEs implements TranslationsConsumptionFr {
 	@override String get newConsumption => 'Nuevo repostaje';
 	@override late final _TranslationsConsumptionFormEs form = _TranslationsConsumptionFormEs._(_root);
 	@override String get incomplete => 'Repostaje incompleto';
+	@override String get partial => 'Repostaje parcial';
 }
 
 // Path: dashboard
@@ -356,6 +357,9 @@ class _TranslationsConsumptionFormEs implements TranslationsConsumptionFormFr {
 	@override String get fuel => 'Combustible';
 	@override String get trip => 'Trayecto';
 	@override String get computed => 'Calculado';
+	@override String get partialHint => 'El depósito no se llenó del todo';
+	@override String get partialPending => 'El consumo se calculará cuando vuelvas a llenar el depósito.';
+	@override String get partialIncluded => 'Incluye los repostajes parciales anteriores';
 	@override String previousMileage({required Object value}) => 'Lectura anterior: ${value}';
 	@override String deleteConfirm({required Object date}) => '¿Eliminar el repostaje del ${date}?';
 	@override String get discardConfirm => '¿Cerrar sin guardar los cambios?';
@@ -906,12 +910,16 @@ extension on TranslationsEs {
 			'consumption.form.fuel' => 'Combustible',
 			'consumption.form.trip' => 'Trayecto',
 			'consumption.form.computed' => 'Calculado',
+			'consumption.form.partialHint' => 'El depósito no se llenó del todo',
+			'consumption.form.partialPending' => 'El consumo se calculará cuando vuelvas a llenar el depósito.',
+			'consumption.form.partialIncluded' => 'Incluye los repostajes parciales anteriores',
 			'consumption.form.previousMileage' => ({required Object value}) => 'Lectura anterior: ${value}',
 			'consumption.form.deleteConfirm' => ({required Object date}) => '¿Eliminar el repostaje del ${date}?',
 			'consumption.form.discardConfirm' => '¿Cerrar sin guardar los cambios?',
 			'consumption.form.discard' => 'No guardar',
 			'consumption.form.saveError' => 'No se ha podido guardar el repostaje. Tus datos siguen aquí: inténtalo de nuevo.',
 			'consumption.incomplete' => 'Repostaje incompleto',
+			'consumption.partial' => 'Repostaje parcial',
 			'dashboard.title' => 'Panel',
 			'dashboard.averageConsumption' => 'Consumo medio',
 			'dashboard.averageCostPerKm' => 'Coste medio por km',

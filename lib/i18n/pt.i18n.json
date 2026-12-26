@@ -168,13 +168,17 @@
       "fuel": "Combustível",
       "trip": "Trajeto",
       "computed": "Calculado",
+      "partialHint": "O depósito não ficou cheio",
+      "partialPending": "O consumo será calculado no próximo depósito cheio.",
+      "partialIncluded": "Inclui os abastecimentos parciais anteriores",
       "previousMileage": "Leitura anterior: $value",
       "deleteConfirm": "Eliminar o abastecimento de $date?",
       "discardConfirm": "Fechar sem guardar as alterações?",
       "discard": "Não guardar",
       "saveError": "Não foi possível guardar o abastecimento. Os seus dados continuam aqui: tente novamente."
     },
-    "incomplete": "Abastecimento incompleto"
+    "incomplete": "Abastecimento incompleto",
+    "partial": "Abastecimento parcial"
   },
   "dashboard": {
     "title": "Painel",

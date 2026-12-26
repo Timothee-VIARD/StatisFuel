@@ -31,6 +31,7 @@ class InvalidCsvLineException implements Exception {
 abstract final class FillUpCsv {
   static const _date = 'date';
   static const _place = 'place';
+  static const _partial = 'partial';
   static const _numbers = [
     'total price',
     'price per liter',
@@ -48,6 +49,7 @@ abstract final class FillUpCsv {
     'Distance',
     'Mileage',
     'Place',
+    'Partial',
   ];
 
   static String encode(List<Consumption> fillUps) =>
@@ -62,6 +64,7 @@ abstract final class FillUpCsv {
             fillUp.distance ?? '',
             fillUp.mileage ?? '',
             fillUp.location?.toString() ?? '',
+            fillUp.isPartial ? 'yes' : '',
           ],
       ]);
 
@@ -76,8 +79,11 @@ abstract final class FillUpCsv {
     ];
     final columns = [_date, ..._numbers, _place];
     final missing = columns.where((name) => !header.contains(name));
-    final unknown =
-        header.where((name) => name.isNotEmpty && !columns.contains(name));
+    // Not in the files of the first versions: never reported as missing.
+    final unknown = header.where(
+      (name) =>
+          name.isNotEmpty && name != _partial && !columns.contains(name),
+    );
     // A missing column next to an unknown one was probably renamed: its
     // values would be lost.
     if (!header.contains(_date) ||
@@ -131,6 +137,7 @@ abstract final class FillUpCsv {
             distance: numberOf(_numbers[3]),
             mileage: numberOf(_numbers[4]),
             location: _parsePlace(cell(row, _place)),
+            isPartial: read(_partial, _parseBool),
           );
         }(),
     ];
@@ -209,6 +216,12 @@ abstract final class FillUpCsv {
       separator,
     );
   }
+
+  static bool? _parseBool(String value) => switch (value.toLowerCase()) {
+        'yes' || 'true' || '1' => true,
+        '' || 'no' || 'false' || '0' => false,
+        _ => null,
+      };
 
   static Location? _parsePlace(String value) {
     if (value.isEmpty) {

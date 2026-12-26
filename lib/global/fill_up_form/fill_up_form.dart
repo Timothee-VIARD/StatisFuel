@@ -63,8 +63,9 @@ class _FillUpFormState extends State<FillUpForm> {
   };
   late DateTime _date = widget.initial?.date ?? DateTime.now();
   late Location? _location = widget.initial?.location;
+  late bool _isPartial = widget.initial?.isPartial ?? false;
 
-  /// Every fill-up, to find the previous mileage.
+  /// Every fill-up, to find the previous mileage and partial fill-ups.
   List<Consumption> _history = const [];
 
   /// Something was typed: closing asks for a confirmation.
@@ -166,6 +167,24 @@ class _FillUpFormState extends State<FillUpForm> {
     });
   }
 
+  /// Fill-up with the values of the form.
+  Consumption _build() {
+    final consumption = Consumption(
+      date: _date,
+      totalPrice: _calculator[FillUpField.totalPrice],
+      pricePerLiter: _calculator[FillUpField.pricePerLiter],
+      liters: _calculator[FillUpField.liters],
+      distance: _calculator[FillUpField.distance],
+      mileage: _calculator[FillUpField.mileage],
+      location: _location,
+      isPartial: _isPartial,
+    );
+    if (widget.initial case final initial?) {
+      consumption.id = initial.id;
+    }
+    return consumption;
+  }
+
   Future<void> _save() async {
     setState(() {
       _isSaving = true;
@@ -179,20 +198,7 @@ class _FillUpFormState extends State<FillUpForm> {
     if (!mounted) {
       return;
     }
-    final initial = widget.initial;
-    final consumption = Consumption(
-      date: _date,
-      totalPrice: _calculator[FillUpField.totalPrice],
-      pricePerLiter: _calculator[FillUpField.pricePerLiter],
-      liters: _calculator[FillUpField.liters],
-      distance: _calculator[FillUpField.distance],
-      mileage: _calculator[FillUpField.mileage],
-      location: _location,
-    );
-    if (initial != null) {
-      consumption.id = initial.id;
-    }
-    final isSaved = await widget.onSave(consumption);
+    final isSaved = await widget.onSave(_build());
     if (!mounted) {
       return;
     }
@@ -338,6 +344,9 @@ class _FillUpFormState extends State<FillUpForm> {
 
   Widget _buildFields(BuildContext context) {
     final previousMileage = _calculator.previousMileage;
+    final fillUp = _build();
+    final partials = partialsBefore(fillUp, _history);
+    fillUp.setRatios(partials);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppConfig.spacing * 1.5,
@@ -371,6 +380,22 @@ class _FillUpFormState extends State<FillUpForm> {
           t.dashboard.literPrice,
           AppFormats.pricePerLiter,
         ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(
+            t.consumption.partial,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          subtitle: Text(
+            t.consumption.form.partialHint,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          value: _isPartial,
+          onChanged: (value) => setState(() {
+            _hasChanges = true;
+            _isPartial = value;
+          }),
+        ),
         _sectionTitle(context, t.consumption.form.trip),
         _pair(
           _numberField(
@@ -400,7 +425,7 @@ class _FillUpFormState extends State<FillUpForm> {
           onChanged: (location) => _location = location,
           onEdited: () => setState(() => _hasChanges = true),
         ),
-        _Summary(calculator: _calculator),
+        _Summary(fillUp: fillUp, hasPartials: partials.isNotEmpty),
       ],
     );
   }
@@ -485,21 +510,29 @@ final _numberFormatter = TextInputFormatter.withFunction(
 );
 
 /// Consumption and cost of the fill-up, updated while typing. Hidden until
-/// they are known.
+/// they are known; a partial fill-up tells when they will be.
 class _Summary extends StatelessWidget {
-  final FillUpCalculator calculator;
+  final Consumption fillUp;
 
-  const _Summary({required this.calculator});
+  /// Partial fill-ups are counted with this one.
+  final bool hasPartials;
+
+  const _Summary({required this.fillUp, required this.hasPartials});
 
   @override
   Widget build(BuildContext context) {
     final values = [
-      if (calculator.litersPer100km case final value?)
+      if (fillUp.litersPer100km case final value? when value > 0)
         (Icons.speed, ChartMetric.litersPer100km.format(value)),
-      if (calculator.costPerKm case final value?)
+      if (fillUp.costPerKm case final value? when value > 0)
         (Icons.payments_outlined, ChartMetric.costPerKm.format(value)),
     ];
-    if (values.isEmpty) {
+    final note = fillUp.isPartial
+        ? t.consumption.form.partialPending
+        : hasPartials
+            ? t.consumption.form.partialIncluded
+            : null;
+    if (values.isEmpty && !fillUp.isPartial) {
       return const SizedBox.shrink();
     }
     final accent = accentColorOf(context);
@@ -509,19 +542,34 @@ class _Summary extends StatelessWidget {
         color: accent.withValues(alpha: 0.08),
         borderRadius: const BorderRadius.all(Radius.circular(12)),
       ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceEvenly,
-        spacing: AppConfig.spacing * 2,
-        runSpacing: AppConfig.spacing,
+      child: Column(
+        spacing: AppConfig.spacing,
         children: [
-          for (final (icon, text) in values)
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: AppConfig.spacing,
+          if (values.isNotEmpty)
+            Wrap(
+              alignment: WrapAlignment.spaceEvenly,
+              spacing: AppConfig.spacing * 2,
+              runSpacing: AppConfig.spacing,
               children: [
-                Icon(icon, size: 20, color: accent),
-                Text(text, style: Theme.of(context).textTheme.displayMedium),
+                for (final (icon, text) in values)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: AppConfig.spacing,
+                    children: [
+                      Icon(icon, size: 20, color: accent),
+                      Text(
+                        text,
+                        style: Theme.of(context).textTheme.displayMedium,
+                      ),
+                    ],
+                  ),
               ],
+            ),
+          if (note != null)
+            Text(
+              note,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
             ),
         ],
       ),

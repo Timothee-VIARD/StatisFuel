@@ -157,7 +157,9 @@ class DashboardCubit extends Cubit<DashboardState> {
       // every metric: they are shown as "—" instead of a misleading 0.
       final hasData = totalFillUps > 0;
       final lastLitersPer100km = lastConsumption?.litersPer100km;
-      final trend = hasData && lastLitersPer100km != null
+      final trend = hasData &&
+              lastLitersPer100km != null &&
+              averageConsumption != null
           ? lastLitersPer100km - averageConsumption
           : null;
 

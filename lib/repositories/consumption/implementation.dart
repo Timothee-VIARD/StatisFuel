@@ -24,7 +24,11 @@ class ConsumptionRepository extends RepositoryBase
   @override
   Future<List<Consumption>> getConsumptions() async {
     await _ensureReady();
-    return isar.collection<Consumption>().where().sortByDateDesc().findAll();
+    final consumptions =
+        await isar.collection<Consumption>().where().sortByDateDesc().findAll();
+    // The saved ratios ignore the other fill-ups, which may have changed.
+    computeRatios(consumptions);
+    return consumptions;
   }
 
   @override
@@ -34,17 +38,13 @@ class ConsumptionRepository extends RepositoryBase
   }
 
   @override
-  Future<Consumption?> getLastConsumption() async {
-    await _ensureReady();
-    return isar.collection<Consumption>().where().sortByDateDesc().findFirst();
-  }
+  Future<Consumption?> getLastConsumption() async =>
+      (await getConsumptions()).firstOrNull;
 
   @override
   Future<void> createConsumption(Consumption consumption) async {
     await _ensureReady();
     await isar.writeTxn(() async {
-      consumption.setLitersPer100km();
-      consumption.setCostPerKm();
       await isar.collection<Consumption>().put(consumption);
     });
   }
@@ -99,33 +99,36 @@ class ConsumptionRepository extends RepositoryBase
   }
 
   @override
-  Future<double> getAverageConsumption({
+  Future<double?> getAverageConsumption({
     required DateTime startDate,
     DateTime? endDate,
-  }) async {
-    await _ensureReady();
-    final average = await isar
-        .collection<Consumption>()
-        .where()
-        .dateBetween(startDate, endDate ?? DateTime.now())
-        .litersPer100kmProperty()
-        .average();
-
-    return average.isNaN ? 0 : average;
-  }
+  }) =>
+      _averageOf((c) => c.litersPer100km, startDate, endDate);
 
   @override
-  Future<double> getAverageCostPerKm(
-      {required DateTime startDate, DateTime? endDate,}) async {
-    await _ensureReady();
-    final result = await isar
-        .collection<Consumption>()
-        .where()
-        .dateBetween(startDate, endDate ?? DateTime.now())
-        .costPerKmProperty()
-        .average();
+  Future<double?> getAverageCostPerKm({
+    required DateTime startDate,
+    DateTime? endDate,
+  }) =>
+      _averageOf((c) => c.costPerKm, startDate, endDate);
 
-    return result.isNaN ? 0 : result;
+  /// From every fill-up: the first one of the period may complete partial
+  /// fill-ups made before it.
+  Future<double?> _averageOf(
+    double? Function(Consumption consumption) valueOf,
+    DateTime start,
+    DateTime? end,
+  ) async {
+    final last = end ?? DateTime.now();
+    final values = [
+      for (final consumption in await getConsumptions())
+        if (!consumption.date.isBefore(start) &&
+            !consumption.date.isAfter(last))
+          if (valueOf(consumption) case final value?) value,
+    ];
+    return values.isEmpty
+        ? null
+        : values.reduce((a, b) => a + b) / values.length;
   }
 
   @override

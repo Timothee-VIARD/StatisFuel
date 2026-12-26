@@ -168,13 +168,17 @@
       "fuel": "Fuel",
       "trip": "Trip",
       "computed": "Calculated",
+      "partialHint": "The tank was not filled to the top",
+      "partialPending": "The consumption will be calculated at the next full tank.",
+      "partialIncluded": "Includes the previous partial fill-ups",
       "previousMileage": "Previous reading: $value",
       "deleteConfirm": "Delete the fill-up of $date?",
       "discardConfirm": "Close without saving your changes?",
       "discard": "Don't save",
       "saveError": "The fill-up could not be saved. What you typed is still here: try again."
     },
-    "incomplete": "Incomplete fill-up"
+    "incomplete": "Incomplete fill-up",
+    "partial": "Partial fill-up"
   },
   "dashboard": {
     "title": "Dashboard",

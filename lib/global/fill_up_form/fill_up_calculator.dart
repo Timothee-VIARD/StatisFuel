@@ -38,12 +38,6 @@ class FillUpCalculator {
 
   bool get isEmpty => _values.isEmpty;
 
-  double? get litersPer100km =>
-      _ratio(this[FillUpField.liters], this[FillUpField.distance], 100);
-
-  double? get costPerKm =>
-      _ratio(this[FillUpField.totalPrice], this[FillUpField.distance]);
-
   /// The user typed [value] (null: cleared) in [field].
   void edit(FillUpField field, double? value) {
     _computed.remove(field);
@@ -127,8 +121,8 @@ class FillUpCalculator {
     }
   }
 
-  static double? _ratio(double? a, double? b, [double factor = 1]) =>
-      a == null || b == null || a <= 0 || b <= 0 ? null : a / b * factor;
+  static double? _ratio(double? a, double? b) =>
+      a == null || b == null || a <= 0 || b <= 0 ? null : a / b;
 
   static double? _rounded(double? value, int decimals) =>
       value == null ? null : double.parse(value.toStringAsFixed(decimals));

@@ -168,13 +168,17 @@
       "fuel": "Carburante",
       "trip": "Tragitto",
       "computed": "Calcolato",
+      "partialHint": "Il serbatoio non è stato riempito del tutto",
+      "partialPending": "Il consumo sarà calcolato al prossimo pieno.",
+      "partialIncluded": "Include i rifornimenti parziali precedenti",
       "previousMileage": "Lettura precedente: $value",
       "deleteConfirm": "Eliminare il rifornimento del $date?",
       "discardConfirm": "Chiudere senza salvare le modifiche?",
       "discard": "Non salvare",
       "saveError": "Impossibile salvare il rifornimento. I dati inseriti sono ancora qui: riprova."
     },
-    "incomplete": "Rifornimento incompleto"
+    "incomplete": "Rifornimento incompleto",
+    "partial": "Rifornimento parziale"
   },
   "dashboard": {
     "title": "Dashboard",

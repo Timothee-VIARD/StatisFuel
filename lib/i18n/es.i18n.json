@@ -168,13 +168,17 @@
       "fuel": "Combustible",
       "trip": "Trayecto",
       "computed": "Calculado",
+      "partialHint": "El depósito no se llenó del todo",
+      "partialPending": "El consumo se calculará cuando vuelvas a llenar el depósito.",
+      "partialIncluded": "Incluye los repostajes parciales anteriores",
       "previousMileage": "Lectura anterior: $value",
       "deleteConfirm": "¿Eliminar el repostaje del $date?",
       "discardConfirm": "¿Cerrar sin guardar los cambios?",
       "discard": "No guardar",
       "saveError": "No se ha podido guardar el repostaje. Tus datos siguen aquí: inténtalo de nuevo."
     },
-    "incomplete": "Repostaje incompleto"
+    "incomplete": "Repostaje incompleto",
+    "partial": "Repostaje parcial"
   },
   "dashboard": {
     "title": "Panel",

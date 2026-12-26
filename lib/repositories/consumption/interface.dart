@@ -25,12 +25,14 @@ abstract class IConsumptionRepository {
   /// in case of error.
   Future<({int added, int skipped})> importFromCsv();
 
-  Future<double> getAverageConsumption({
+  /// Null when no consumption is known in the period.
+  Future<double?> getAverageConsumption({
     required DateTime startDate,
     DateTime? endDate,
   });
 
-  Future<double> getAverageCostPerKm({
+  /// Null when no cost is known in the period.
+  Future<double?> getAverageCostPerKm({
     required DateTime startDate,
     DateTime? endDate,
   });

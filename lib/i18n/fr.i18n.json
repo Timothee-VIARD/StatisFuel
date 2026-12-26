@@ -168,13 +168,17 @@
       "fuel": "Carburant",
       "trip": "Trajet",
       "computed": "Calculé",
+      "partialHint": "Le réservoir n'a pas été rempli jusqu'en haut",
+      "partialPending": "La consommation sera calculée au prochain plein complet.",
+      "partialIncluded": "Pleins partiels précédents compris",
       "previousMileage": "Relevé précédent : $value",
       "deleteConfirm": "Supprimer le plein du $date ?",
       "discardConfirm": "Fermer sans enregistrer vos modifications ?",
       "discard": "Ne pas enregistrer",
       "saveError": "Le plein n'a pas pu être enregistré. Vos saisies sont toujours là : réessayez."
     },
-    "incomplete": "Consommation incomplète"
+    "incomplete": "Consommation incomplète",
+    "partial": "Plein partiel"
   },
   "dashboard": {
     "title": "Dashboard",

@@ -74,6 +74,7 @@ class Profile {
         'liters': item.liters,
         'distance': item.distance,
         'mileage': item.mileage,
+        if (item.isPartial) 'partial': true,
         if (item.location case final location?)
           'location': {
             'name': location.name,
@@ -103,6 +104,7 @@ class Profile {
       liters: number(json, 'liters'),
       distance: number(json, 'distance'),
       mileage: number(json, 'mileage'),
+      isPartial: json['partial'] as bool? ?? false,
       location: location == null
           ? null
           : Location(

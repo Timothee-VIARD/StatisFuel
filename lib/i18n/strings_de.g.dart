@@ -127,6 +127,7 @@ class _TranslationsConsumptionDe implements TranslationsConsumptionFr {
 	@override String get newConsumption => 'Neue Tankfüllung';
 	@override late final _TranslationsConsumptionFormDe form = _TranslationsConsumptionFormDe._(_root);
 	@override String get incomplete => 'Unvollständige Tankfüllung';
+	@override String get partial => 'Teilbetankung';
 }
 
 // Path: dashboard
@@ -356,6 +357,9 @@ class _TranslationsConsumptionFormDe implements TranslationsConsumptionFormFr {
 	@override String get fuel => 'Kraftstoff';
 	@override String get trip => 'Fahrt';
 	@override String get computed => 'Berechnet';
+	@override String get partialHint => 'Der Tank wurde nicht ganz gefüllt';
+	@override String get partialPending => 'Der Verbrauch wird bei der nächsten Volltankung berechnet.';
+	@override String get partialIncluded => 'Einschließlich der vorherigen Teilbetankungen';
 	@override String previousMileage({required Object value}) => 'Vorheriger Stand: ${value}';
 	@override String deleteConfirm({required Object date}) => 'Tankfüllung vom ${date} löschen?';
 	@override String get discardConfirm => 'Schließen, ohne die Änderungen zu speichern?';
@@ -906,12 +910,16 @@ extension on TranslationsDe {
 			'consumption.form.fuel' => 'Kraftstoff',
 			'consumption.form.trip' => 'Fahrt',
 			'consumption.form.computed' => 'Berechnet',
+			'consumption.form.partialHint' => 'Der Tank wurde nicht ganz gefüllt',
+			'consumption.form.partialPending' => 'Der Verbrauch wird bei der nächsten Volltankung berechnet.',
+			'consumption.form.partialIncluded' => 'Einschließlich der vorherigen Teilbetankungen',
 			'consumption.form.previousMileage' => ({required Object value}) => 'Vorheriger Stand: ${value}',
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Tankfüllung vom ${date} löschen?',
 			'consumption.form.discardConfirm' => 'Schließen, ohne die Änderungen zu speichern?',
 			'consumption.form.discard' => 'Nicht speichern',
 			'consumption.form.saveError' => 'Die Tankfüllung konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut.',
 			'consumption.incomplete' => 'Unvollständige Tankfüllung',
+			'consumption.partial' => 'Teilbetankung',
 			'dashboard.title' => 'Übersicht',
 			'dashboard.averageConsumption' => 'Ø-Verbrauch',
 			'dashboard.averageCostPerKm' => 'Ø-Kosten pro km',

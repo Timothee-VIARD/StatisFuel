@@ -127,6 +127,7 @@ class _TranslationsConsumptionIt implements TranslationsConsumptionFr {
 	@override String get newConsumption => 'Nuovo rifornimento';
 	@override late final _TranslationsConsumptionFormIt form = _TranslationsConsumptionFormIt._(_root);
 	@override String get incomplete => 'Rifornimento incompleto';
+	@override String get partial => 'Rifornimento parziale';
 }
 
 // Path: dashboard
@@ -356,6 +357,9 @@ class _TranslationsConsumptionFormIt implements TranslationsConsumptionFormFr {
 	@override String get fuel => 'Carburante';
 	@override String get trip => 'Tragitto';
 	@override String get computed => 'Calcolato';
+	@override String get partialHint => 'Il serbatoio non è stato riempito del tutto';
+	@override String get partialPending => 'Il consumo sarà calcolato al prossimo pieno.';
+	@override String get partialIncluded => 'Include i rifornimenti parziali precedenti';
 	@override String previousMileage({required Object value}) => 'Lettura precedente: ${value}';
 	@override String deleteConfirm({required Object date}) => 'Eliminare il rifornimento del ${date}?';
 	@override String get discardConfirm => 'Chiudere senza salvare le modifiche?';
@@ -906,12 +910,16 @@ extension on TranslationsIt {
 			'consumption.form.fuel' => 'Carburante',
 			'consumption.form.trip' => 'Tragitto',
 			'consumption.form.computed' => 'Calcolato',
+			'consumption.form.partialHint' => 'Il serbatoio non è stato riempito del tutto',
+			'consumption.form.partialPending' => 'Il consumo sarà calcolato al prossimo pieno.',
+			'consumption.form.partialIncluded' => 'Include i rifornimenti parziali precedenti',
 			'consumption.form.previousMileage' => ({required Object value}) => 'Lettura precedente: ${value}',
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Eliminare il rifornimento del ${date}?',
 			'consumption.form.discardConfirm' => 'Chiudere senza salvare le modifiche?',
 			'consumption.form.discard' => 'Non salvare',
 			'consumption.form.saveError' => 'Impossibile salvare il rifornimento. I dati inseriti sono ancora qui: riprova.',
 			'consumption.incomplete' => 'Rifornimento incompleto',
+			'consumption.partial' => 'Rifornimento parziale',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Consumo medio',
 			'dashboard.averageCostPerKm' => 'Costo medio per km',

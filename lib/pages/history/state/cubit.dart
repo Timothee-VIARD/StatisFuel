@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:statisfuel/collections/consumption/consumption.dart';
+import 'package:statisfuel/collections/collections.dart';
 import 'package:statisfuel/i18n/strings.g.dart';
 import 'package:statisfuel/pages/history/filters/history_filter.dart';
 import 'package:statisfuel/repositories/consumption/implementation.dart';
@@ -71,14 +71,15 @@ class HistoryCubit extends Cubit<HistoryState> {
       return false;
     }
     if (!isClosed) {
+      final consumptions = state.consumptions
+          .map((c) => c.id == consumption.id ? consumption : c)
+          .toList(growable: false)
+        ..sort((a, b) => b.date.compareTo(a.date));
+      // The change may also concern the next full tank.
+      computeRatios(consumptions);
       emit(
         state.copyWith(
-          consumptions: state.consumptions
-              .map((c) => c.id == consumption.id ? consumption : c)
-              .toList(growable: false)
-            ..sort(
-              (a, b) => (b.date).compareTo(a.date),
-            ),
+          consumptions: consumptions,
           successMessage: t.history.messages.updated,
         ),
       );
@@ -99,9 +100,11 @@ class HistoryCubit extends Cubit<HistoryState> {
       return;
     }
     if (!isClosed) {
+      final consumptions = state.consumptions.where((c) => c.id != id).toList();
+      computeRatios(consumptions);
       emit(
         state.copyWith(
-          consumptions: state.consumptions.where((c) => c.id != id).toList(),
+          consumptions: consumptions,
           successMessage: t.history.messages.deleted,
         ),
       );

@@ -211,6 +211,9 @@ class TranslationsConsumptionFr {
 
 	/// fr: 'Consommation incomplète'
 	String get incomplete => 'Consommation incomplète';
+
+	/// fr: 'Plein partiel'
+	String get partial => 'Plein partiel';
 }
 
 // Path: dashboard
@@ -617,6 +620,15 @@ class TranslationsConsumptionFormFr {
 
 	/// fr: 'Calculé'
 	String get computed => 'Calculé';
+
+	/// fr: 'Le réservoir n'a pas été rempli jusqu'en haut'
+	String get partialHint => 'Le réservoir n\'a pas été rempli jusqu\'en haut';
+
+	/// fr: 'La consommation sera calculée au prochain plein complet.'
+	String get partialPending => 'La consommation sera calculée au prochain plein complet.';
+
+	/// fr: 'Pleins partiels précédents compris'
+	String get partialIncluded => 'Pleins partiels précédents compris';
 
 	/// fr: 'Relevé précédent : $value'
 	String previousMileage({required Object value}) => 'Relevé précédent : ${value}';
@@ -1458,12 +1470,16 @@ extension on Translations {
 			'consumption.form.fuel' => 'Carburant',
 			'consumption.form.trip' => 'Trajet',
 			'consumption.form.computed' => 'Calculé',
+			'consumption.form.partialHint' => 'Le réservoir n\'a pas été rempli jusqu\'en haut',
+			'consumption.form.partialPending' => 'La consommation sera calculée au prochain plein complet.',
+			'consumption.form.partialIncluded' => 'Pleins partiels précédents compris',
 			'consumption.form.previousMileage' => ({required Object value}) => 'Relevé précédent : ${value}',
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Supprimer le plein du ${date} ?',
 			'consumption.form.discardConfirm' => 'Fermer sans enregistrer vos modifications ?',
 			'consumption.form.discard' => 'Ne pas enregistrer',
 			'consumption.form.saveError' => 'Le plein n\'a pas pu être enregistré. Vos saisies sont toujours là : réessayez.',
 			'consumption.incomplete' => 'Consommation incomplète',
+			'consumption.partial' => 'Plein partiel',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Consommation moyenne',
 			'dashboard.averageCostPerKm' => 'Coût moyen par km',

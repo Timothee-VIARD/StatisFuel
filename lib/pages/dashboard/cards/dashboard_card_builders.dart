@@ -220,8 +220,10 @@ Widget buildLastConsumptionInfo({required bool wide}) {
         (
           Icons.speed,
           t.dashboard.consumption,
-          (value?.litersPer100km)
-              .toFormattedString(unit: t.unit.litersPer100km),
+          value?.isPartial ?? false
+              ? t.consumption.partial
+              : (value?.litersPer100km)
+                  .toFormattedString(unit: t.unit.litersPer100km),
         ),
       ];
 

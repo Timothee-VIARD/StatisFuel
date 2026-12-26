@@ -168,13 +168,17 @@
       "fuel": "Kraftstoff",
       "trip": "Fahrt",
       "computed": "Berechnet",
+      "partialHint": "Der Tank wurde nicht ganz gefüllt",
+      "partialPending": "Der Verbrauch wird bei der nächsten Volltankung berechnet.",
+      "partialIncluded": "Einschließlich der vorherigen Teilbetankungen",
       "previousMileage": "Vorheriger Stand: $value",
       "deleteConfirm": "Tankfüllung vom $date löschen?",
       "discardConfirm": "Schließen, ohne die Änderungen zu speichern?",
       "discard": "Nicht speichern",
       "saveError": "Die Tankfüllung konnte nicht gespeichert werden. Ihre Eingaben sind noch da: Versuchen Sie es erneut."
     },
-    "incomplete": "Unvollständige Tankfüllung"
+    "incomplete": "Unvollständige Tankfüllung",
+    "partial": "Teilbetankung"
   },
   "dashboard": {
     "title": "Übersicht",

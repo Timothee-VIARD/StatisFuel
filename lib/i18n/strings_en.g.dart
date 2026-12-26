@@ -127,6 +127,7 @@ class _TranslationsConsumptionEn implements TranslationsConsumptionFr {
 	@override String get newConsumption => 'New fill-up';
 	@override late final _TranslationsConsumptionFormEn form = _TranslationsConsumptionFormEn._(_root);
 	@override String get incomplete => 'Incomplete fill-up';
+	@override String get partial => 'Partial fill-up';
 }
 
 // Path: dashboard
@@ -356,6 +357,9 @@ class _TranslationsConsumptionFormEn implements TranslationsConsumptionFormFr {
 	@override String get fuel => 'Fuel';
 	@override String get trip => 'Trip';
 	@override String get computed => 'Calculated';
+	@override String get partialHint => 'The tank was not filled to the top';
+	@override String get partialPending => 'The consumption will be calculated at the next full tank.';
+	@override String get partialIncluded => 'Includes the previous partial fill-ups';
 	@override String previousMileage({required Object value}) => 'Previous reading: ${value}';
 	@override String deleteConfirm({required Object date}) => 'Delete the fill-up of ${date}?';
 	@override String get discardConfirm => 'Close without saving your changes?';
@@ -906,12 +910,16 @@ extension on TranslationsEn {
 			'consumption.form.fuel' => 'Fuel',
 			'consumption.form.trip' => 'Trip',
 			'consumption.form.computed' => 'Calculated',
+			'consumption.form.partialHint' => 'The tank was not filled to the top',
+			'consumption.form.partialPending' => 'The consumption will be calculated at the next full tank.',
+			'consumption.form.partialIncluded' => 'Includes the previous partial fill-ups',
 			'consumption.form.previousMileage' => ({required Object value}) => 'Previous reading: ${value}',
 			'consumption.form.deleteConfirm' => ({required Object date}) => 'Delete the fill-up of ${date}?',
 			'consumption.form.discardConfirm' => 'Close without saving your changes?',
 			'consumption.form.discard' => 'Don\'t save',
 			'consumption.form.saveError' => 'The fill-up could not be saved. What you typed is still here: try again.',
 			'consumption.incomplete' => 'Incomplete fill-up',
+			'consumption.partial' => 'Partial fill-up',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.averageConsumption' => 'Average consumption',
 			'dashboard.averageCostPerKm' => 'Average cost per km',

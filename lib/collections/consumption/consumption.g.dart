@@ -32,34 +32,39 @@ const ConsumptionSchema = CollectionSchema(
       name: r'distance',
       type: IsarType.double,
     ),
-    r'liters': PropertySchema(
+    r'isPartial': PropertySchema(
       id: 3,
+      name: r'isPartial',
+      type: IsarType.bool,
+    ),
+    r'liters': PropertySchema(
+      id: 4,
       name: r'liters',
       type: IsarType.double,
     ),
     r'litersPer100km': PropertySchema(
-      id: 4,
+      id: 5,
       name: r'litersPer100km',
       type: IsarType.double,
     ),
     r'location': PropertySchema(
-      id: 5,
+      id: 6,
       name: r'location',
       type: IsarType.object,
       target: r'Location',
     ),
     r'mileage': PropertySchema(
-      id: 6,
+      id: 7,
       name: r'mileage',
       type: IsarType.double,
     ),
     r'pricePerLiter': PropertySchema(
-      id: 7,
+      id: 8,
       name: r'pricePerLiter',
       type: IsarType.double,
     ),
     r'totalPrice': PropertySchema(
-      id: 8,
+      id: 9,
       name: r'totalPrice',
       type: IsarType.double,
     )
@@ -208,17 +213,18 @@ void _consumptionSerialize(
   writer.writeDouble(offsets[0], object.costPerKm);
   writer.writeDateTime(offsets[1], object.date);
   writer.writeDouble(offsets[2], object.distance);
-  writer.writeDouble(offsets[3], object.liters);
-  writer.writeDouble(offsets[4], object.litersPer100km);
+  writer.writeBool(offsets[3], object.isPartial);
+  writer.writeDouble(offsets[4], object.liters);
+  writer.writeDouble(offsets[5], object.litersPer100km);
   writer.writeObject<Location>(
-    offsets[5],
+    offsets[6],
     allOffsets,
     LocationSchema.serialize,
     object.location,
   );
-  writer.writeDouble(offsets[6], object.mileage);
-  writer.writeDouble(offsets[7], object.pricePerLiter);
-  writer.writeDouble(offsets[8], object.totalPrice);
+  writer.writeDouble(offsets[7], object.mileage);
+  writer.writeDouble(offsets[8], object.pricePerLiter);
+  writer.writeDouble(offsets[9], object.totalPrice);
 }
 
 Consumption _consumptionDeserialize(
@@ -231,18 +237,19 @@ Consumption _consumptionDeserialize(
     date: reader.readDateTime(offsets[1]),
     distance: reader.readDoubleOrNull(offsets[2]),
     id: id,
-    liters: reader.readDoubleOrNull(offsets[3]),
+    isPartial: reader.readBoolOrNull(offsets[3]) ?? false,
+    liters: reader.readDoubleOrNull(offsets[4]),
     location: reader.readObjectOrNull<Location>(
-      offsets[5],
+      offsets[6],
       LocationSchema.deserialize,
       allOffsets,
     ),
-    mileage: reader.readDoubleOrNull(offsets[6]),
-    pricePerLiter: reader.readDoubleOrNull(offsets[7]),
-    totalPrice: reader.readDoubleOrNull(offsets[8]),
+    mileage: reader.readDoubleOrNull(offsets[7]),
+    pricePerLiter: reader.readDoubleOrNull(offsets[8]),
+    totalPrice: reader.readDoubleOrNull(offsets[9]),
   );
   object.costPerKm = reader.readDoubleOrNull(offsets[0]);
-  object.litersPer100km = reader.readDoubleOrNull(offsets[4]);
+  object.litersPer100km = reader.readDoubleOrNull(offsets[5]);
   return object;
 }
 
@@ -260,20 +267,22 @@ P _consumptionDeserializeProp<P>(
     case 2:
       return (reader.readDoubleOrNull(offset)) as P;
     case 3:
-      return (reader.readDoubleOrNull(offset)) as P;
+      return (reader.readBoolOrNull(offset) ?? false) as P;
     case 4:
       return (reader.readDoubleOrNull(offset)) as P;
     case 5:
+      return (reader.readDoubleOrNull(offset)) as P;
+    case 6:
       return (reader.readObjectOrNull<Location>(
         offset,
         LocationSchema.deserialize,
         allOffsets,
       )) as P;
-    case 6:
-      return (reader.readDoubleOrNull(offset)) as P;
     case 7:
       return (reader.readDoubleOrNull(offset)) as P;
     case 8:
+      return (reader.readDoubleOrNull(offset)) as P;
+    case 9:
       return (reader.readDoubleOrNull(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -1584,6 +1593,16 @@ extension ConsumptionQueryFilter
     });
   }
 
+  QueryBuilder<Consumption, Consumption, QAfterFilterCondition>
+      isPartialEqualTo(bool value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'isPartial',
+        value: value,
+      ));
+    });
+  }
+
   QueryBuilder<Consumption, Consumption, QAfterFilterCondition> litersIsNull() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(const FilterCondition.isNull(
@@ -2067,6 +2086,18 @@ extension ConsumptionQuerySortBy
     });
   }
 
+  QueryBuilder<Consumption, Consumption, QAfterSortBy> sortByIsPartial() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'isPartial', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Consumption, Consumption, QAfterSortBy> sortByIsPartialDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'isPartial', Sort.desc);
+    });
+  }
+
   QueryBuilder<Consumption, Consumption, QAfterSortBy> sortByLiters() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'liters', Sort.asc);
@@ -2180,6 +2211,18 @@ extension ConsumptionQuerySortThenBy
     });
   }
 
+  QueryBuilder<Consumption, Consumption, QAfterSortBy> thenByIsPartial() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'isPartial', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Consumption, Consumption, QAfterSortBy> thenByIsPartialDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'isPartial', Sort.desc);
+    });
+  }
+
   QueryBuilder<Consumption, Consumption, QAfterSortBy> thenByLiters() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'liters', Sort.asc);
@@ -2263,6 +2306,12 @@ extension ConsumptionQueryWhereDistinct
     });
   }
 
+  QueryBuilder<Consumption, Consumption, QDistinct> distinctByIsPartial() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'isPartial');
+    });
+  }
+
   QueryBuilder<Consumption, Consumption, QDistinct> distinctByLiters() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'liters');
@@ -2317,6 +2366,12 @@ extension ConsumptionQueryProperty
   QueryBuilder<Consumption, double?, QQueryOperations> distanceProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'distance');
+    });
+  }
+
+  QueryBuilder<Consumption, bool, QQueryOperations> isPartialProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'isPartial');
     });
   }
 

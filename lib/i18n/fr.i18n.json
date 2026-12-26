@@ -286,6 +286,11 @@
       "deleteAllConfirm": "Supprimer toutes les tuiles de la page, y compris vos graphiques ? Vous pourrez restaurer les tuiles par défaut.",
       "done": "Terminer"
     },
+    "monthlyComparison": {
+      "title": "Comparaison mensuelle",
+      "subtitle": "Dépenses du dernier mois terminé, comparées à l'année précédente",
+      "notEnoughData": "Pas encore de comparaison : aucune dépense sur l'un des deux mois"
+    },
     "bestWorstFillUp": {
       "title": "Meilleur et pire plein",
       "best": "Meilleur",

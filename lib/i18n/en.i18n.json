@@ -286,6 +286,11 @@
       "deleteAllConfirm": "Delete all the tiles of the page, including your charts? You can restore the default tiles.",
       "done": "Done"
     },
+    "monthlyComparison": {
+      "title": "Monthly comparison",
+      "subtitle": "Spending of the last full month, compared to the previous year",
+      "notEnoughData": "No comparison yet: no spending in one of the two months"
+    },
     "bestWorstFillUp": {
       "title": "Best and worst fill-up",
       "best": "Best",

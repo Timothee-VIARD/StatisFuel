@@ -346,6 +346,7 @@ class TranslationsStatisticsFr {
 	late final TranslationsStatisticsPricePerLiterChartFr pricePerLiterChart = TranslationsStatisticsPricePerLiterChartFr._(_root);
 	late final TranslationsStatisticsCostPerKmChartFr costPerKmChart = TranslationsStatisticsCostPerKmChartFr._(_root);
 	late final TranslationsStatisticsEditFr edit = TranslationsStatisticsEditFr._(_root);
+	late final TranslationsStatisticsMonthlyComparisonFr monthlyComparison = TranslationsStatisticsMonthlyComparisonFr._(_root);
 	late final TranslationsStatisticsBestWorstFillUpFr bestWorstFillUp = TranslationsStatisticsBestWorstFillUpFr._(_root);
 	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
 	late final TranslationsStatisticsStationsMapFr stationsMap = TranslationsStatisticsStationsMapFr._(_root);
@@ -893,6 +894,24 @@ class TranslationsStatisticsEditFr {
 
 	/// fr: 'Terminer'
 	String get done => 'Terminer';
+}
+
+// Path: statistics.monthlyComparison
+class TranslationsStatisticsMonthlyComparisonFr {
+	TranslationsStatisticsMonthlyComparisonFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Comparaison mensuelle'
+	String get title => 'Comparaison mensuelle';
+
+	/// fr: 'Dépenses du dernier mois terminé, comparées à l'année précédente'
+	String get subtitle => 'Dépenses du dernier mois terminé, comparées à l\'année précédente';
+
+	/// fr: 'Pas encore de comparaison : aucune dépense sur l'un des deux mois'
+	String get notEnoughData => 'Pas encore de comparaison : aucune dépense sur l\'un des deux mois';
 }
 
 // Path: statistics.bestWorstFillUp
@@ -1557,6 +1576,9 @@ extension on Translations {
 			'statistics.edit.hint' => 'Faites glisser une tuile pour la déplacer.',
 			'statistics.edit.deleteAllConfirm' => 'Supprimer toutes les tuiles de la page, y compris vos graphiques ? Vous pourrez restaurer les tuiles par défaut.',
 			'statistics.edit.done' => 'Terminer',
+			'statistics.monthlyComparison.title' => 'Comparaison mensuelle',
+			'statistics.monthlyComparison.subtitle' => 'Dépenses du dernier mois terminé, comparées à l\'année précédente',
+			'statistics.monthlyComparison.notEnoughData' => 'Pas encore de comparaison : aucune dépense sur l\'un des deux mois',
 			'statistics.bestWorstFillUp.title' => 'Meilleur et pire plein',
 			'statistics.bestWorstFillUp.best' => 'Meilleur',
 			'statistics.bestWorstFillUp.worst' => 'Pire',

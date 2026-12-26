@@ -202,6 +202,7 @@ class _TranslationsStatisticsEn implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsPricePerLiterChartEn pricePerLiterChart = _TranslationsStatisticsPricePerLiterChartEn._(_root);
 	@override late final _TranslationsStatisticsCostPerKmChartEn costPerKmChart = _TranslationsStatisticsCostPerKmChartEn._(_root);
 	@override late final _TranslationsStatisticsEditEn edit = _TranslationsStatisticsEditEn._(_root);
+	@override late final _TranslationsStatisticsMonthlyComparisonEn monthlyComparison = _TranslationsStatisticsMonthlyComparisonEn._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpEn bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEn._(_root);
 	@override late final _TranslationsStatisticsChartEn chart = _TranslationsStatisticsChartEn._(_root);
 	@override late final _TranslationsStatisticsStationsMapEn stationsMap = _TranslationsStatisticsStationsMapEn._(_root);
@@ -514,6 +515,18 @@ class _TranslationsStatisticsEditEn implements TranslationsStatisticsEditFr {
 	@override String get hint => 'Drag a tile to move it.';
 	@override String get deleteAllConfirm => 'Delete all the tiles of the page, including your charts? You can restore the default tiles.';
 	@override String get done => 'Done';
+}
+
+// Path: statistics.monthlyComparison
+class _TranslationsStatisticsMonthlyComparisonEn implements TranslationsStatisticsMonthlyComparisonFr {
+	_TranslationsStatisticsMonthlyComparisonEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Monthly comparison';
+	@override String get subtitle => 'Spending of the last full month, compared to the previous year';
+	@override String get notEnoughData => 'No comparison yet: no spending in one of the two months';
 }
 
 // Path: statistics.bestWorstFillUp
@@ -997,6 +1010,9 @@ extension on TranslationsEn {
 			'statistics.edit.hint' => 'Drag a tile to move it.',
 			'statistics.edit.deleteAllConfirm' => 'Delete all the tiles of the page, including your charts? You can restore the default tiles.',
 			'statistics.edit.done' => 'Done',
+			'statistics.monthlyComparison.title' => 'Monthly comparison',
+			'statistics.monthlyComparison.subtitle' => 'Spending of the last full month, compared to the previous year',
+			'statistics.monthlyComparison.notEnoughData' => 'No comparison yet: no spending in one of the two months',
 			'statistics.bestWorstFillUp.title' => 'Best and worst fill-up',
 			'statistics.bestWorstFillUp.best' => 'Best',
 			'statistics.bestWorstFillUp.worst' => 'Worst',

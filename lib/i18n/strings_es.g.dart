@@ -202,6 +202,7 @@ class _TranslationsStatisticsEs implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsPricePerLiterChartEs pricePerLiterChart = _TranslationsStatisticsPricePerLiterChartEs._(_root);
 	@override late final _TranslationsStatisticsCostPerKmChartEs costPerKmChart = _TranslationsStatisticsCostPerKmChartEs._(_root);
 	@override late final _TranslationsStatisticsEditEs edit = _TranslationsStatisticsEditEs._(_root);
+	@override late final _TranslationsStatisticsMonthlyComparisonEs monthlyComparison = _TranslationsStatisticsMonthlyComparisonEs._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpEs bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEs._(_root);
 	@override late final _TranslationsStatisticsChartEs chart = _TranslationsStatisticsChartEs._(_root);
 	@override late final _TranslationsStatisticsStationsMapEs stationsMap = _TranslationsStatisticsStationsMapEs._(_root);
@@ -514,6 +515,18 @@ class _TranslationsStatisticsEditEs implements TranslationsStatisticsEditFr {
 	@override String get hint => 'Arrastra un bloque para moverlo.';
 	@override String get deleteAllConfirm => '¿Eliminar todos los bloques de la página, incluidos tus gráficos? Podrás restaurar los bloques predeterminados.';
 	@override String get done => 'Listo';
+}
+
+// Path: statistics.monthlyComparison
+class _TranslationsStatisticsMonthlyComparisonEs implements TranslationsStatisticsMonthlyComparisonFr {
+	_TranslationsStatisticsMonthlyComparisonEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Comparación mensual';
+	@override String get subtitle => 'Gasto del último mes completo, comparado con el año anterior';
+	@override String get notEnoughData => 'Aún no hay comparación: ningún gasto en uno de los dos meses';
 }
 
 // Path: statistics.bestWorstFillUp
@@ -997,6 +1010,9 @@ extension on TranslationsEs {
 			'statistics.edit.hint' => 'Arrastra un bloque para moverlo.',
 			'statistics.edit.deleteAllConfirm' => '¿Eliminar todos los bloques de la página, incluidos tus gráficos? Podrás restaurar los bloques predeterminados.',
 			'statistics.edit.done' => 'Listo',
+			'statistics.monthlyComparison.title' => 'Comparación mensual',
+			'statistics.monthlyComparison.subtitle' => 'Gasto del último mes completo, comparado con el año anterior',
+			'statistics.monthlyComparison.notEnoughData' => 'Aún no hay comparación: ningún gasto en uno de los dos meses',
 			'statistics.bestWorstFillUp.title' => 'Mejor y peor repostaje',
 			'statistics.bestWorstFillUp.best' => 'Mejor',
 			'statistics.bestWorstFillUp.worst' => 'Peor',

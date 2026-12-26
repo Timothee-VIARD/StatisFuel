@@ -7,7 +7,8 @@ import 'package:statisfuel/pages/statistics/charts/default_charts.dart';
 /// most once. The names are saved: renaming one removes it for the users.
 enum StatisticsCardType {
   bestWorstFillUp(Icons.swap_vert),
-  stationsMap(Icons.map_outlined);
+  stationsMap(Icons.map_outlined),
+  monthlyComparison(Icons.calendar_month_outlined);
 
   final IconData icon;
 
@@ -16,6 +17,7 @@ enum StatisticsCardType {
   String get title => switch (this) {
         bestWorstFillUp => t.statistics.bestWorstFillUp.title,
         stationsMap => t.statistics.stationsMap.title,
+        monthlyComparison => t.statistics.monthlyComparison.title,
       };
 }
 
@@ -81,6 +83,6 @@ class CardTile extends StatisticsTile {
 
 /// Tiles of the first launch, and of "restore the default tiles".
 List<StatisticsTile> defaultTiles() => [
-      ...StatisticsCardType.values.map(CardTile.new),
       ...defaultCharts().map(ChartTile.new),
+      ...StatisticsCardType.values.map(CardTile.new),
     ];

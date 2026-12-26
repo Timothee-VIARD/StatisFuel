@@ -286,6 +286,11 @@
       "deleteAllConfirm": "Alle Kacheln der Seite löschen, auch Ihre Diagramme? Sie können die Standardkacheln wiederherstellen.",
       "done": "Fertig"
     },
+    "monthlyComparison": {
+      "title": "Monatsvergleich",
+      "subtitle": "Ausgaben des letzten vollen Monats im Vergleich zum Vorjahr",
+      "notEnoughData": "Noch kein Vergleich: keine Ausgaben in einem der beiden Monate"
+    },
     "bestWorstFillUp": {
       "title": "Beste und schlechteste Tankfüllung",
       "best": "Beste",

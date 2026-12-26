@@ -202,6 +202,7 @@ class _TranslationsStatisticsDe implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsPricePerLiterChartDe pricePerLiterChart = _TranslationsStatisticsPricePerLiterChartDe._(_root);
 	@override late final _TranslationsStatisticsCostPerKmChartDe costPerKmChart = _TranslationsStatisticsCostPerKmChartDe._(_root);
 	@override late final _TranslationsStatisticsEditDe edit = _TranslationsStatisticsEditDe._(_root);
+	@override late final _TranslationsStatisticsMonthlyComparisonDe monthlyComparison = _TranslationsStatisticsMonthlyComparisonDe._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpDe bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpDe._(_root);
 	@override late final _TranslationsStatisticsChartDe chart = _TranslationsStatisticsChartDe._(_root);
 	@override late final _TranslationsStatisticsStationsMapDe stationsMap = _TranslationsStatisticsStationsMapDe._(_root);
@@ -514,6 +515,18 @@ class _TranslationsStatisticsEditDe implements TranslationsStatisticsEditFr {
 	@override String get hint => 'Ziehen Sie eine Kachel, um sie zu verschieben.';
 	@override String get deleteAllConfirm => 'Alle Kacheln der Seite löschen, auch Ihre Diagramme? Sie können die Standardkacheln wiederherstellen.';
 	@override String get done => 'Fertig';
+}
+
+// Path: statistics.monthlyComparison
+class _TranslationsStatisticsMonthlyComparisonDe implements TranslationsStatisticsMonthlyComparisonFr {
+	_TranslationsStatisticsMonthlyComparisonDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Monatsvergleich';
+	@override String get subtitle => 'Ausgaben des letzten vollen Monats im Vergleich zum Vorjahr';
+	@override String get notEnoughData => 'Noch kein Vergleich: keine Ausgaben in einem der beiden Monate';
 }
 
 // Path: statistics.bestWorstFillUp
@@ -997,6 +1010,9 @@ extension on TranslationsDe {
 			'statistics.edit.hint' => 'Ziehen Sie eine Kachel, um sie zu verschieben.',
 			'statistics.edit.deleteAllConfirm' => 'Alle Kacheln der Seite löschen, auch Ihre Diagramme? Sie können die Standardkacheln wiederherstellen.',
 			'statistics.edit.done' => 'Fertig',
+			'statistics.monthlyComparison.title' => 'Monatsvergleich',
+			'statistics.monthlyComparison.subtitle' => 'Ausgaben des letzten vollen Monats im Vergleich zum Vorjahr',
+			'statistics.monthlyComparison.notEnoughData' => 'Noch kein Vergleich: keine Ausgaben in einem der beiden Monate',
 			'statistics.bestWorstFillUp.title' => 'Beste und schlechteste Tankfüllung',
 			'statistics.bestWorstFillUp.best' => 'Beste',
 			'statistics.bestWorstFillUp.worst' => 'Schlechteste',

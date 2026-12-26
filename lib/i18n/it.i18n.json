@@ -286,6 +286,11 @@
       "deleteAllConfirm": "Eliminare tutti i riquadri della pagina, compresi i tuoi grafici? Potrai ripristinare i riquadri predefiniti.",
       "done": "Fine"
     },
+    "monthlyComparison": {
+      "title": "Confronto mensile",
+      "subtitle": "Spesa dell'ultimo mese completo, rispetto all'anno precedente",
+      "notEnoughData": "Ancora nessun confronto: nessuna spesa in uno dei due mesi"
+    },
     "bestWorstFillUp": {
       "title": "Miglior e peggior rifornimento",
       "best": "Migliore",

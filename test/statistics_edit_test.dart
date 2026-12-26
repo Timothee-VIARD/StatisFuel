@@ -32,12 +32,12 @@ class _FakeRepository implements ConsumptionRepository {
       ];
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 const _card = 'bestWorstFillUp';
 const _map = 'stationsMap';
+const _month = 'monthlyComparison';
 const _consumption = 'default_consumption';
 const _expenses = 'default_expenses';
 const _price = 'default_price_per_liter';
@@ -111,13 +111,16 @@ void main() {
     expect(find.byType(StatChart), findsNothing);
 
     await dragHandle(tester, 0, 130);
-    expect(await saved(), [_map, _consumption, _card, _expenses, _price, _cost]);
+    expect(
+      await saved(),
+      [_map, _month, _card, _consumption, _expenses, _price, _cost],
+    );
 
-    await dragHandle(tester, 5, -400);
+    await dragHandle(tester, 6, -480);
     const expected = [_cost, _consumption, _expenses, _price];
     expect(
       await saved(),
-      [_cost, _map, _consumption, _card, _expenses, _price],
+      [_cost, _map, _month, _card, _consumption, _expenses, _price],
     );
 
     await tester.tap(find.text(t.statistics.edit.done));
@@ -156,11 +159,11 @@ void main() {
     expect(find.text('Nouveau nom'), findsOneWidget);
     expect(
       await saved(),
-      [_card, _map, _consumption, _expenses, _price, _cost],
+      [_card, _map, _month, _consumption, _expenses, _price, _cost],
     );
 
     // The cards are deleted without confirmation.
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < 3; i++) {
       await tester.tap(find.byIcon(Icons.delete_outline).first);
       await tester.pumpAndSettle();
     }
@@ -218,12 +221,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       await saved(),
-      [_card, _map, _consumption, _expenses, _price, _cost],
+      [_card, _map, _month, _consumption, _expenses, _price, _cost],
     );
   });
 
-  testWidgets('keeps the charts saved by the previous version',
-      (tester) async {
+  testWidgets('keeps the charts saved by the previous version', (tester) async {
     final charts = [defaultCharts()[2], defaultCharts()[0]];
     SharedPreferences.setMockInitialValues({
       'statistics_charts':
@@ -231,7 +233,7 @@ void main() {
     });
     await pumpPage(tester);
     expect(displayed(tester), [_price, _consumption]);
-    expect(await saved(), [_card, _map, _price, _consumption]);
+    expect(await saved(), [_card, _map, _month, _price, _consumption]);
   });
 
   // Plots: lines (0) and bars (1).

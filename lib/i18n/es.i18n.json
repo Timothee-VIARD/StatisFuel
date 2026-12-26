@@ -286,6 +286,11 @@
       "deleteAllConfirm": "¿Eliminar todos los bloques de la página, incluidos tus gráficos? Podrás restaurar los bloques predeterminados.",
       "done": "Listo"
     },
+    "monthlyComparison": {
+      "title": "Comparación mensual",
+      "subtitle": "Gasto del último mes completo, comparado con el año anterior",
+      "notEnoughData": "Aún no hay comparación: ningún gasto en uno de los dos meses"
+    },
     "bestWorstFillUp": {
       "title": "Mejor y peor repostaje",
       "best": "Mejor",

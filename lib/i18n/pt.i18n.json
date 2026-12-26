@@ -286,6 +286,11 @@
       "deleteAllConfirm": "Eliminar todos os blocos da página, incluindo os seus gráficos? Poderá restaurar os blocos predefinidos.",
       "done": "Concluir"
     },
+    "monthlyComparison": {
+      "title": "Comparação mensal",
+      "subtitle": "Despesa do último mês completo, em comparação com o ano anterior",
+      "notEnoughData": "Ainda sem comparação: nenhuma despesa num dos dois meses"
+    },
     "bestWorstFillUp": {
       "title": "Melhor e pior abastecimento",
       "best": "Melhor",

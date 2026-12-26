@@ -202,6 +202,7 @@ class _TranslationsStatisticsIt implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsPricePerLiterChartIt pricePerLiterChart = _TranslationsStatisticsPricePerLiterChartIt._(_root);
 	@override late final _TranslationsStatisticsCostPerKmChartIt costPerKmChart = _TranslationsStatisticsCostPerKmChartIt._(_root);
 	@override late final _TranslationsStatisticsEditIt edit = _TranslationsStatisticsEditIt._(_root);
+	@override late final _TranslationsStatisticsMonthlyComparisonIt monthlyComparison = _TranslationsStatisticsMonthlyComparisonIt._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpIt bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpIt._(_root);
 	@override late final _TranslationsStatisticsChartIt chart = _TranslationsStatisticsChartIt._(_root);
 	@override late final _TranslationsStatisticsStationsMapIt stationsMap = _TranslationsStatisticsStationsMapIt._(_root);
@@ -514,6 +515,18 @@ class _TranslationsStatisticsEditIt implements TranslationsStatisticsEditFr {
 	@override String get hint => 'Trascina un riquadro per spostarlo.';
 	@override String get deleteAllConfirm => 'Eliminare tutti i riquadri della pagina, compresi i tuoi grafici? Potrai ripristinare i riquadri predefiniti.';
 	@override String get done => 'Fine';
+}
+
+// Path: statistics.monthlyComparison
+class _TranslationsStatisticsMonthlyComparisonIt implements TranslationsStatisticsMonthlyComparisonFr {
+	_TranslationsStatisticsMonthlyComparisonIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Confronto mensile';
+	@override String get subtitle => 'Spesa dell\'ultimo mese completo, rispetto all\'anno precedente';
+	@override String get notEnoughData => 'Ancora nessun confronto: nessuna spesa in uno dei due mesi';
 }
 
 // Path: statistics.bestWorstFillUp
@@ -997,6 +1010,9 @@ extension on TranslationsIt {
 			'statistics.edit.hint' => 'Trascina un riquadro per spostarlo.',
 			'statistics.edit.deleteAllConfirm' => 'Eliminare tutti i riquadri della pagina, compresi i tuoi grafici? Potrai ripristinare i riquadri predefiniti.',
 			'statistics.edit.done' => 'Fine',
+			'statistics.monthlyComparison.title' => 'Confronto mensile',
+			'statistics.monthlyComparison.subtitle' => 'Spesa dell\'ultimo mese completo, rispetto all\'anno precedente',
+			'statistics.monthlyComparison.notEnoughData' => 'Ancora nessun confronto: nessuna spesa in uno dei due mesi',
 			'statistics.bestWorstFillUp.title' => 'Miglior e peggior rifornimento',
 			'statistics.bestWorstFillUp.best' => 'Migliore',
 			'statistics.bestWorstFillUp.worst' => 'Peggiore',

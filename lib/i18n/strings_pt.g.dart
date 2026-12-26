@@ -202,6 +202,7 @@ class _TranslationsStatisticsPt implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsPricePerLiterChartPt pricePerLiterChart = _TranslationsStatisticsPricePerLiterChartPt._(_root);
 	@override late final _TranslationsStatisticsCostPerKmChartPt costPerKmChart = _TranslationsStatisticsCostPerKmChartPt._(_root);
 	@override late final _TranslationsStatisticsEditPt edit = _TranslationsStatisticsEditPt._(_root);
+	@override late final _TranslationsStatisticsMonthlyComparisonPt monthlyComparison = _TranslationsStatisticsMonthlyComparisonPt._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpPt bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpPt._(_root);
 	@override late final _TranslationsStatisticsChartPt chart = _TranslationsStatisticsChartPt._(_root);
 	@override late final _TranslationsStatisticsStationsMapPt stationsMap = _TranslationsStatisticsStationsMapPt._(_root);
@@ -514,6 +515,18 @@ class _TranslationsStatisticsEditPt implements TranslationsStatisticsEditFr {
 	@override String get hint => 'Arraste um bloco para o mover.';
 	@override String get deleteAllConfirm => 'Eliminar todos os blocos da página, incluindo os seus gráficos? Poderá restaurar os blocos predefinidos.';
 	@override String get done => 'Concluir';
+}
+
+// Path: statistics.monthlyComparison
+class _TranslationsStatisticsMonthlyComparisonPt implements TranslationsStatisticsMonthlyComparisonFr {
+	_TranslationsStatisticsMonthlyComparisonPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Comparação mensal';
+	@override String get subtitle => 'Despesa do último mês completo, em comparação com o ano anterior';
+	@override String get notEnoughData => 'Ainda sem comparação: nenhuma despesa num dos dois meses';
 }
 
 // Path: statistics.bestWorstFillUp
@@ -997,6 +1010,9 @@ extension on TranslationsPt {
 			'statistics.edit.hint' => 'Arraste um bloco para o mover.',
 			'statistics.edit.deleteAllConfirm' => 'Eliminar todos os blocos da página, incluindo os seus gráficos? Poderá restaurar os blocos predefinidos.',
 			'statistics.edit.done' => 'Concluir',
+			'statistics.monthlyComparison.title' => 'Comparação mensal',
+			'statistics.monthlyComparison.subtitle' => 'Despesa do último mês completo, em comparação com o ano anterior',
+			'statistics.monthlyComparison.notEnoughData' => 'Ainda sem comparação: nenhuma despesa num dos dois meses',
 			'statistics.bestWorstFillUp.title' => 'Melhor e pior abastecimento',
 			'statistics.bestWorstFillUp.best' => 'Melhor',
 			'statistics.bestWorstFillUp.worst' => 'Pior',

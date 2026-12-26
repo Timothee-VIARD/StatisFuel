@@ -357,6 +357,16 @@
         "monthlyAverage": "$metric (moy./mois)"
       }
     },
+    "stationsRanking": {
+      "title": "Stations les moins chères",
+      "notEnoughData": "Il faut au moins deux stations localisées avec un prix sur cette période",
+      "showAll": "Tout afficher ($count)",
+      "showLess": "Réduire",
+      "fillUps": {
+        "one": "$n plein",
+        "other": "$n pleins"
+      }
+    },
     "stationsMap": {
       "title": "Carte des lieux de pleins",
       "empty": "Aucun plein localisé sur cette période",

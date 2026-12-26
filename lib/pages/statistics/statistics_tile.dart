@@ -8,6 +8,7 @@ import 'package:statisfuel/pages/statistics/charts/default_charts.dart';
 enum StatisticsCardType {
   bestWorstFillUp(Icons.swap_vert),
   stationsMap(Icons.map_outlined),
+  stationsRanking(Icons.leaderboard_outlined),
   monthlyComparison(Icons.calendar_month_outlined);
 
   final IconData icon;
@@ -17,6 +18,7 @@ enum StatisticsCardType {
   String get title => switch (this) {
         bestWorstFillUp => t.statistics.bestWorstFillUp.title,
         stationsMap => t.statistics.stationsMap.title,
+        stationsRanking => t.statistics.stationsRanking.title,
         monthlyComparison => t.statistics.monthlyComparison.title,
       };
 }

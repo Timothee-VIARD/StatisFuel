@@ -357,6 +357,16 @@
         "monthlyAverage": "$metric (avg./month)"
       }
     },
+    "stationsRanking": {
+      "title": "Cheapest stations",
+      "notEnoughData": "At least two located stations with a price are needed for this period",
+      "showAll": "Show all ($count)",
+      "showLess": "Show less",
+      "fillUps": {
+        "one": "$n fill-up",
+        "other": "$n fill-ups"
+      }
+    },
     "stationsMap": {
       "title": "Map of fill-up locations",
       "empty": "No fill-up with a location in this period",

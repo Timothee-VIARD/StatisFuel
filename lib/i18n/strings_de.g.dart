@@ -205,6 +205,7 @@ class _TranslationsStatisticsDe implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsMonthlyComparisonDe monthlyComparison = _TranslationsStatisticsMonthlyComparisonDe._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpDe bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpDe._(_root);
 	@override late final _TranslationsStatisticsChartDe chart = _TranslationsStatisticsChartDe._(_root);
+	@override late final _TranslationsStatisticsStationsRankingDe stationsRanking = _TranslationsStatisticsStationsRankingDe._(_root);
 	@override late final _TranslationsStatisticsStationsMapDe stationsMap = _TranslationsStatisticsStationsMapDe._(_root);
 	@override String get noFillUp => 'Ihre Statistiken erscheinen hier nach der ersten Tankfüllung.';
 }
@@ -585,6 +586,23 @@ class _TranslationsStatisticsChartDe implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartMetricsDe metrics = _TranslationsStatisticsChartMetricsDe._(_root);
 	@override late final _TranslationsStatisticsChartAggregationsDe aggregations = _TranslationsStatisticsChartAggregationsDe._(_root);
 	@override late final _TranslationsStatisticsChartSeriesLabelDe seriesLabel = _TranslationsStatisticsChartSeriesLabelDe._(_root);
+}
+
+// Path: statistics.stationsRanking
+class _TranslationsStatisticsStationsRankingDe implements TranslationsStatisticsStationsRankingFr {
+	_TranslationsStatisticsStationsRankingDe._(this._root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Günstigste Tankstellen';
+	@override String get notEnoughData => 'Für diesen Zeitraum sind mindestens zwei Tankstellen mit Standort und Preis nötig';
+	@override String showAll({required Object count}) => 'Alle anzeigen (${count})';
+	@override String get showLess => 'Weniger anzeigen';
+	@override String fillUps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Tankfüllung',
+		other: '${n} Tankfüllungen',
+	);
 }
 
 // Path: statistics.stationsMap
@@ -1065,6 +1083,11 @@ extension on TranslationsDe {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (Ø ${count} Tankfüllungen)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (Summe/Monat)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (Ø/Monat)',
+			'statistics.stationsRanking.title' => 'Günstigste Tankstellen',
+			'statistics.stationsRanking.notEnoughData' => 'Für diesen Zeitraum sind mindestens zwei Tankstellen mit Standort und Preis nötig',
+			'statistics.stationsRanking.showAll' => ({required Object count}) => 'Alle anzeigen (${count})',
+			'statistics.stationsRanking.showLess' => 'Weniger anzeigen',
+			'statistics.stationsRanking.fillUps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tankfüllung', other: '${n} Tankfüllungen', ), 
 			'statistics.stationsMap.title' => 'Karte der Tankorte',
 			'statistics.stationsMap.empty' => 'Keine Tankfüllung mit Standort in diesem Zeitraum',
 			'statistics.stationsMap.offline' => 'Die Karte kann offline nicht geladen werden',

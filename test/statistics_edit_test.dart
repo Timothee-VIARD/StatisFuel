@@ -37,11 +37,16 @@ class _FakeRepository implements ConsumptionRepository {
 
 const _card = 'bestWorstFillUp';
 const _map = 'stationsMap';
+const _ranking = 'stationsRanking';
 const _month = 'monthlyComparison';
+const _cards = [_card, _map, _ranking, _month];
 const _consumption = 'default_consumption';
 const _expenses = 'default_expenses';
 const _price = 'default_price_per_liter';
 const _cost = 'default_cost_per_km';
+
+/// On the first launch.
+const _defaults = [_consumption, _expenses, _price, _cost, ..._cards];
 
 void main() {
   setUp(() async {
@@ -53,7 +58,7 @@ void main() {
   tearDown(GetIt.I.reset);
 
   Future<void> pumpPage(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(400, 2400);
+    tester.view.physicalSize = const Size(400, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -113,14 +118,14 @@ void main() {
     await dragHandle(tester, 0, 130);
     expect(
       await saved(),
-      [_map, _month, _card, _consumption, _expenses, _price, _cost],
+      [_expenses, _price, _consumption, _cost, ..._cards],
     );
 
-    await dragHandle(tester, 6, -480);
-    const expected = [_cost, _consumption, _expenses, _price];
+    await dragHandle(tester, 3, -270);
+    const expected = [_cost, _expenses, _price, _consumption];
     expect(
       await saved(),
-      [_cost, _map, _month, _card, _consumption, _expenses, _price],
+      [...expected, ..._cards],
     );
 
     await tester.tap(find.text(t.statistics.edit.done));
@@ -159,12 +164,12 @@ void main() {
     expect(find.text('Nouveau nom'), findsOneWidget);
     expect(
       await saved(),
-      [_card, _map, _month, _consumption, _expenses, _price, _cost],
+      _defaults,
     );
 
     // The cards are deleted without confirmation.
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(find.byIcon(Icons.delete_outline).first);
+    for (var i = 0; i < _cards.length; i++) {
+      await tester.tap(find.byIcon(Icons.delete_outline).last);
       await tester.pumpAndSettle();
     }
     expect(await saved(), [_consumption, _expenses, _price, _cost]);
@@ -221,7 +226,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       await saved(),
-      [_card, _map, _month, _consumption, _expenses, _price, _cost],
+      _defaults,
     );
   });
 
@@ -233,7 +238,7 @@ void main() {
     });
     await pumpPage(tester);
     expect(displayed(tester), [_price, _consumption]);
-    expect(await saved(), [_card, _map, _month, _price, _consumption]);
+    expect(await saved(), [..._cards, _price, _consumption]);
   });
 
   // Plots: lines (0) and bars (1).

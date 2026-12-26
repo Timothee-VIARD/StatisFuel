@@ -357,6 +357,16 @@
         "monthlyAverage": "$metric (media/mes)"
       }
     },
+    "stationsRanking": {
+      "title": "Gasolineras más baratas",
+      "notEnoughData": "Se necesitan al menos dos gasolineras localizadas con un precio en este período",
+      "showAll": "Mostrar todo ($count)",
+      "showLess": "Mostrar menos",
+      "fillUps": {
+        "one": "$n repostaje",
+        "other": "$n repostajes"
+      }
+    },
     "stationsMap": {
       "title": "Mapa de los repostajes",
       "empty": "Ningún repostaje con ubicación en este período",

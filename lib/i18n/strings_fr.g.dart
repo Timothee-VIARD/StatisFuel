@@ -349,6 +349,7 @@ class TranslationsStatisticsFr {
 	late final TranslationsStatisticsMonthlyComparisonFr monthlyComparison = TranslationsStatisticsMonthlyComparisonFr._(_root);
 	late final TranslationsStatisticsBestWorstFillUpFr bestWorstFillUp = TranslationsStatisticsBestWorstFillUpFr._(_root);
 	late final TranslationsStatisticsChartFr chart = TranslationsStatisticsChartFr._(_root);
+	late final TranslationsStatisticsStationsRankingFr stationsRanking = TranslationsStatisticsStationsRankingFr._(_root);
 	late final TranslationsStatisticsStationsMapFr stationsMap = TranslationsStatisticsStationsMapFr._(_root);
 
 	/// fr: 'Vos statistiques apparaîtront ici dès votre premier plein.'
@@ -1045,6 +1046,33 @@ class TranslationsStatisticsChartFr {
 	late final TranslationsStatisticsChartSeriesLabelFr seriesLabel = TranslationsStatisticsChartSeriesLabelFr._(_root);
 }
 
+// Path: statistics.stationsRanking
+class TranslationsStatisticsStationsRankingFr {
+	TranslationsStatisticsStationsRankingFr._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Stations les moins chères'
+	String get title => 'Stations les moins chères';
+
+	/// fr: 'Il faut au moins deux stations localisées avec un prix sur cette période'
+	String get notEnoughData => 'Il faut au moins deux stations localisées avec un prix sur cette période';
+
+	/// fr: 'Tout afficher ($count)'
+	String showAll({required Object count}) => 'Tout afficher (${count})';
+
+	/// fr: 'Réduire'
+	String get showLess => 'Réduire';
+
+	/// fr: '(one) {$n plein} (other) {$n pleins}'
+	String fillUps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} plein',
+		other: '${n} pleins',
+	);
+}
+
 // Path: statistics.stationsMap
 class TranslationsStatisticsStationsMapFr {
 	TranslationsStatisticsStationsMapFr._(this._root);
@@ -1631,6 +1659,11 @@ extension on Translations {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (moy. ${count} pleins)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/mois)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (moy./mois)',
+			'statistics.stationsRanking.title' => 'Stations les moins chères',
+			'statistics.stationsRanking.notEnoughData' => 'Il faut au moins deux stations localisées avec un prix sur cette période',
+			'statistics.stationsRanking.showAll' => ({required Object count}) => 'Tout afficher (${count})',
+			'statistics.stationsRanking.showLess' => 'Réduire',
+			'statistics.stationsRanking.fillUps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} plein', other: '${n} pleins', ), 
 			'statistics.stationsMap.title' => 'Carte des lieux de pleins',
 			'statistics.stationsMap.empty' => 'Aucun plein localisé sur cette période',
 			'statistics.stationsMap.offline' => 'Impossible de charger la carte hors connexion',

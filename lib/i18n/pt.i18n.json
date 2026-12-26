@@ -357,6 +357,16 @@
         "monthlyAverage": "$metric (média/mês)"
       }
     },
+    "stationsRanking": {
+      "title": "Postos mais baratos",
+      "notEnoughData": "São necessários pelo menos dois postos localizados com um preço neste período",
+      "showAll": "Mostrar tudo ($count)",
+      "showLess": "Mostrar menos",
+      "fillUps": {
+        "one": "$n abastecimento",
+        "other": "$n abastecimentos"
+      }
+    },
     "stationsMap": {
       "title": "Mapa dos abastecimentos",
       "empty": "Nenhum abastecimento com localização neste período",

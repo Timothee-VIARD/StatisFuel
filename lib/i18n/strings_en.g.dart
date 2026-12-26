@@ -205,6 +205,7 @@ class _TranslationsStatisticsEn implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsMonthlyComparisonEn monthlyComparison = _TranslationsStatisticsMonthlyComparisonEn._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpEn bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEn._(_root);
 	@override late final _TranslationsStatisticsChartEn chart = _TranslationsStatisticsChartEn._(_root);
+	@override late final _TranslationsStatisticsStationsRankingEn stationsRanking = _TranslationsStatisticsStationsRankingEn._(_root);
 	@override late final _TranslationsStatisticsStationsMapEn stationsMap = _TranslationsStatisticsStationsMapEn._(_root);
 	@override String get noFillUp => 'Your statistics will appear here after your first fill-up.';
 }
@@ -585,6 +586,23 @@ class _TranslationsStatisticsChartEn implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartMetricsEn metrics = _TranslationsStatisticsChartMetricsEn._(_root);
 	@override late final _TranslationsStatisticsChartAggregationsEn aggregations = _TranslationsStatisticsChartAggregationsEn._(_root);
 	@override late final _TranslationsStatisticsChartSeriesLabelEn seriesLabel = _TranslationsStatisticsChartSeriesLabelEn._(_root);
+}
+
+// Path: statistics.stationsRanking
+class _TranslationsStatisticsStationsRankingEn implements TranslationsStatisticsStationsRankingFr {
+	_TranslationsStatisticsStationsRankingEn._(this._root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Cheapest stations';
+	@override String get notEnoughData => 'At least two located stations with a price are needed for this period';
+	@override String showAll({required Object count}) => 'Show all (${count})';
+	@override String get showLess => 'Show less';
+	@override String fillUps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} fill-up',
+		other: '${n} fill-ups',
+	);
 }
 
 // Path: statistics.stationsMap
@@ -1065,6 +1083,11 @@ extension on TranslationsEn {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (avg. of ${count} fill-ups)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/month)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (avg./month)',
+			'statistics.stationsRanking.title' => 'Cheapest stations',
+			'statistics.stationsRanking.notEnoughData' => 'At least two located stations with a price are needed for this period',
+			'statistics.stationsRanking.showAll' => ({required Object count}) => 'Show all (${count})',
+			'statistics.stationsRanking.showLess' => 'Show less',
+			'statistics.stationsRanking.fillUps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} fill-up', other: '${n} fill-ups', ), 
 			'statistics.stationsMap.title' => 'Map of fill-up locations',
 			'statistics.stationsMap.empty' => 'No fill-up with a location in this period',
 			'statistics.stationsMap.offline' => 'The map cannot be loaded offline',

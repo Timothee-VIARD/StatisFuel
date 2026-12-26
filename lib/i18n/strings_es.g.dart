@@ -205,6 +205,7 @@ class _TranslationsStatisticsEs implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsMonthlyComparisonEs monthlyComparison = _TranslationsStatisticsMonthlyComparisonEs._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpEs bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpEs._(_root);
 	@override late final _TranslationsStatisticsChartEs chart = _TranslationsStatisticsChartEs._(_root);
+	@override late final _TranslationsStatisticsStationsRankingEs stationsRanking = _TranslationsStatisticsStationsRankingEs._(_root);
 	@override late final _TranslationsStatisticsStationsMapEs stationsMap = _TranslationsStatisticsStationsMapEs._(_root);
 	@override String get noFillUp => 'Tus estadísticas aparecerán aquí después del primer repostaje.';
 }
@@ -585,6 +586,23 @@ class _TranslationsStatisticsChartEs implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartMetricsEs metrics = _TranslationsStatisticsChartMetricsEs._(_root);
 	@override late final _TranslationsStatisticsChartAggregationsEs aggregations = _TranslationsStatisticsChartAggregationsEs._(_root);
 	@override late final _TranslationsStatisticsChartSeriesLabelEs seriesLabel = _TranslationsStatisticsChartSeriesLabelEs._(_root);
+}
+
+// Path: statistics.stationsRanking
+class _TranslationsStatisticsStationsRankingEs implements TranslationsStatisticsStationsRankingFr {
+	_TranslationsStatisticsStationsRankingEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Gasolineras más baratas';
+	@override String get notEnoughData => 'Se necesitan al menos dos gasolineras localizadas con un precio en este período';
+	@override String showAll({required Object count}) => 'Mostrar todo (${count})';
+	@override String get showLess => 'Mostrar menos';
+	@override String fillUps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: '${n} repostaje',
+		other: '${n} repostajes',
+	);
 }
 
 // Path: statistics.stationsMap
@@ -1065,6 +1083,11 @@ extension on TranslationsEs {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (media de ${count} repostajes)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (total/mes)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (media/mes)',
+			'statistics.stationsRanking.title' => 'Gasolineras más baratas',
+			'statistics.stationsRanking.notEnoughData' => 'Se necesitan al menos dos gasolineras localizadas con un precio en este período',
+			'statistics.stationsRanking.showAll' => ({required Object count}) => 'Mostrar todo (${count})',
+			'statistics.stationsRanking.showLess' => 'Mostrar menos',
+			'statistics.stationsRanking.fillUps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} repostaje', other: '${n} repostajes', ), 
 			'statistics.stationsMap.title' => 'Mapa de los repostajes',
 			'statistics.stationsMap.empty' => 'Ningún repostaje con ubicación en este período',
 			'statistics.stationsMap.offline' => 'No se puede cargar el mapa sin conexión',

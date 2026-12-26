@@ -357,6 +357,16 @@
         "monthlyAverage": "$metric (Ø/Monat)"
       }
     },
+    "stationsRanking": {
+      "title": "Günstigste Tankstellen",
+      "notEnoughData": "Für diesen Zeitraum sind mindestens zwei Tankstellen mit Standort und Preis nötig",
+      "showAll": "Alle anzeigen ($count)",
+      "showLess": "Weniger anzeigen",
+      "fillUps": {
+        "one": "$n Tankfüllung",
+        "other": "$n Tankfüllungen"
+      }
+    },
     "stationsMap": {
       "title": "Karte der Tankorte",
       "empty": "Keine Tankfüllung mit Standort in diesem Zeitraum",

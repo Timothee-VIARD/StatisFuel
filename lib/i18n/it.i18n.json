@@ -357,6 +357,16 @@
         "monthlyAverage": "$metric (media/mese)"
       }
     },
+    "stationsRanking": {
+      "title": "Distributori più economici",
+      "notEnoughData": "Servono almeno due distributori localizzati con un prezzo in questo periodo",
+      "showAll": "Mostra tutto ($count)",
+      "showLess": "Mostra meno",
+      "fillUps": {
+        "one": "$n rifornimento",
+        "other": "$n rifornimenti"
+      }
+    },
     "stationsMap": {
       "title": "Mappa dei rifornimenti",
       "empty": "Nessun rifornimento con posizione in questo periodo",

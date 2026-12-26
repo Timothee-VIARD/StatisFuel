@@ -205,6 +205,7 @@ class _TranslationsStatisticsIt implements TranslationsStatisticsFr {
 	@override late final _TranslationsStatisticsMonthlyComparisonIt monthlyComparison = _TranslationsStatisticsMonthlyComparisonIt._(_root);
 	@override late final _TranslationsStatisticsBestWorstFillUpIt bestWorstFillUp = _TranslationsStatisticsBestWorstFillUpIt._(_root);
 	@override late final _TranslationsStatisticsChartIt chart = _TranslationsStatisticsChartIt._(_root);
+	@override late final _TranslationsStatisticsStationsRankingIt stationsRanking = _TranslationsStatisticsStationsRankingIt._(_root);
 	@override late final _TranslationsStatisticsStationsMapIt stationsMap = _TranslationsStatisticsStationsMapIt._(_root);
 	@override String get noFillUp => 'Le tue statistiche appariranno qui dopo il primo rifornimento.';
 }
@@ -585,6 +586,23 @@ class _TranslationsStatisticsChartIt implements TranslationsStatisticsChartFr {
 	@override late final _TranslationsStatisticsChartMetricsIt metrics = _TranslationsStatisticsChartMetricsIt._(_root);
 	@override late final _TranslationsStatisticsChartAggregationsIt aggregations = _TranslationsStatisticsChartAggregationsIt._(_root);
 	@override late final _TranslationsStatisticsChartSeriesLabelIt seriesLabel = _TranslationsStatisticsChartSeriesLabelIt._(_root);
+}
+
+// Path: statistics.stationsRanking
+class _TranslationsStatisticsStationsRankingIt implements TranslationsStatisticsStationsRankingFr {
+	_TranslationsStatisticsStationsRankingIt._(this._root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Distributori più economici';
+	@override String get notEnoughData => 'Servono almeno due distributori localizzati con un prezzo in questo periodo';
+	@override String showAll({required Object count}) => 'Mostra tutto (${count})';
+	@override String get showLess => 'Mostra meno';
+	@override String fillUps({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
+		one: '${n} rifornimento',
+		other: '${n} rifornimenti',
+	);
 }
 
 // Path: statistics.stationsMap
@@ -1065,6 +1083,11 @@ extension on TranslationsIt {
 			'statistics.chart.seriesLabel.movingAverage' => ({required Object metric, required Object count}) => '${metric} (media di ${count} rifornimenti)',
 			'statistics.chart.seriesLabel.monthlySum' => ({required Object metric}) => '${metric} (totale/mese)',
 			'statistics.chart.seriesLabel.monthlyAverage' => ({required Object metric}) => '${metric} (media/mese)',
+			'statistics.stationsRanking.title' => 'Distributori più economici',
+			'statistics.stationsRanking.notEnoughData' => 'Servono almeno due distributori localizzati con un prezzo in questo periodo',
+			'statistics.stationsRanking.showAll' => ({required Object count}) => 'Mostra tutto (${count})',
+			'statistics.stationsRanking.showLess' => 'Mostra meno',
+			'statistics.stationsRanking.fillUps' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} rifornimento', other: '${n} rifornimenti', ), 
 			'statistics.stationsMap.title' => 'Mappa dei rifornimenti',
 			'statistics.stationsMap.empty' => 'Nessun rifornimento con posizione in questo periodo',
 			'statistics.stationsMap.offline' => 'Impossibile caricare la mappa offline',

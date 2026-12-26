@@ -72,7 +72,6 @@ Future<void> prepareApp() async {
     'Roboto',
     'Roboto Medium',
     'MPLUSRounded1c',
-    'Roboto Slab',
   ]) {
     await (FontLoader(family)..addFont(Future.value(font))).load();
   }

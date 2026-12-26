@@ -17,13 +17,18 @@ class HeaderSection extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Row(
-          spacing: AppConfig.spacing * 2,
+        Row(
+          spacing: AppConfig.spacing,
           children: [
-            AppLogo(),
+            const AppLogo(),
+            // In the colour of the logo, not to look like the title of the page.
             Text(
               'Asek',
-              style: TextStyle(fontSize: 24, fontFamily: 'Roboto Slab'),
+              style: TextStyle(
+                fontSize: 22,
+                fontFamily: 'MPLUSRounded1c',
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ],
         ),

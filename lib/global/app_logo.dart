@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class AppLogo extends StatelessWidget {
   final double height;
 
-  const AppLogo({super.key, this.height = 44});
+  const AppLogo({super.key, this.height = 34});
 
   @override
   Widget build(BuildContext context) {
